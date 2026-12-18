@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2833c-f7f1-7117-b6ee-265b869b8b0b:again-TK-109",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "refund $15.72 [R1,R12]",
+  "payload": {
+    "order_id": "HO-109",
+    "ticket_id": "TK-109"
+  },
+  "result": {
+    "request_id": "again-TK-109",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "refund $15.72 [R1,R12]"
+  },
+  "created_at": 1797499371.0162396
+}

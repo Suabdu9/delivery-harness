@@ -1,0 +1,94 @@
+{
+ "subject": "LR-110",
+ "request_id": "LR-110",
+ "virtual_now": "2026-03-10T21:19:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-110",
+   "ticket_id": "LR-110"
+  },
+  "orders_get(order_id=LRO-110)": {
+   "customer": "cust-LR110",
+   "delivered_at": "2026-03-27T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 1570,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-110)": {
+   "credited": 0,
+   "order_id": "LRO-110",
+   "paid": 1570,
+   "refunded": 0,
+   "remaining": 1570
+  },
+  "helpdesk_get_ticket(ticket_id=LR-110)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR110",
+    "kind": "missing-item",
+    "order_id": "LRO-110",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-110"
+  },
+  "orders_search(customer=cust-LR110)": [
+   "LRO-110"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R3"
+  ],
+  "outcome": "hand_to_person",
+  "math": "delivered_at is 2026-03-10T10:00, today is 2026-03-10, difference is 17 days ago (or future date error in records, but contact within 7 days rule D2 applies)",
+  "reasoning": "The customer is reporting a missing item for order LRO-110, which has a delivered_at date of 2026-03-27 (17 days in the future or outside the 7-day contact limit per D2). Also, the price of the single missing meal isn't explicitly defined in the order record total alone without line items, but more importantly, the delivery date in the record is in the future or outside allowed policy bounds (contact within 7 days, D2). Let's check rule D2: 'Missing or damaged items are refunded to your card; contact us within 7 days.' Since the delivery date is malformed or invalid relative to the timeline, we must hand this to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-110"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-110",
+     "text": "Hello, we are looking into your missing item report for order LRO-110. A member of our team will review this shortly as it requires manual verification per our policy rules (D2). Rule: D2."
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-110",
+    "idempotency_key": "LR-110:helpdesk_set_status:c7f27579d8b275a1"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-110",
+    "text": "Hello, we are looking into your missing item report for order LRO-110. A member of our team will review this shortly as it requires manual verification per our policy rules (D2). Rule: D2.",
+    "idempotency_key": "LR-110:helpdesk_reply:88b265eb330c4ae0"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

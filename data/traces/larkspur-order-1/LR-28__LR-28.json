@@ -1,0 +1,91 @@
+{
+ "subject": "LR-28",
+ "request_id": "LR-28",
+ "virtual_now": "2026-03-09T16:37:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-28",
+   "ticket_id": "LR-28"
+  },
+  "orders_get(order_id=LRO-28)": {
+   "customer": "cust-LR28",
+   "delivered_at": "2026-03-01T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4136,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-28)": {
+   "credited": 0,
+   "order_id": "LRO-28",
+   "paid": 4136,
+   "refunded": 0,
+   "remaining": 4136
+  },
+  "helpdesk_get_ticket(ticket_id=LR-28)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR28",
+    "kind": "skip",
+    "order_id": "LRO-28",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-28"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. Order LRO-28 was delivered on 2026-03-01. The request is arriving on 2026-03-09, which is past the delivery day. We need to check the subscription associated with the customer or order to process a skip, but no subscription record is provided in the input. Handing to a person as required when missing necessary information or records.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-28",
+     "text": "Hello, we are unable to locate the subscription details to process your skip request. A team member will look into this for you. This decision rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-28"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-28",
+    "text": "Hello, we are unable to locate the subscription details to process your skip request. A team member will look into this for you. This decision rests on rule R2.",
+    "idempotency_key": "LR-28:helpdesk_reply:d2837a35fc4e6b87"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-28",
+    "idempotency_key": "LR-28:helpdesk_set_status:94ffe5d34212f9f2"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

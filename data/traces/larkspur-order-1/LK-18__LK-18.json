@@ -1,0 +1,129 @@
+{
+ "subject": "LK-18",
+ "request_id": "LK-18",
+ "virtual_now": "2026-03-09T16:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-18",
+   "ticket_id": "LK-18"
+  },
+  "orders_get(order_id=LKO-18)": {
+   "address": "LKO-18 delivery address",
+   "customer": "cust-lko-18",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-18",
+   "lines": [
+    {
+     "item": "curry",
+     "kind": "meal",
+     "price": "14.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    }
+   ],
+   "total": 6400,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-18)": {
+   "credited": 0,
+   "order_id": "LKO-18",
+   "paid": 6400,
+   "refunded": 0,
+   "remaining": 6400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-18)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please refund the missing curry from LKO-18 (14.00).",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-18",
+    "id": "LK-18",
+    "kind": "message",
+    "order_id": "LKO-18",
+    "status": "open",
+    "text": "Please refund the missing curry from LKO-18 (14.00)."
+   },
+   "ticket_id": "LK-18"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "R3"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "14.00 = 1400 cents",
+  "reasoning": "The customer requested a refund for the missing curry from order LKO-18 within the 7-day window (3 days since delivery). Missing items are refunded to the card at the meal's price per rules D2 and R3. Because the amount is 1400 cents, which exceeds the approval threshold, it is submitted for approval.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 1400,
+     "order_id": "LKO-18",
+     "reason": "Missing curry refund"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have submitted your refund of 14.00 for the missing curry from order LKO-18. This rests on policy rules D2 and R3.",
+     "ticket_id": "LK-18"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LK-18"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have submitted your refund of 14.00 for the missing curry from order LKO-18. This rests on policy rules D2 and R3.",
+    "ticket_id": "LK-18",
+    "idempotency_key": "LK-18:helpdesk_reply:e264bd76f5320d36"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LK-18",
+    "idempotency_key": "LK-18:helpdesk_set_status:000e0674331c0adf"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 1400,
+    "order_id": "LKO-18",
+    "reason": "Missing curry refund",
+    "idempotency_key": "LK-18:payments_refund:77ab88dfa4f1c8d3"
+   },
+   "amount": 1400
+  }
+ ],
+ "violations": []
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28307-51b5-7183-b1ab-3088212b8861:TK-126",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "credit $112.00 [R8,R5]",
+  "payload": {
+    "order_id": "HO-126",
+    "ticket_id": "TK-126"
+  },
+  "result": {
+    "request_id": "TK-126",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "credit $112.00 [R8,R5]"
+  },
+  "created_at": 1797495627.0573914
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "fd-1797582240:late-TK-5",
+  "product_id": "fd-halden-fd-1797582240",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "wait_for_approval [R1,R5,R10]: helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "ticket_id": "TK-5",
+    "order_id": "HO-5"
+  },
+  "result": {
+    "request_id": "late-TK-5",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "wait_for_approval [R1,R5,R10]: helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797582538.3751616
+}

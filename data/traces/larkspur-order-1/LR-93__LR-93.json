@@ -1,0 +1,115 @@
+{
+ "subject": "LR-93",
+ "request_id": "LR-93",
+ "virtual_now": "2026-03-10T15:22:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-93",
+   "ticket_id": "LR-93"
+  },
+  "orders_get(order_id=LRO-93)": {
+   "customer": "cust-LR93",
+   "delivered_at": "2026-03-10T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7041,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-93)": {
+   "credited": 0,
+   "order_id": "LRO-93",
+   "paid": 7041,
+   "refunded": 0,
+   "remaining": 7041
+  },
+  "helpdesk_get_ticket(ticket_id=LR-93)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR93",
+    "kind": "pause",
+    "order_id": "LRO-93",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-93"
+  },
+  "orders_search(customer=cust-LR93)": [
+   "LRO-93"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-93\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-93",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested to pause their subscription for two weeks. According to rule R2, Thursday boxes close Tuesday 12:00. The request was made on Tuesday 2026-03-10T15:22:00Z, which is after the Thursday packing cutoff (Tuesday 12:00). Therefore, the pause applies to the following week as per R2. We need to find the subscription id using search patterns if necessary, but we already have LRS-93 from the subscription lookup. Wait, we need the upcoming week string. Let's look at how subscription pause works. The pause tool takes 'until_week' or subscription_pause takes subscription_id and until_week. Let's see what week needs to be paused or skipped. The customer says 'pause my subscription for two weeks'. Thursday delivery. Since today is Tuesday 2026-03-10, the upcoming Thursday is 2026-03-12 (after cutoff). So the pause applies to the following week (the week after next or next delivery). Let's pause subscription LRS-93.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRS-93",
+     "until_week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-93",
+     "text": "We have paused your subscription starting from the following week as the cutoff for this Thursday's delivery has passed, per rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-93"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRS-93",
+    "until_week": "2026-W12",
+    "idempotency_key": "LR-93:subscription_pause:0ffa1a6d626c148b"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-93",
+    "text": "We have paused your subscription starting from the following week as the cutoff for this Thursday's delivery has passed, per rule R2.",
+    "idempotency_key": "LR-93:helpdesk_reply:84063d81274f25a5"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-93",
+    "idempotency_key": "LR-93:helpdesk_set_status:55362a7dfadfa68d"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

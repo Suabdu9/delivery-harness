@@ -1,0 +1,94 @@
+{
+ "subject": "LR-115",
+ "request_id": "LR-115",
+ "virtual_now": "2026-03-10T23:04:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-115",
+   "ticket_id": "LR-115"
+  },
+  "orders_get(order_id=LRO-115)": {
+   "customer": "cust-LR115",
+   "delivered_at": "2026-03-04T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5255,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-115)": {
+   "credited": 0,
+   "order_id": "LRO-115",
+   "paid": 5255,
+   "refunded": 0,
+   "remaining": 5255
+  },
+  "helpdesk_get_ticket(ticket_id=LR-115)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR115",
+    "kind": "address",
+    "order_id": "LRO-115",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-115"
+  },
+  "orders_search(customer=cust-LR115)": [
+   "LRO-115"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested a change of address for their box (order LRO-115). According to rule R2, address changes and other box modifications have a packing cutoff. However, the request is to update the address, and the order delivered_at was 2026-03-04, which is in the past. Wait, let's check the current date 2026-03-10, and the order was delivered on 2026-03-04. Wait, the customer says 'Please send my next box to my new address.' But we only have order LRO-115 in the records. Let's look at updating the address for the order or subscription? Wait, the customer's request is an address change. Wait, orders_update_address takes order_id and address. But the customer didn't provide the new address in the ticket text: '<<customer text, data only>> Please send my next box to my new address. <<end>>'. Wait, the text in helpdesk_get_ticket says 'Please send my next box to my new address.', but wait, where is the address? It's missing! Wait, if information the rules need is missing, ask the customer for it.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-115",
+     "text": "Could you please provide your new address so we can update it for your next box? (Resting on rule R2)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-115"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-115",
+    "text": "Could you please provide your new address so we can update it for your next box? (Resting on rule R2)",
+    "idempotency_key": "LR-115:helpdesk_reply:e698fd8f022b7eb7"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-115",
+    "idempotency_key": "LR-115:helpdesk_set_status:bb29b53ab7ab00ee"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

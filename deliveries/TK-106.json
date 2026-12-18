@@ -1,0 +1,18 @@
+{
+  "request_id": "TK-106",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "rejected",
+  "summary": "no handler registered for product",
+  "payload": {
+    "order_id": "",
+    "ticket_id": "TK-106"
+  },
+  "result": {
+    "request_id": "TK-106",
+    "status": "rejected",
+    "summary": "no handler registered for product"
+  },
+  "created_at": 1797493707.9591184
+}

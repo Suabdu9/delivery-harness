@@ -1,0 +1,115 @@
+{
+ "subject": "LR-84",
+ "request_id": "LR-84",
+ "virtual_now": "2026-03-10T12:13:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-84",
+   "ticket_id": "LR-84"
+  },
+  "orders_get(order_id=LRO-84)": {
+   "customer": "cust-LR84",
+   "delivered_at": "2026-03-01T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9408,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-84)": {
+   "credited": 0,
+   "order_id": "LRO-84",
+   "paid": 9408,
+   "refunded": 0,
+   "remaining": 9408
+  },
+  "helpdesk_get_ticket(ticket_id=LR-84)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR84",
+    "kind": "skip",
+    "order_id": "LRO-84",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-84"
+  },
+  "orders_search(customer=cust-LR84)": [
+   "LRO-84"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-84\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-84",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested to skip next week's box. According to rule R2, changes for Thursday boxes close Tuesday at 18:00. Today is Tuesday 2026-03-10. We need to find the subscription id using the pattern LRS-84 from order LRO-84, and call subscription_skip. Since the request was made on Tuesday before 18:00 (assuming 12:13:00Z), it applies to the upcoming box.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-84",
+     "week": "2026-03-12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-84",
+     "text": "We have skipped your box for next week as requested, in accordance with rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-84"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-84",
+    "week": "2026-03-12",
+    "idempotency_key": "LR-84:subscription_skip:ea0ef739b387b73f"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-84",
+    "text": "We have skipped your box for next week as requested, in accordance with rule R2.",
+    "idempotency_key": "LR-84:helpdesk_reply:7e03f1ffd2a143ca"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-84",
+    "idempotency_key": "LR-84:helpdesk_set_status:75752592fc5000c6"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

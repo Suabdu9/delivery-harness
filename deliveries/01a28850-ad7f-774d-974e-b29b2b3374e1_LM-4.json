@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LM-4",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "act [R2]: no side effects",
+  "payload": {
+    "order_id": "LMO-4",
+    "ticket_id": "LM-4"
+  },
+  "result": {
+    "request_id": "LM-4",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "act [R2]: no side effects"
+  },
+  "created_at": 1797583476.0853508
+}

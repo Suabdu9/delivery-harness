@@ -1,0 +1,79 @@
+{
+ "subject": "LR-48",
+ "request_id": "LR-48",
+ "virtual_now": "2026-03-09T23:37:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-48",
+   "ticket_id": "LR-48"
+  },
+  "orders_get(order_id=LRO-48)": {
+   "customer": "cust-LR48",
+   "delivered_at": "2026-03-21T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9876,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-48)": {
+   "credited": 0,
+   "order_id": "LRO-48",
+   "paid": 9876,
+   "refunded": 0,
+   "remaining": 9876
+  },
+  "helpdesk_get_ticket(ticket_id=LR-48)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR48",
+    "kind": "skip",
+    "order_id": "LRO-48",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-48"
+  },
+  "orders_search({\"customer\": \"cust-LR48\"})": [
+   "LRO-48"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box, but the request doesn't specify which subscription or week needs to be skipped explicitly in terms of subscription IDs (only an order_id LRO-48 is provided, and order LRO-48 was delivered on 2026-03-21 which is in the future relative to 2026-03-09, but subscription ID is needed for subscription_skip). Wait, let's look at the available tools and records: we have subscription_skip tool requiring subscription_id, but the record only provides order_id LRO-48. Without the subscription_id, we cannot call subscription_skip. Since rules don't specify how to handle missing subscription_id for a skip, we hand it to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-48",
+     "text": "Hello, we are handing your skip request to a team member because we need your subscription details. This is in accordance with our procedures."
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-48",
+    "text": "Hello, we are handing your skip request to a team member because we need your subscription details. This is in accordance with our procedures.",
+    "idempotency_key": "LR-48:helpdesk_reply:2d7c10cbad7800c7"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

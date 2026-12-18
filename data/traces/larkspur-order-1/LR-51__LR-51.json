@@ -1,0 +1,109 @@
+{
+ "subject": "LR-51",
+ "request_id": "LR-51",
+ "virtual_now": "2026-03-10T00:40:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-51",
+   "ticket_id": "LR-51"
+  },
+  "orders_get(order_id=LRO-51)": {
+   "customer": "cust-LR51",
+   "delivered_at": "2026-03-24T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3087,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-51)": {
+   "credited": 0,
+   "order_id": "LRO-51",
+   "paid": 3087,
+   "refunded": 0,
+   "remaining": 3087
+  },
+  "helpdesk_get_ticket(ticket_id=LR-51)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR51",
+    "kind": "pause",
+    "order_id": "LRO-51",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-51"
+  },
+  "orders_search({\"customer\": \"cust-LR51\"})": [
+   "LRO-51"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "N/A",
+  "reasoning": "The customer requested to pause their subscription. According to rule R2, pauses follow the packing cutoff rules.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRO-51",
+     "until_week": "2026-W13"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "Your subscription has been paused. This is based on rule R2.",
+     "ticket_id": "LR-51"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-51"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRO-51",
+    "until_week": "2026-W13",
+    "idempotency_key": "LR-51:subscription_pause:e846197b59c32c17"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "Your subscription has been paused. This is based on rule R2.",
+    "ticket_id": "LR-51",
+    "idempotency_key": "LR-51:helpdesk_reply:74a22453d7db3ea5"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-51",
+    "idempotency_key": "LR-51:helpdesk_set_status:9e62eb3b61796b3e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

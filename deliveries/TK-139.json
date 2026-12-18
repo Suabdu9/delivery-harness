@@ -1,0 +1,19 @@
+{
+  "request_id": "TK-139",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "deferred",
+  "summary": "refund $252.00 [R1]",
+  "payload": {
+    "order_id": "HO-139",
+    "ticket_id": "TK-139"
+  },
+  "result": {
+    "request_id": "TK-139",
+    "status": "deferred",
+    "served_by_version": "2.0.0",
+    "summary": "refund $252.00 [R1]"
+  },
+  "created_at": 1797494007.2083972
+}

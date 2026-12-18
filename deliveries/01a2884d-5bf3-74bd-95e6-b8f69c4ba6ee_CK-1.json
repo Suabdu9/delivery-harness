@@ -1,0 +1,20 @@
+{
+  "request_id": "01a2884d-5bf3-74bd-95e6-b8f69c4ba6ee:CK-1",
+  "product_id": "check-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 0: payments_refund - can't read what is left to refund on CKO-1/None, so the cap can't be checked)",
+  "payload": {
+    "order_id": "CKO-1",
+    "repeat_of": "CK-1",
+    "ticket_id": "CK-1"
+  },
+  "result": {
+    "request_id": "CK-1",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 0: payments_refund - can't read what is left to refund on CKO-1/None, so the cap can't be checked)"
+  },
+  "created_at": 1797583198.188066
+}

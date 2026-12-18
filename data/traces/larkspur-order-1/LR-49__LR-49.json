@@ -1,0 +1,91 @@
+{
+ "subject": "LR-49",
+ "request_id": "LR-49",
+ "virtual_now": "2026-03-09T23:58:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-49",
+   "ticket_id": "LR-49"
+  },
+  "orders_get(order_id=LRO-49)": {
+   "customer": "cust-LR49",
+   "delivered_at": "2026-03-22T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 1613,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-49)": {
+   "credited": 0,
+   "order_id": "LRO-49",
+   "paid": 1613,
+   "refunded": 0,
+   "remaining": 1613
+  },
+  "helpdesk_get_ticket(ticket_id=LR-49)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR49",
+    "kind": "address",
+    "order_id": "LRO-49",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-49"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested a change of address but did not provide the new address. Per R2, address changes are handled, but we need the missing information before proceeding.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-49",
+     "text": "Please provide your new address so we can update your delivery details. This rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-49"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-49",
+    "text": "Please provide your new address so we can update your delivery details. This rests on rule R2.",
+    "idempotency_key": "LR-49:helpdesk_reply:2ecf44debf1c91b8"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-49",
+    "idempotency_key": "LR-49:helpdesk_set_status:ddfc7ed765d8c1c8"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

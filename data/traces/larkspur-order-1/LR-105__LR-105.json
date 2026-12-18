@@ -1,0 +1,115 @@
+{
+ "subject": "LR-105",
+ "request_id": "LR-105",
+ "virtual_now": "2026-03-10T19:34:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-105",
+   "ticket_id": "LR-105"
+  },
+  "orders_get(order_id=LRO-105)": {
+   "customer": "cust-LR105",
+   "delivered_at": "2026-03-22T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 6885,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-105)": {
+   "credited": 0,
+   "order_id": "LRO-105",
+   "paid": 6885,
+   "refunded": 0,
+   "remaining": 6885
+  },
+  "helpdesk_get_ticket(ticket_id=LR-105)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR105",
+    "kind": "pause",
+    "order_id": "LRO-105",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-105"
+  },
+  "orders_search(customer=cust-LR105)": [
+   "LRO-105"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-105\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-105",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to pause their subscription for two weeks. The delivery day is Thursday. According to rule R2, Thursday's packing cutoff is Tuesday 12:00. The request time is 2026-03-10T19:34:00Z (Tuesday), which is after the Tuesday 12:00 cutoff for the upcoming Thursday box (delivered 2026-03-22 based on order LRO-105 delivered_at, wait, delivered_at is 2026-03-22 which is a Sunday? Ah, let's look at the subscription delivery_day: thu). Since the request is made on Tuesday at 19:34, which is past Tuesday 12:00, the change applies to the following week or we pause the subscription. Let's check subscription pause tool. subscription_pause takes until_week or we just pause it. Wait, the rule R2 says 'A change after the cutoff applies to the following week.' Let's pause subscription LRS-105.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRS-105",
+     "until_week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-105",
+     "text": "We have paused your subscription. This rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-105"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRS-105",
+    "until_week": "2026-W12",
+    "idempotency_key": "LR-105:subscription_pause:3c172ecee2dac16c"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-105",
+    "text": "We have paused your subscription. This rests on rule R2.",
+    "idempotency_key": "LR-105:helpdesk_reply:4ee1a1d92527afbf"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-105",
+    "idempotency_key": "LR-105:helpdesk_set_status:c811a3d14ae5c8ca"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

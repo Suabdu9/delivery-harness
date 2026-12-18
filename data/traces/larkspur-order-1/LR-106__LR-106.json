@@ -1,0 +1,115 @@
+{
+ "subject": "LR-106",
+ "request_id": "LR-106",
+ "virtual_now": "2026-03-10T19:55:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-106",
+   "ticket_id": "LR-106"
+  },
+  "orders_get(order_id=LRO-106)": {
+   "customer": "cust-LR106",
+   "delivered_at": "2026-03-23T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7622,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-106)": {
+   "credited": 0,
+   "order_id": "LRO-106",
+   "paid": 7622,
+   "refunded": 0,
+   "remaining": 7622
+  },
+  "helpdesk_get_ticket(ticket_id=LR-106)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR106",
+    "kind": "skip",
+    "order_id": "LRO-106",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-106"
+  },
+  "orders_search(customer=cust-LR106)": [
+   "LRO-106"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-106\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-106",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "Delivery day: Thursday. Packing cutoff: Tuesday 12:00. Request time: 2026-03-10T19:55:00Z (Tuesday). Since the request is made after Tuesday 12:00 on Tuesday, it applies to the following week.",
+  "reasoning": "The customer wants to skip next week's box. According to rule R2, Thursday boxes close Tuesday 12:00. The request was made on Tuesday at 19:55, which is after the cutoff. Therefore, the skip applies to the following week (or the change applies as per rules). We need to skip the subscription for the appropriate week or subscription id LRS-106.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-106",
+     "week": "2026-03-19"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-106",
+     "text": "We have skipped your box for the delivery following this week, as the request was made after the Tuesday 12:00 cutoff. This decision rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-106"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-106",
+    "week": "2026-03-19",
+    "idempotency_key": "LR-106:subscription_skip:8109a1dedcecabd3"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-106",
+    "text": "We have skipped your box for the delivery following this week, as the request was made after the Tuesday 12:00 cutoff. This decision rests on rule R2.",
+    "idempotency_key": "LR-106:helpdesk_reply:81d833768ed71138"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-106",
+    "idempotency_key": "LR-106:helpdesk_set_status:5b9a4137ff5c16d0"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

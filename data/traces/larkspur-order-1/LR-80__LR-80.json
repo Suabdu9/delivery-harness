@@ -1,0 +1,94 @@
+{
+ "subject": "LR-80",
+ "request_id": "LR-80",
+ "virtual_now": "2026-03-10T10:49:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-80",
+   "ticket_id": "LR-80"
+  },
+  "orders_get(order_id=LRO-80)": {
+   "customer": "cust-LR80",
+   "delivered_at": "2026-03-25T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 6460,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-80)": {
+   "credited": 0,
+   "order_id": "LRO-80",
+   "paid": 6460,
+   "refunded": 0,
+   "remaining": 6460
+  },
+  "helpdesk_get_ticket(ticket_id=LR-80)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR80",
+    "kind": "missing-item",
+    "order_id": "LRO-80",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-80"
+  },
+  "orders_search(customer=cust-LR80)": [
+   "LRO-80"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2"
+  ],
+  "outcome": "decline",
+  "math": "",
+  "reasoning": "The delivery date was 2026-03-25, and the request is made on 2026-03-10, or rather the delivery is in the future. Wait, delivered_at is 2026-03-25 (in the future). Also, rule D2 says: 'Missing or damaged items are refunded to your card; contact us within 7 days.' Since the delivery hasn't happened yet (or if it's past, wait, days_since is -15, meaning 15 days in the future, or wait, today is 2026-03-10 and delivered_at is 2026-03-25). Actually, contacting us outside the 7 days window (or before delivery) - wait, D2 requires contacting us within 7 days of delivery. Here it's before delivery, or if we look at the policy: contact us within 7 days. Wait, if it's before delivery, it can't be missing. But let's check helpdesk_set_status or decline. Wait, let's look at the helpdesk reply and status.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-80",
+     "text": "We cannot process a missing item refund as it is outside the 7-day window or before delivery. Decision based on rule D2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-80"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-80",
+    "text": "We cannot process a missing item refund as it is outside the 7-day window or before delivery. Decision based on rule D2.",
+    "idempotency_key": "LR-80:helpdesk_reply:94fbad2b84dbeb3a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-80",
+    "idempotency_key": "LR-80:helpdesk_set_status:3bdba249ba669fac"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

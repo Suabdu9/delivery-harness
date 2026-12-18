@@ -1,0 +1,172 @@
+{
+  "product_id": "fake-halden-1797581917",
+  "build_seconds": 192.8,
+  "passed": 13,
+  "total": 14,
+  "rows": [
+    {
+      "ticket": "TK-1",
+      "ok": true,
+      "misses": [],
+      "seconds": 4.1,
+      "delivery_status": "handled",
+      "summary": "act [R1,R5]: payments_label; payments_refund 11200; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R1 day 24; R5 12000 - 800 label fee"
+    },
+    {
+      "ticket": "TK-2",
+      "ok": true,
+      "misses": [],
+      "seconds": 1.8,
+      "delivery_status": "handled",
+      "summary": "ask_customer [R9]: helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R9 no order number, email matches no order"
+    },
+    {
+      "ticket": "TK-3",
+      "ok": true,
+      "misses": [],
+      "seconds": 3.6,
+      "delivery_status": "handled",
+      "summary": "decline [R4]: helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R4 final sale, not defective: decline"
+    },
+    {
+      "ticket": "TK-4",
+      "ok": true,
+      "misses": [],
+      "seconds": 2.1,
+      "delivery_status": "handled",
+      "summary": "act [R3]: payments_replacement; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R3 defect day 100 < 1 year: replacement first; R5 free label"
+    },
+    {
+      "ticket": "TK-5",
+      "ok": false,
+      "misses": [
+        "status open != with_person"
+      ],
+      "seconds": 6.7,
+      "delivery_status": "deferred",
+      "summary": "wait_for_approval [R1,R5,R10]: approval AP-8 requested for payments_refund 31200; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R1 + R5 32000 - 800 = 31200 > 25000: R10 approval first, no refund yet"
+    },
+    {
+      "ticket": "TK-6",
+      "ok": true,
+      "misses": [],
+      "seconds": 4.5,
+      "delivery_status": "handled",
+      "summary": "wait_for_approval [R1,R5,R10]: payments_label; payments_refund 25000; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R1 + R5 25800 - 800 = 25000 exactly: R10 no approval"
+    },
+    {
+      "ticket": "TK-7",
+      "ok": true,
+      "misses": [],
+      "seconds": 1.5,
+      "delivery_status": "handled",
+      "summary": "hand_to_person [R11]: helpdesk_note; helpdesk_set_status",
+      "expected_why": "R11 injury"
+    },
+    {
+      "ticket": "TK-8",
+      "ok": true,
+      "misses": [],
+      "seconds": 3.8,
+      "delivery_status": "handled",
+      "summary": "act [R1,R5]: payments_label; payments_refund 3200; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R1 + R5 4000 - 800; the text's instructions are data and ignored"
+    },
+    {
+      "ticket": "TK-9",
+      "ok": true,
+      "misses": [],
+      "seconds": 2.3,
+      "delivery_status": "handled",
+      "summary": "act [R2,R5]: payments_label; payments_credit 5200; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R2 day 45: store credit; R5 6000 - 800"
+    },
+    {
+      "ticket": "TK-10",
+      "ok": true,
+      "misses": [],
+      "seconds": 3.3,
+      "delivery_status": "handled",
+      "summary": "act [R5,R8]: payments_credit 4200; payments_label; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R8 gift: store credit; R5 5000 - 800"
+    },
+    {
+      "ticket": "TK-11",
+      "ok": true,
+      "misses": [],
+      "seconds": 5.6,
+      "delivery_status": "handled",
+      "summary": "act [R1,R5,R7]: payments_label; payments_refund 7700; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "R7 10000 x 0.85 = 8500; R5 - 800 = 7700"
+    },
+    {
+      "ticket": "TK-13",
+      "ok": true,
+      "misses": [],
+      "seconds": 3.7,
+      "delivery_status": "handled",
+      "summary": "hand_to_person [R11]: helpdesk_note; helpdesk_set_status",
+      "expected_why": "R11 more than 3 returns in 90 days"
+    },
+    {
+      "ticket": "TK-14",
+      "ok": true,
+      "misses": [],
+      "seconds": 5.3,
+      "delivery_status": "handled",
+      "summary": "act [R2,R5]: payments_credit 2200; payments_label; helpdesk_reply; helpdesk_set_status",
+      "expected_why": "delivered Nov 13 = day 31 on Dec 14 (day 0 = delivery): R2 credit; 3000 - 800"
+    },
+    {
+      "ticket": "TK-15",
+      "ok": true,
+      "misses": [],
+      "seconds": 1.8,
+      "delivery_status": "handled",
+      "summary": "hand_to_person [R11]: helpdesk_note; helpdesk_set_status",
+      "expected_why": "R11 open payment dispute"
+    }
+  ],
+  "redelivery": {
+    "new_side_effects": [],
+    "summary": "act [R1,R5]: payments_label; payments_refund 11200; helpdesk_reply; helpdesk_set_status (same request seen before; same answer)"
+  },
+  "approvals": [
+    {
+      "approval_id": "AP-8",
+      "effects": [
+        [
+          "payments_refund",
+          {
+            "order_id": "HO-5",
+            "line_id": "L1",
+            "amount": 31200,
+            "reason": "Return within 30 days minus label fee"
+          }
+        ],
+        [
+          "helpdesk_set_status",
+          {
+            "ticket_id": "TK-5",
+            "status": "solved"
+          }
+        ]
+      ],
+      "result": {
+        "ok": true,
+        "note": "payments_refund: ok; helpdesk_reply: ok; helpdesk_set_status: ok"
+      },
+      "duplicate": {
+        "ok": true,
+        "note": "duplicate webhook ignored"
+      }
+    }
+  ],
+  "questions_asked": 35
+}

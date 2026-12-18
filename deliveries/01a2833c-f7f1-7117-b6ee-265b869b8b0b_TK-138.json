@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2833c-f7f1-7117-b6ee-265b869b8b0b:TK-138",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "decline [R2]",
+  "payload": {
+    "order_id": "HO-138",
+    "ticket_id": "TK-138"
+  },
+  "result": {
+    "request_id": "TK-138",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "decline [R2]"
+  },
+  "created_at": 1797499154.6553922
+}

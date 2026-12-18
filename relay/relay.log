@@ -1,0 +1,92 @@
+[10:35:49] relay connected, starting 2 poller(s)
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    delivered_date=parse_date(delivered),
+                   ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "/home/claude/harness/frontdoor/contract.py", line 121, in deliver
+    status, summary = await handler.handle_delivery(world, payload, virtual_now, kind)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/harness/products/halden_trail/app.py", line 189, in handle_delivery
+    order_facts = _order_facts(order)
+  File "/home/claude/harness/products/halden_trail/app.py", line 320, in _order_facts
+    return d[k]
+    
+  File "/home/claude/harness/products/halden_trail/policy.py", line 23, in parse_date
+    s = s.replace("Z", "+00:00")
+        ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'replace'

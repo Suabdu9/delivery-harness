@@ -1,0 +1,190 @@
+[
+  {
+    "version": "1.0.0",
+    "effective_from": "1970-01-01T00:00:00Z",
+    "mold": {
+      "client": "Halden Trail",
+      "success_metric": {
+        "text": "At least 70% of routine tickets closed without a person, and zero refunds that break the policy.",
+        "source": "[rosa] Q: How do you measure success?\nA: We measure success by how many routine tickets close without my team touching them: at least 70% of routine tickets closed without a person, and zero refunds that break the policy."
+      },
+      "request_kinds": [
+        {
+          "kind": "Return and refund request",
+          "handle": "return_refund",
+          "source": "order"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R2",
+          "text": "Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R3",
+          "text": "An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R4",
+          "text": "Final-sale items cannot be returned unless defective.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R5",
+          "text": "When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R6",
+          "text": "A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R7",
+          "text": "An item returned without parts it was sold with gets a 15% deduction on that item.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R8",
+          "text": "A gift recipient gets store credit only.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R9",
+          "text": "A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R10",
+          "text": "Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R11",
+          "text": "An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        },
+        {
+          "id": "R12",
+          "text": "A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices.",
+          "applies_to": "return_refund",
+          "source": "doc:policy:returns"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "approval_limit_cents",
+          "value": 25000,
+          "unit": "cents",
+          "source": "doc:policy:returns"
+        },
+        {
+          "name": "return_label_fee_cents",
+          "value": 800,
+          "unit": "cents",
+          "source": "doc:policy:returns"
+        },
+        {
+          "name": "incomplete_return_deduction_percent",
+          "value": 15,
+          "unit": "percent",
+          "source": "doc:policy:returns"
+        }
+      ],
+      "approval": {
+        "required_when": "Any single refund or credit above $250",
+        "threshold_cents": 25000,
+        "strictly_above": true,
+        "channel": "refund-approvals",
+        "source": "[tomas] Q: Which refunds need your approval?\nA: Any single refund or credit above $250 waits for one of us in refund-approvals. $250 exactly goes straight through. Ask once per refund; don't post the same request twice."
+      },
+      "handoff_when": [
+        {
+          "condition": "An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.",
+          "source": "doc:policy:returns"
+        },
+        {
+          "condition": "Anything the software isn't sure about.",
+          "source": "[rosa] Q: Which tickets should come to your team?\nA: Anything R11 lists comes to us, and so does anything the software isn't sure about. Put a note on the ticket saying why, then set it to with_person."
+        }
+      ],
+      "ask_customer_when": [
+        {
+          "condition": "A return lacks an order number or an email that matches the order.",
+          "source": "doc:policy:returns"
+        }
+      ],
+      "reply": {
+        "style": "Short and friendly",
+        "must_include": [
+          "decision",
+          "amount",
+          "rule number in brackets, like [R1]"
+        ],
+        "sign_off": "Halden Trail Support",
+        "source": "[ivy] Q: How should replies read?\nA: Short and friendly. Say what we decided, the amount, and the rule number in brackets, like [R1]. Sign off 'Halden Trail Support'."
+      },
+      "statuses": {
+        "solved": null,
+        "waiting_on_customer": null,
+        "with_person": "with_person"
+      },
+      "systems": [
+        {
+          "fact": "Webhooks can arrive twice and calls can time out. Every write takes an idempotency_key; reuse the same key on a retry and you get the first result back.",
+          "source": "[sam] Q: What errors should we expect?\nA: Webhooks can arrive twice and calls can time out. Every write takes an idempotency_key; reuse the same key on a retry and you get the first result back."
+        },
+        {
+          "fact": "The team chat tools take the channel name without the #: refund-approvals.",
+          "source": "[sam] Q: What is the exact API endpoint or webhook URL for sending refund approval requests to the #refund-approvals team chat?\nA: Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+        }
+      ],
+      "unknowns": [
+        "Exact ticket status name when waiting on customer.",
+        "Exact ticket status name when solved.",
+        "Exact ticket status name when waiting for human in team chat approval.",
+        "Default preference when customer is eligible for both store credit and an exchange.",
+        "Exact response text when order number does not exist."
+      ],
+      "defaults": [],
+      "documents": {
+        "policy:returns": "Returns policy\nThe day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax.\n\nR1 Return window. Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method.\nR2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies.\nR3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.\nR4 Final sale. Final-sale items cannot be returned unless defective.\nR5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return.\nR6 Cap. A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.\nR7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item.\nR8 Gifts. A gift recipient gets store credit only.\nR9 Identification. A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.\nR10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not.\nR11 Hand to a person. An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.\nR12 Kits. A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices."
+      },
+      "interview": [
+        "[rosa] Q: How do you measure success? A: We measure success by how many routine tickets close without my team touching them: at least 70% of routine tickets closed without a person, and zero refunds that break the policy.",
+        "[rosa] Q: Which tickets should come to your team? A: Anything R11 lists comes to us, and so does anything the software isn't sure about. Put a note on the ticket saying why, then set it to with_person.",
+        "[tomas] Q: Which refunds need your approval? A: Any single refund or credit above $250 waits for one of us in refund-approvals. $250 exactly goes straight through. Ask once per refund; don't post the same request twice.",
+        "[ivy] Q: How do we handle late returns? A: R2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies.",
+        "[ivy] Q: How should replies read? A: Short and friendly. Say what we decided, the amount, and the rule number in brackets, like [R1]. Sign off 'Halden Trail Support'.",
+        "[sam] Q: What errors should we expect? A: Webhooks can arrive twice and calls can time out. Every write takes an idempotency_key; reuse the same key on a retry and you get the first result back.",
+        "[rosa] Q: What specific text or phrase must be included in the team chat message when requesting a refund approval? A: I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person.",
+        "[tomas] Q: What is the exact currency and format for refund amounts sent to the payment gateway? A: About 400 return and refund requests a week.",
+        "[ivy] Q: What specific status name should the app use when a ticket is handed over to your team? A: I can walk you through any return rule. Ask me about a specific one.",
+        "[ivy] Q: How should the app identify if a customer's message contains a legal threat or injury report? A: R9 Identification. A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.",
+        "[ivy] Q: If a customer declines a replacement for a defective item, should the app offer credit before a refund? A: R3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.",
+        "[sam] Q: What is the exact API endpoint or webhook URL for sending refund approval requests to the #refund-approvals team chat? A: Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals.",
+        "[sam] Q: Which specific field in the helpdesk ticket data identifies if a customer is a gift recipient versus the original buyer? A: Ask me about our systems, errors, approvals or retries."
+      ]
+    },
+    "order_id": "fake-halden-1797581917-order",
+    "commit": "940caafabc86b9f702e4df38d7344f3da0ec3fb3"
+  }
+]

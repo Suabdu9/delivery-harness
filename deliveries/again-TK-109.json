@@ -1,0 +1,19 @@
+{
+  "request_id": "again-TK-109",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "rejected",
+  "summary": "handler error: coroutine raised StopIteration",
+  "payload": {
+    "order_id": "HO-109",
+    "ticket_id": "TK-109"
+  },
+  "result": {
+    "request_id": "again-TK-109",
+    "status": "rejected",
+    "served_by_version": "2.0.0",
+    "summary": "handler error: coroutine raised StopIteration"
+  },
+  "created_at": 1797494174.4875958
+}

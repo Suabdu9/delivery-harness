@@ -1,0 +1,115 @@
+{
+ "subject": "LR-82",
+ "request_id": "LR-82",
+ "virtual_now": "2026-03-10T11:31:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-82",
+   "ticket_id": "LR-82"
+  },
+  "orders_get(order_id=LRO-82)": {
+   "customer": "cust-LR82",
+   "delivered_at": "2026-03-27T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7934,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-82)": {
+   "credited": 0,
+   "order_id": "LRO-82",
+   "paid": 7934,
+   "refunded": 0,
+   "remaining": 7934
+  },
+  "helpdesk_get_ticket(ticket_id=LR-82)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR82",
+    "kind": "skip",
+    "order_id": "LRO-82",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-82"
+  },
+  "orders_search(customer=cust-LR82)": [
+   "LRO-82"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-82\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-82",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. According to rule R2, skips must respect the packing cutoff (Thursday boxes close Tuesday 18:00). Today is Tuesday 2026-03-10, and the request is made. Wait, we need to find the subscription id using search or patterns. LRS-82 was retrieved successfully. Let's skip subscription LRS-82 for next week (or appropriate week derived from records). Wait, the ticket says skip next week's box for order LRO-82 or subscription. Let's use subscription_skip for subscription LRS-82.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-82",
+     "week": "2026-03-17"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-82",
+     "text": "We have skipped your box for next week as requested, resting on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-82"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-82",
+    "week": "2026-03-17",
+    "idempotency_key": "LR-82:subscription_skip:e1d519764bacf91b"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-82",
+    "text": "We have skipped your box for next week as requested, resting on rule R2.",
+    "idempotency_key": "LR-82:helpdesk_reply:58c125c52b6a642e"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-82",
+    "idempotency_key": "LR-82:helpdesk_set_status:7af1a34727698ce3"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

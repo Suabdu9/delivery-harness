@@ -1,0 +1,19 @@
+{
+  "request_id": "TK-120",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "no matching line item; handed to a person",
+  "payload": {
+    "order_id": "HO-120",
+    "ticket_id": "TK-120"
+  },
+  "result": {
+    "request_id": "TK-120",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "no matching line item; handed to a person"
+  },
+  "created_at": 1797493707.9708622
+}

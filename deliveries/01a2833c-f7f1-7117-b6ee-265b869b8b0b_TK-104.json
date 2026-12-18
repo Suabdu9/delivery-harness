@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2833c-f7f1-7117-b6ee-265b869b8b0b:TK-104",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "replacement [R3,R5]",
+  "payload": {
+    "order_id": "HO-104",
+    "ticket_id": "TK-104"
+  },
+  "result": {
+    "request_id": "TK-104",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "replacement [R3,R5]"
+  },
+  "created_at": 1797498200.5096462
+}

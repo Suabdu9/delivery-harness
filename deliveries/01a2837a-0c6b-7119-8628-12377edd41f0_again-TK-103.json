@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2837a-0c6b-7119-8628-12377edd41f0:again-TK-103",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "credit $152.00 [R2,R5]",
+  "payload": {
+    "order_id": "HO-103",
+    "ticket_id": "TK-103"
+  },
+  "result": {
+    "request_id": "again-TK-103",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "credit $152.00 [R2,R5]"
+  },
+  "created_at": 1797503398.7106318
+}

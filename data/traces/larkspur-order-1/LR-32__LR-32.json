@@ -1,0 +1,92 @@
+{
+ "subject": "LR-32",
+ "request_id": "LR-32",
+ "virtual_now": "2026-03-09T18:01:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-32",
+   "ticket_id": "LR-32"
+  },
+  "orders_get(order_id=LRO-32)": {
+   "customer": "cust-LR32",
+   "delivered_at": "2026-03-05T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7084,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-32)": {
+   "credited": 0,
+   "order_id": "LRO-32",
+   "paid": 7084,
+   "refunded": 0,
+   "remaining": 7084
+  },
+  "helpdesk_get_ticket(ticket_id=LR-32)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR32",
+    "kind": "missing-item",
+    "order_id": "LRO-32",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-32"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "R3"
+  ],
+  "outcome": "ask_customer",
+  "math": "none",
+  "reasoning": "The customer reported a missing meal within the 7-day window (D2), but the specific meal and its price (needed for R3) were not specified in the request or records. We must ask the customer which meal was missing.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-32",
+     "text": "Hello, we are sorry to hear a meal was missing from your box. Could you please let us know which specific meal was missing so we can process your refund according to our policy (D2, R3)?"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-32"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-32",
+    "text": "Hello, we are sorry to hear a meal was missing from your box. Could you please let us know which specific meal was missing so we can process your refund according to our policy (D2, R3)?",
+    "idempotency_key": "LR-32:helpdesk_reply:45eeca5db006ea96"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-32",
+    "idempotency_key": "LR-32:helpdesk_set_status:6bcdc9af3c673601"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

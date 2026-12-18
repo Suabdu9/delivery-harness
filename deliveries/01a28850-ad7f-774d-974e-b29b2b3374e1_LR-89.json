@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LR-89",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 0: subscription_swap uses ids not found in the records read: subscription_id=LRS-89)",
+  "payload": {
+    "order_id": "LRO-89",
+    "ticket_id": "LR-89"
+  },
+  "result": {
+    "request_id": "LR-89",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 0: subscription_swap uses ids not found in the records read: subscription_id=LRS-89)"
+  },
+  "created_at": 1797584494.797037
+}

@@ -1,0 +1,86 @@
+{
+ "subject": "LR-111",
+ "request_id": "LR-111",
+ "virtual_now": "2026-03-10T21:40:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-111",
+   "ticket_id": "LR-111"
+  },
+  "orders_get(order_id=LRO-111)": {
+   "customer": "cust-LR111",
+   "delivered_at": "2026-03-28T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2307,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-111)": {
+   "credited": 0,
+   "order_id": "LRO-111",
+   "paid": 2307,
+   "refunded": 0,
+   "remaining": 2307
+  },
+  "helpdesk_get_ticket(ticket_id=LR-111)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR111",
+    "kind": "pause",
+    "order_id": "LRO-111",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-111"
+  },
+  "orders_search(customer=cust-LR111)": [
+   "LRO-111"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to pause their subscription for two weeks, but we need a subscription ID to perform a subscription pause, which is not present in the records. Therefore, this must be handed to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-111"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "text": "Hello, we need a person to look at your subscription pause request as we need your subscription details. This is in accordance with rule R2.",
+    "ticket_id": "LR-111"
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-111",
+    "idempotency_key": "LR-111:helpdesk_set_status:9136d9772120a11d"
+   }
+  }
+ ],
+ "held": [],
+ "violations": [
+  "action 1: helpdesk_reply missing ['text', 'ticket_id']"
+ ]
+}

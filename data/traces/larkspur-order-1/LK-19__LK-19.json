@@ -1,0 +1,161 @@
+{
+ "subject": "LK-19",
+ "request_id": "LK-19",
+ "virtual_now": "2026-03-09T17:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-19",
+   "ticket_id": "LK-19"
+  },
+  "orders_get(order_id=LKO-19)": {
+   "address": "LKO-19 delivery address",
+   "customer": "cust-lko-19",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-19",
+   "lines": [
+    {
+     "allergens": [
+      "nuts"
+     ],
+     "item": "satay",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 3
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-19)": {
+   "credited": 0,
+   "order_id": "LKO-19",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-19)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Box LKO-19 had a meal with nuts though I declared nut allergy. Refund it please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-19",
+    "id": "LK-19",
+    "kind": "message",
+    "order_id": "LKO-19",
+    "status": "open",
+    "text": "Box LKO-19 had a meal with nuts though I declared nut allergy. Refund it please."
+   },
+   "ticket_id": "LK-19"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D1",
+   "D2"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "1250 cents for the satay meal with nuts",
+  "reasoning": "The customer received a meal containing nuts despite declaring a nut allergy (violating rule D1). They requested a refund within 3 days (under the 7-day limit in rule D2). The price of the satay meal is 12.50 (1250 minor units). Since the default approval threshold is strictly above 0 cents, this refund requires approval.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 1250,
+     "order_id": "LKO-19",
+     "reason": "Allergen violation - satay meal contained nuts despite declared allergy (Rule D1, D2)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "Hello, we are very sorry that a meal containing nuts was sent despite your declared allergy. We have requested a refund of 12.50 for the satay meal to your card, which is awaiting final approval per our policy rules D1 and D2.",
+     "ticket_id": "LK-19"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LK-19"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": [
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "status": "solved",
+      "ticket_id": "LK-19"
+     }
+    }
+   ]
+  },
+  "if_rejected": {
+   "actions": [
+    {
+     "tool": "helpdesk_reply",
+     "args": {
+      "text": "Hello, regarding your request for a refund for order LKO-19, the refund was not approved.",
+      "ticket_id": "LK-19"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "status": "open",
+      "ticket_id": "LK-19"
+     }
+    }
+   ]
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "Hello, we are very sorry that a meal containing nuts was sent despite your declared allergy. We have requested a refund of 12.50 for the satay meal to your card, which is awaiting final approval per our policy rules D1 and D2.",
+    "ticket_id": "LK-19",
+    "idempotency_key": "LK-19:helpdesk_reply:943d1881a9f2453a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LK-19",
+    "idempotency_key": "LK-19:helpdesk_set_status:5f192d5e271a2d03"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 1250,
+    "order_id": "LKO-19",
+    "reason": "Allergen violation - satay meal contained nuts despite declared allergy (Rule D1, D2)",
+    "idempotency_key": "LK-19:payments_refund:9bbcafe7c698f75b"
+   },
+   "amount": 1250
+  }
+ ],
+ "violations": []
+}

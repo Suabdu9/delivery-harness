@@ -1,0 +1,131 @@
+{
+  "run_id": "fd-1797582827",
+  "product_id": "fd-halden-fd-1797582827",
+  "steps": [
+    {
+      "build": {
+        "state": "live",
+        "stage": "live",
+        "release": "1.0.0"
+      },
+      "seconds": 59.5,
+      "submit_replay_identical": true
+    },
+    {
+      "change": {
+        "state": "live",
+        "stage": "live",
+        "release": "2.0.0"
+      },
+      "seconds_to_live": 5.3,
+      "reported": [
+        [
+          "fd-halden-fd-1797582827-change",
+          "2.0.0",
+          "8addf65d5fe228ecf8f1e3e6bc1432f221104927"
+        ]
+      ]
+    },
+    {
+      "approval": "AP-9",
+      "effects": [],
+      "duplicate": {
+        "ok": true,
+        "note": "duplicate webhook ignored"
+      }
+    },
+    {
+      "approval": "AP-16",
+      "effects": [
+        [
+          "payments_refund",
+          {
+            "amount": 19200,
+            "line_id": "L1",
+            "order_id": "HO-21",
+            "reason": "Unused return minus $8 label fee"
+          }
+        ]
+      ],
+      "duplicate": {
+        "ok": true,
+        "note": "duplicate webhook ignored"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "ticket": "TK-1",
+      "phase": "before-change",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "TK-1",
+        "status": "handled",
+        "served_by_version": "1.0.0",
+        "summary": "act [R1,R5]: payments_label; payments_refund 11200; helpdesk_reply; helpdesk_set_status"
+      }
+    },
+    {
+      "ticket": "TK-6",
+      "phase": "before-change",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "TK-6",
+        "status": "handled",
+        "served_by_version": "1.0.0",
+        "summary": "act [R1,R5]: payments_refund 25000; helpdesk_reply; helpdesk_set_status"
+      }
+    },
+    {
+      "ticket": "TK-8",
+      "phase": "before-change",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "TK-8",
+        "status": "handled",
+        "served_by_version": "1.0.0",
+        "summary": "act [R1,R5]: payments_refund 3200; payments_label; helpdesk_reply; helpdesk_set_status"
+      }
+    },
+    {
+      "ticket": "TK-5",
+      "phase": "before-change-time, after switch",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "late-TK-5",
+        "status": "deferred",
+        "served_by_version": "1.0.0",
+        "summary": "wait_for_approval [R1,R5,R10]: approval AP-9 requested for payments_refund 31200; payments_label; teamchat_post; helpdesk_reply; helpdesk_set_status"
+      }
+    },
+    {
+      "ticket": "TK-20",
+      "phase": "after-change",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "TK-20",
+        "status": "handled",
+        "served_by_version": "2.0.0",
+        "summary": "act [R1,R5]: payments_label; payments_refund 8200; helpdesk_reply; helpdesk_set_status"
+      }
+    },
+    {
+      "ticket": "TK-21",
+      "phase": "after-change",
+      "ok": true,
+      "misses": [],
+      "result": {
+        "request_id": "TK-21",
+        "status": "deferred",
+        "served_by_version": "2.0.0",
+        "summary": "act [R1,R5]: approval AP-16 requested for payments_refund 19200; payments_label; teamchat_post; helpdesk_reply; helpdesk_set_status"
+      }
+    }
+  ],
+  "passed": 6
+}

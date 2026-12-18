@@ -1,0 +1,94 @@
+{
+ "subject": "LR-33",
+ "request_id": "LR-33",
+ "virtual_now": "2026-03-09T18:22:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-33",
+   "ticket_id": "LR-33"
+  },
+  "orders_get(order_id=LRO-33)": {
+   "customer": "cust-LR33",
+   "delivered_at": "2026-03-06T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7821,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-33)": {
+   "credited": 0,
+   "order_id": "LRO-33",
+   "paid": 7821,
+   "refunded": 0,
+   "remaining": 7821
+  },
+  "helpdesk_get_ticket(ticket_id=LR-33)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR33",
+    "kind": "pause",
+    "order_id": "LRO-33",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-33"
+  },
+  "orders_search({\"customer\": \"cust-LR33\"})": [
+   "LRO-33"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to pause their subscription, but the MOLD rules for pauses (R2) reference cutoffs for upcoming delivery boxes. However, we need a subscription ID to pause a subscription using `subscription_pause`, but the records only provide an `order_id` (LRO-33) which was delivered on 2026-03-06. Since the subscription details are missing and we cannot perform a subscription pause without a subscription ID, and no specific rule handles pausing without subscription metadata, we must hand it to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-33",
+     "text": "Hello, we are passing your request to pause your subscription to a team member to assist you further, as per rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-33"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-33",
+    "text": "Hello, we are passing your request to pause your subscription to a team member to assist you further, as per rule R2.",
+    "idempotency_key": "LR-33:helpdesk_reply:1db3bdf6c06bd1ab"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-33",
+    "idempotency_key": "LR-33:helpdesk_set_status:f85ba1f7842d75b1"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,115 @@
+{
+ "subject": "LR-108",
+ "request_id": "LR-108",
+ "virtual_now": "2026-03-10T20:37:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-108",
+   "ticket_id": "LR-108"
+  },
+  "orders_get(order_id=LRO-108)": {
+   "customer": "cust-LR108",
+   "delivered_at": "2026-03-25T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9096,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-108)": {
+   "credited": 0,
+   "order_id": "LRO-108",
+   "paid": 9096,
+   "refunded": 0,
+   "remaining": 9096
+  },
+  "helpdesk_get_ticket(ticket_id=LR-108)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR108",
+    "kind": "skip",
+    "order_id": "LRO-108",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-108"
+  },
+  "orders_search(customer=cust-LR108)": [
+   "LRO-108"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-108\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-108",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The subscription has delivery_day 'thu'. The request time is 2026-03-10T20:37:00Z (Tuesday). Under rule R2, Thursday boxes close Tuesday 12:00. Since 2026-03-10T20:37:00Z is after Tuesday 12:00, the change after the cutoff applies to the following week. Wait, let's look at the subscription skip tool. We need to skip the appropriate week. Wait, let's find the subscription ID, which is LRS-108. We need to skip next week's box. Let's use subscription_skip for LRS-108.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-108",
+     "week": "2026-03-26"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-108",
+     "text": "We have skipped your delivery following the cutoff time, per rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-108"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-108",
+    "week": "2026-03-26",
+    "idempotency_key": "LR-108:subscription_skip:8f24ec672567887e"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-108",
+    "text": "We have skipped your delivery following the cutoff time, per rule R2.",
+    "idempotency_key": "LR-108:helpdesk_reply:d04ebc65a92d9368"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-108",
+    "idempotency_key": "LR-108:helpdesk_set_status:c2e2a390fb4c5042"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

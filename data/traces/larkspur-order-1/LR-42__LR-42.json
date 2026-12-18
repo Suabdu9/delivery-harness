@@ -1,0 +1,76 @@
+{
+ "subject": "LR-42",
+ "request_id": "LR-42",
+ "virtual_now": "2026-03-09T21:31:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-42",
+   "ticket_id": "LR-42"
+  },
+  "orders_get(order_id=LRO-42)": {
+   "customer": "cust-LR42",
+   "delivered_at": "2026-03-15T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5454,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-42)": {
+   "credited": 0,
+   "order_id": "LRO-42",
+   "paid": 5454,
+   "refunded": 0,
+   "remaining": 5454
+  },
+  "helpdesk_get_ticket(ticket_id=LR-42)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR42",
+    "kind": "skip",
+    "order_id": "LRO-42",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-42"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box for order LRO-42. However, the subscription_id is not provided in the records, making it impossible to execute the skip tool. Per the rules, when information the rules need is missing or we cannot execute due to missing record identifiers like subscription_id, we must hand it to a person or ask if subscription id was known, but since we lack subscription info and need a subscription_id for `subscription_skip`, we hand to person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-42",
+     "text": "Hello, we received your request to skip your box. Because we need your subscription details to process this, we've passed your request to our team to help you further. (Rule R2)"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-42",
+    "text": "Hello, we received your request to skip your box. Because we need your subscription details to process this, we've passed your request to our team to help you further. (Rule R2)",
+    "idempotency_key": "LR-42:helpdesk_reply:2b40ebfe74283130"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

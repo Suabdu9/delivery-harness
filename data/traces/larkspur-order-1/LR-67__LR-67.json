@@ -1,0 +1,59 @@
+{
+ "subject": "LR-67",
+ "request_id": "LR-67",
+ "virtual_now": "2026-03-10T06:16:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-67",
+   "ticket_id": "LR-67"
+  },
+  "orders_get(order_id=LRO-67)": {
+   "customer": "cust-LR67",
+   "delivered_at": "2026-03-12T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5879,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-67)": {
+   "credited": 0,
+   "order_id": "LRO-67",
+   "paid": 5879,
+   "refunded": 0,
+   "remaining": 5879
+  },
+  "helpdesk_get_ticket(ticket_id=LR-67)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR67",
+    "kind": "address",
+    "order_id": "LRO-67",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-67"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer is asking to change the address for their order (LRO-67), but the rules do not provide a tool to change an address directly in the system via a specific 'change address' action tool in the schema (the only tools available for subscriptions are skip, pause, swap, cancel, and orders_update_address is available, but wait, orders_update_address exists!). Let's check if orders_update_address is a valid write tool: yes, orders_update_address. Wait, does R2 cover address changes? R2 says 'Each delivery day has a packing cutoff... A change after the cutoff applies to the following week.' Wait, the delivery date is 2026-03-12 (Thursday). Packing cutoff for Thursday boxes is Tuesday 18:00. Today is 2026-03-10 (Tuesday) 06:16:00Z, which is before Tuesday 18:00. Therefore, the address change can be applied to the current box. We can use orders_update_address.",
+  "need_reads": [],
+  "actions": [],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [],
+ "held": [],
+ "violations": []
+}

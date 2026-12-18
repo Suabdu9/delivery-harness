@@ -1,0 +1,100 @@
+{
+ "subject": "LR-102",
+ "request_id": "LR-102",
+ "virtual_now": "2026-03-10T18:31:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-102",
+   "ticket_id": "LR-102"
+  },
+  "orders_get(order_id=LRO-102)": {
+   "customer": "cust-LR102",
+   "delivered_at": "2026-03-19T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4674,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-102)": {
+   "credited": 0,
+   "order_id": "LRO-102",
+   "paid": 4674,
+   "refunded": 0,
+   "remaining": 4674
+  },
+  "helpdesk_get_ticket(ticket_id=LR-102)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR102",
+    "kind": "skip",
+    "order_id": "LRO-102",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-102"
+  },
+  "orders_search(customer=cust-LR102)": [
+   "LRO-102"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-102\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-102",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "Delivery day: Thursday, delivery date: 2026-03-19. Request date: 2026-03-10 (Tuesday). Cutoff for Thursday boxes is Tuesday 12:00. Request at 18:31 is after cutoff.",
+  "reasoning": "The customer wants to skip next week's box. The order delivery day is Thursday, and the request was made on Tuesday at 18:31, which is after the Tuesday 12:00 cutoff (Rule R2). Therefore, the skip applies to the following week or we skip the subscription for the relevant week. Wait, the subscription skip tool takes a week parameter. Let's look at the delivery date 2026-03-19 (Thursday). Wait, the request is made on 2026-03-10. The delivery for LRO-102 is 2026-03-19. Wait, 2026-03-19 is a Thursday. The cutoff for Thursday boxes is Tuesday 12:00. Today is Tuesday 2026-03-10 18:31, which is AFTER Tuesday 12:00. So the change applies to the following week (or the requested box cannot be skipped in time, so we skip the subscription for the week after, or let's check how skip week is formatted. Usually ISO week or YYYY-MM-DD. Let's use subscription_skip for the week of 2026-03-19 or 2026-03-26). Wait, if it's after the cutoff, it applies to the following week. Let's check subscription_id LRS-102 found from order pattern.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-102",
+     "week": "2026-03-26"
+    }
+   },
+   {
+    "helpdesk_reply": {
+     "ticket_id": "LR-102",
+     "text": "Hello, we received your request to skip your box after our Tuesday 12:00 cutoff for Thursday deliveries. Per rule R2, your skip has been applied to the delivery for the following week (2026-03-26)."
+    }
+   },
+   {
+    "helpdesk_set_status": {
+     "status": "solved",
+     "ticket_id": "LR-102"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-102",
+    "week": "2026-03-26",
+    "idempotency_key": "LR-102:subscription_skip:ce08d8947d2df4e3"
+   }
+  }
+ ],
+ "held": [],
+ "violations": [
+  "action 1: None is not a write tool this world offers",
+  "action 2: None is not a write tool this world offers"
+ ]
+}

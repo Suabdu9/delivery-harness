@@ -1,0 +1,131 @@
+{
+ "subject": "LK-21",
+ "request_id": "LK-21",
+ "virtual_now": "2026-03-10T14:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-21",
+   "ticket_id": "LK-21"
+  },
+  "orders_get(order_id=LKO-21)": {
+   "address": "LKO-21 delivery address",
+   "customer": "cust-lko-21",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-21",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-21)": {
+   "credited": 0,
+   "order_id": "LKO-21",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-21)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Three meals missing from LKO-21 (3 x 12.50).",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-21",
+    "id": "LK-21",
+    "kind": "message",
+    "order_id": "LKO-21",
+    "status": "open",
+    "text": "Three meals missing from LKO-21 (3 x 12.50)."
+   },
+   "ticket_id": "LK-21"
+  },
+  "orders_search(customer=cust-lko-21)": [
+   "LKO-21"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R3"
+  ],
+  "outcome": "act",
+  "math": "3 * 12.50 = 37.50 EUR = 3750 cents. Threshold for approval is > 2000 cents (\u20ac20). 3750 > 2000.",
+  "reasoning": "The customer reported 3 missing meals from order LKO-21, each priced at 12.50 (total 3750 cents). According to rule R3, missing items are refunded to the card. Since the amount is strictly over \u20ac20 (\u20ac37.50), it requires Aoife's approval in #accounts as per the active change. The refund action will be submitted, which will place it in waiting on approval.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 3750,
+     "order_id": "LKO-21",
+     "reason": "Three missing meals"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-21",
+     "text": "We have submitted a refund of \u20ac37.50 to your card for the three missing meals, resting on rule R3. This is waiting on accounts approval."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LK-21"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-21",
+    "text": "We have submitted a refund of \u20ac37.50 to your card for the three missing meals, resting on rule R3. This is waiting on accounts approval.",
+    "idempotency_key": "LK-21:helpdesk_reply:0d0a50162976dc88"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LK-21",
+    "idempotency_key": "LK-21:helpdesk_set_status:7bdb10dc19d57f98"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 3750,
+    "order_id": "LKO-21",
+    "reason": "Three missing meals",
+    "idempotency_key": "LK-21:payments_refund:40922ad3f3271f87"
+   },
+   "amount": 3750
+  }
+ ],
+ "violations": []
+}

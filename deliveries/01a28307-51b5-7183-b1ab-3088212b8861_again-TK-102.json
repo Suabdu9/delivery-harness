@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28307-51b5-7183-b1ab-3088212b8861:again-TK-102",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "deferred",
+  "summary": "refund $412.00 [R1]",
+  "payload": {
+    "order_id": "HO-102",
+    "ticket_id": "TK-102"
+  },
+  "result": {
+    "request_id": "again-TK-102",
+    "status": "deferred",
+    "served_by_version": "2.0.0",
+    "summary": "refund $412.00 [R1]"
+  },
+  "created_at": 1797495929.661842
+}

@@ -1,0 +1,94 @@
+{
+ "subject": "LR-97",
+ "request_id": "LR-97",
+ "virtual_now": "2026-03-10T16:46:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-97",
+   "ticket_id": "LR-97"
+  },
+  "orders_get(order_id=LRO-97)": {
+   "customer": "cust-LR97",
+   "delivered_at": "2026-03-14T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9989,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-97)": {
+   "credited": 0,
+   "order_id": "LRO-97",
+   "paid": 9989,
+   "refunded": 0,
+   "remaining": 9989
+  },
+  "helpdesk_get_ticket(ticket_id=LR-97)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR97",
+    "kind": "address",
+    "order_id": "LRO-97",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-97"
+  },
+  "orders_search(customer=cust-LR97)": [
+   "LRO-97"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to change their address for the next box (order LRO-97, delivered on 2026-03-14, which is a Saturday). Under rule R2, Saturday boxes close Thursday 18:00. However, the customer text is empty in the ticket payload or missing the actual new address details, and the request lacks the new address to update. Wait, looking at helpdesk_get_ticket, text says 'Please send my next box to my new address.' but does not contain the actual new address. Wait, if address is missing, we need to ask the customer, OR since no address is provided, we cannot perform the update. Wait, the prompt says 'If information the rules need is missing from the request, ask the customer for it and take no other action'. Let's check if the new address is missing. Yes, 'my new address' is not specified. Wait, can we ask the customer for the new address? Yes, 'ask_customer' outcome. But wait, is there a rule for address change cutoff? R2 covers skips, pauses, changes, meal swaps. Let's ask the customer for the new address.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-97",
+     "text": "Hello! Could you please provide your new address so we can update your upcoming delivery? This is in accordance with our delivery and change policies [R2]."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-97"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-97",
+    "text": "Hello! Could you please provide your new address so we can update your upcoming delivery? This is in accordance with our delivery and change policies [R2].",
+    "idempotency_key": "LR-97:helpdesk_reply:839baf4c052c954b"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-97",
+    "idempotency_key": "LR-97:helpdesk_set_status:a66d57ad5b5a8803"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

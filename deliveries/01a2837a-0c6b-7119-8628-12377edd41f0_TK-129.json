@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2837a-0c6b-7119-8628-12377edd41f0:TK-129",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handoff [R11]",
+  "payload": {
+    "order_id": "HO-129",
+    "ticket_id": "TK-129"
+  },
+  "result": {
+    "request_id": "TK-129",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handoff [R11]"
+  },
+  "created_at": 1797503157.4778144
+}

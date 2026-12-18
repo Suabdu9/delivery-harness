@@ -1,0 +1,19 @@
+{
+  "request_id": "fd-1797582634:TK-21",
+  "product_id": "fd-halden-fd-1797582634",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "deferred",
+  "summary": "wait_for_approval [R1,R5,R10]: approval AP-14 requested for payments_refund 19200; helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "ticket_id": "TK-21",
+    "order_id": "HO-21"
+  },
+  "result": {
+    "request_id": "TK-21",
+    "status": "deferred",
+    "served_by_version": "2.0.0",
+    "summary": "wait_for_approval [R1,R5,R10]: approval AP-14 requested for payments_refund 19200; helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797582673.9117632
+}

@@ -1,0 +1,106 @@
+{
+ "subject": "LR-39",
+ "request_id": "LR-39",
+ "virtual_now": "2026-03-09T20:28:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-39",
+   "ticket_id": "LR-39"
+  },
+  "orders_get(order_id=LRO-39)": {
+   "customer": "cust-LR39",
+   "delivered_at": "2026-03-12T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3243,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-39)": {
+   "credited": 0,
+   "order_id": "LRO-39",
+   "paid": 3243,
+   "refunded": 0,
+   "remaining": 3243
+  },
+  "helpdesk_get_ticket(ticket_id=LR-39)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR39",
+    "kind": "pause",
+    "order_id": "LRO-39",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-39"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "delivered_at: 2026-03-12 (Thursday). Thursday boxes close Tuesday 18:00.",
+  "reasoning": "The customer requested a pause for two weeks. According to rule R2, Thursday boxes have a cutoff of Tuesday 18:00. The request was made on Monday 2026-03-09, which is before the cutoff. We can pause the subscription.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRO-39",
+     "until_week": "2026-W13"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-39",
+     "text": "Your subscription has been paused. This decision rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-39"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRO-39",
+    "until_week": "2026-W13",
+    "idempotency_key": "LR-39:subscription_pause:1dbe0b989fdcfee9"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-39",
+    "text": "Your subscription has been paused. This decision rests on rule R2.",
+    "idempotency_key": "LR-39:helpdesk_reply:03b92f8a16d3d2c8"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-39",
+    "idempotency_key": "LR-39:helpdesk_set_status:44e5d03d4a9fd667"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

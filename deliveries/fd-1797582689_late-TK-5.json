@@ -1,0 +1,19 @@
+{
+  "request_id": "fd-1797582689:late-TK-5",
+  "product_id": "fd-halden-fd-1797582689",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "deferred",
+  "summary": "wait_for_approval [R1,R5,R10]: approval AP-9 requested for payments_refund 31200; teamchat_post; helpdesk_note; helpdesk_set_status",
+  "payload": {
+    "ticket_id": "TK-5",
+    "order_id": "HO-5"
+  },
+  "result": {
+    "request_id": "late-TK-5",
+    "status": "deferred",
+    "served_by_version": "1.0.0",
+    "summary": "wait_for_approval [R1,R5,R10]: approval AP-9 requested for payments_refund 31200; teamchat_post; helpdesk_note; helpdesk_set_status"
+  },
+  "created_at": 1797582751.3676782
+}

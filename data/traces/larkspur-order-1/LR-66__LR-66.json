@@ -1,0 +1,106 @@
+{
+ "subject": "LR-66",
+ "request_id": "LR-66",
+ "virtual_now": "2026-03-10T05:55:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-66",
+   "ticket_id": "LR-66"
+  },
+  "orders_get(order_id=LRO-66)": {
+   "customer": "cust-LR66",
+   "delivered_at": "2026-03-11T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5142,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-66)": {
+   "credited": 0,
+   "order_id": "LRO-66",
+   "paid": 5142,
+   "refunded": 0,
+   "remaining": 5142
+  },
+  "helpdesk_get_ticket(ticket_id=LR-66)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR66",
+    "kind": "skip",
+    "order_id": "LRO-66",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-66"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box for order LRO-66. According to rule R2, skips must adhere to packing cutoffs. The request was made on 2026-03-10, which is before the cutoff for the upcoming delivery, so the skip is applied.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRO-66",
+     "week": "2026-W11"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "Hello, we have processed your request to skip next week's box. This decision rests on rule R2.",
+     "ticket_id": "LR-66"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-66"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRO-66",
+    "week": "2026-W11",
+    "idempotency_key": "LR-66:subscription_skip:8e152bb3cfceb0ab"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "Hello, we have processed your request to skip next week's box. This decision rests on rule R2.",
+    "ticket_id": "LR-66",
+    "idempotency_key": "LR-66:helpdesk_reply:546cbfc7e46a9575"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-66",
+    "idempotency_key": "LR-66:helpdesk_set_status:ee22e8dc91eee33d"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

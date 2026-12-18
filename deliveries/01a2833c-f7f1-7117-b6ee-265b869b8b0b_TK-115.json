@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2833c-f7f1-7117-b6ee-265b869b8b0b:TK-115",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "replacement [R3,R5]",
+  "payload": {
+    "order_id": "HO-115",
+    "ticket_id": "TK-115"
+  },
+  "result": {
+    "request_id": "TK-115",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "replacement [R3,R5]"
+  },
+  "created_at": 1797498350.9826229
+}

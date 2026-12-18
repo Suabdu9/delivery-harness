@@ -1,0 +1,91 @@
+{
+ "subject": "LR-36",
+ "request_id": "LR-36",
+ "virtual_now": "2026-03-09T19:25:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-36",
+   "ticket_id": "LR-36"
+  },
+  "orders_get(order_id=LRO-36)": {
+   "customer": "cust-LR36",
+   "delivered_at": "2026-03-09T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 10032,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-36)": {
+   "credited": 0,
+   "order_id": "LRO-36",
+   "paid": 10032,
+   "refunded": 0,
+   "remaining": 10032
+  },
+  "helpdesk_get_ticket(ticket_id=LR-36)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR36",
+    "kind": "skip",
+    "order_id": "LRO-36",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-36"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box, but subscription skip tools require a subscription ID which is not provided in the order record, or a specific subscription context. Since the MOLD rules don't fully cover subscription skips without a subscription ID, and we lack subscription records, we hand this to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-36",
+     "text": "Hello, we are unable to automatically process your skip request at this time. A member of our team will assist you shortly. This decision rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-36"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-36",
+    "text": "Hello, we are unable to automatically process your skip request at this time. A member of our team will assist you shortly. This decision rests on rule R2.",
+    "idempotency_key": "LR-36:helpdesk_reply:3c292e72e4b7c7f6"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-36",
+    "idempotency_key": "LR-36:helpdesk_set_status:ad67cfd38213bcf7"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

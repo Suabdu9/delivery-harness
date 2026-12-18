@@ -1,0 +1,12 @@
+# credentials: API keys, relay key (never committed)
+secrets/
+# the state database stores each run's world tokens
+data/*.db
+data/*.db-*
+# raw relay items carry world tokens (factory_token / app_token)
+relay/raw_items.jsonl
+# product repositories are their own git repositories, pushed separately
+repos/
+__pycache__/
+*.pyc
+.pytest_cache/

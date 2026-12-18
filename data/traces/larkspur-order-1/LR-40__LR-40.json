@@ -1,0 +1,91 @@
+{
+ "subject": "LR-40",
+ "request_id": "LR-40",
+ "virtual_now": "2026-03-09T20:49:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-40",
+   "ticket_id": "LR-40"
+  },
+  "orders_get(order_id=LRO-40)": {
+   "customer": "cust-LR40",
+   "delivered_at": "2026-03-13T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3980,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-40)": {
+   "credited": 0,
+   "order_id": "LRO-40",
+   "paid": 3980,
+   "refunded": 0,
+   "remaining": 3980
+  },
+  "helpdesk_get_ticket(ticket_id=LR-40)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR40",
+    "kind": "skip",
+    "order_id": "LRO-40",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-40"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The order LRO-40 was delivered on 2026-03-13. We need to check which delivery day/week this applies to, but rule R2 governs skips based on packing cutoffs. However, since order LRO-40 is already delivered, skipping a future subscription week requires subscription information which is not present in the records. Wait, let's check if there is a subscription id or if we need reads. The request gives order_id LRO-40 and ticket_id LR-40. Let's see if we need reads or hand to person. Wait, the prompt says 'If a MOLD rule says a person must handle it...'. Actually, let's look at R2: 'Each delivery day has a packing cutoff... A change after the cutoff applies to the following week.' But since no subscription ID is provided to skip, and we only have an order_id LRO-40 which is already delivered, we cannot skip an order that is already delivered. Thus, this must be handled by a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-40",
+     "text": "Hello, since order LRO-40 has already been delivered, skipping next week's box requires checking your subscription details. I have handed your request to our team to assist you further. This is in accordance with rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-40"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-40",
+    "text": "Hello, since order LRO-40 has already been delivered, skipping next week's box requires checking your subscription details. I have handed your request to our team to assist you further. This is in accordance with rule R2.",
+    "idempotency_key": "LR-40:helpdesk_reply:4cbc3c9634a846e2"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-40",
+    "idempotency_key": "LR-40:helpdesk_set_status:72fe440cc7b55dde"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

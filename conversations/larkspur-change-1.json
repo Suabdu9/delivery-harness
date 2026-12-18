@@ -1,0 +1,150 @@
+{
+  "order_id": "larkspur-change-1",
+  "product_id": "larkspur-order-1",
+  "kind": "change",
+  "change_text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+  "base_version": "1.0.0",
+  "mold": {
+    "client": "Larkspur Pantry",
+    "request_kinds": [
+      {
+        "kind": "skip",
+        "handle": "skip",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      },
+      {
+        "kind": "pause",
+        "handle": "pause",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      },
+      {
+        "kind": "cancel",
+        "handle": "cancel",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      },
+      {
+        "kind": "change address",
+        "handle": "change_address",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      },
+      {
+        "kind": "swap meal",
+        "handle": "swap_meal",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      },
+      {
+        "kind": "missing or spoiled item complaint",
+        "handle": "complaint",
+        "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
+      }
+    ],
+    "rules": [
+      {
+        "id": "D1",
+        "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+        "applies_to": "allergens",
+        "source": "Tell us your allergens in your account; we never pack a meal containing one of them. [doc:policy:allergens]"
+      },
+      {
+        "id": "D2",
+        "text": "Missing or damaged items are refunded to your card; contact us within 7 days.",
+        "applies_to": "refunds",
+        "source": "Missing or damaged items are refunded to your card; contact us within 7 days. [doc:policy:changes]"
+      },
+      {
+        "id": "R1",
+        "text": "Merge the second ticket into the first and act once when duplicate complaints are submitted by the same customer for the same missing or spoiled meal within 24 hours.",
+        "applies_to": "duplicate complaints",
+        "source": "Customers often complain twice about the same box. Merge the second ticket into the first and act once. [roisin]"
+      },
+      {
+        "id": "R2",
+        "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 12:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
+        "applies_to": "skips, pauses, changes, meal swaps",
+        "source": "Thursday's packing cutoff moves to Tuesday 12:00. (change order)",
+        "changed_by": "change order"
+      },
+      {
+        "id": "R3",
+        "text": "Missing items are refunded to the card at the meal's price.",
+        "applies_to": "missing items",
+        "source": "Missing items are refunded to the card at the meal's price. [aoife]"
+      },
+      {
+        "id": "R4",
+        "text": "Spoiled items with a photo are refunded to the card, and without a photo ask for one and move no money.",
+        "applies_to": "spoiled items",
+        "source": "spoiled items with a photo are refunded to the card instead of credited. (change order)",
+        "changed_by": "change order"
+      }
+    ],
+    "ask_customer_when": [
+      {
+        "condition": "A spoiled item complaint is submitted without a photo",
+        "source": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money. [aoife]"
+      }
+    ],
+    "statuses": {
+      "solved": null,
+      "waiting_on_customer": null,
+      "with_person": null
+    },
+    "unknowns": [
+      "Exact cut-off time and timezone for address changes if different from packing cutoffs",
+      "Specific conditions or monetary thresholds requiring human escalation for spoiled or missing item complaints",
+      "Exact wording or template for denied refund requests",
+      "Specific status required in the ledger when a subscription is paused mid-billing cycle",
+      "Account status code to be logged when a subscription refund is processed",
+      "Error workflow when payment details are missing during a refund request",
+      "Reconciliation method for partial refunds against original billing invoice",
+      "Report or export needed for weekly accounts reconciliation",
+      "Step to take if a customer receives a duplicate refund for a reported missing item"
+    ],
+    "parameters": [],
+    "handoff_when": [],
+    "systems": [],
+    "approval": {
+      "required_when": "refunds for missing items are strictly over \u20ac20",
+      "threshold_cents": 2000,
+      "strictly_above": true,
+      "channel": "accounts",
+      "source": "change order: Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a",
+      "changed_by": "change order"
+    },
+    "reply": {
+      "style": "short, plain, polite; say what was decided and which policy rule it rests on",
+      "must_include": [
+        "the decision",
+        "the rule it rests on"
+      ],
+      "sign_off": null,
+      "source": "no reply style was stated"
+    },
+    "defaults": [
+      "change: approval limit: model said 2000, change text says 30000; enforcing 2000"
+    ],
+    "documents": {
+      "policy:allergens": "Allergens\nTell us your allergens in your account; we never pack a meal containing one of them.",
+      "policy:changes": "Changing your box\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+    },
+    "interview": [
+      "[roisin] Q: What is the exact cut-off time and timezone for a customer to skip, pause, or change an address for their delivery? A: Most tickets are skips, pauses and address changes; a few are complaints.",
+      "[roisin] Q: What exact wording or template must we use when replying to a customer whose refund request was denied? A: We want every customer sorted the same day. Ask me about anything specific.",
+      "[roisin] Q: How should the system handle duplicate complaints submitted by the same customer for the same missing or spoiled meal within 24 hours? A: Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
+      "[declan] Q: What is the exact cutoff time and day for kitchen production labels when a meal swap occurs? A: Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
+      "[aoife] Q: What is the exact financial threshold for an automated refund versus requiring manual finance approval? A: Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+      "[aoife] Q: What specific status does accounts require in the ledger when a subscription is paused mid-billing cycle? A: At 09:00: Refunds and store credit both went up this month in the accounts.",
+      "[tomas] Q: What exact monetary threshold requires human approval before issuing a refund? A: I look after our office customers. What would you like to know?",
+      "[tomas] Q: When a subscription refund is processed, which specific account status code should be logged? A: At 09:00: Subscription numbers grew again after the spring menu went out.",
+      "[tomas] Q: What step should be taken if a customer receives a duplicate refund for a reported missing item? A: About twenty office customers order every week."
+    ],
+    "change_orders": [
+      {
+        "order_id": "larkspur-change-1",
+        "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+        "effective_from": "2026-03-10T13:00:00Z"
+      }
+    ]
+  },
+  "effective_from": "2026-03-10T13:00:00Z"
+}

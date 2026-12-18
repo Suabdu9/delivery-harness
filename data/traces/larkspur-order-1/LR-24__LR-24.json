@@ -1,0 +1,76 @@
+{
+ "subject": "LR-24",
+ "request_id": "LR-24",
+ "virtual_now": "2026-03-09T15:13:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-24",
+   "ticket_id": "LR-24"
+  },
+  "orders_get(order_id=LRO-24)": {
+   "customer": "cust-LR24",
+   "delivered_at": "2026-03-25T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 10188,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-24)": {
+   "credited": 0,
+   "order_id": "LRO-24",
+   "paid": 10188,
+   "refunded": 0,
+   "remaining": 10188
+  },
+  "helpdesk_get_ticket(ticket_id=LR-24)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR24",
+    "kind": "skip",
+    "order_id": "LRO-24",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-24"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box for order LRO-24 (delivered 2026-03-25). Rule R2 states cutoffs for delivery days, but we need the delivery day of the week to determine if the cutoff has passed, or subscription context which is not fully specified here since LRO-24 is already delivered (delivered_at: 2026-03-25, which is in the future relative to today 2026-03-09? Wait, delivered_at is 2026-03-25, today is 2026-03-09). Let's check subscription details or hand to person as subscription skip tool requires a subscription_id which is not in the records for LRO-24.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-24",
+     "text": "Hello, I am passing your request to skip your box to our team as we need to verify your subscription details. This is in accordance with rule R2."
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-24",
+    "text": "Hello, I am passing your request to skip your box to our team as we need to verify your subscription details. This is in accordance with rule R2.",
+    "idempotency_key": "LR-24:helpdesk_reply:9cec9f5f15e68e0c"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

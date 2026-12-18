@@ -1,0 +1,54 @@
+{
+ "subject": "LR-114",
+ "request_id": "LR-114",
+ "virtual_now": "2026-03-10T22:43:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-114",
+   "ticket_id": "LR-114"
+  },
+  "orders_get(order_id=LRO-114)": {
+   "customer": "cust-LR114",
+   "delivered_at": "2026-03-03T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4518,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-114)": {
+   "credited": 0,
+   "order_id": "LRO-114",
+   "paid": 4518,
+   "refunded": 0,
+   "remaining": 4518
+  },
+  "helpdesk_get_ticket(ticket_id=LR-114)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR114",
+    "kind": "skip",
+    "order_id": "LRO-114",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-114"
+  },
+  "orders_search(customer=cust-LR114)": [
+   "LRO-114"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. However, looking at the subscription or order records, we need to know the subscription ID to perform a skip, but no subscription ID is present in the records, and the rules require finding it or handing it to a person if we cannot process it. Wait, let's check if we can find a subscription ID using `orders_get_subscription` or similar, but wait, the instructions say 'If you need a record you don't have ... return need_reads'. Wait, let's see if there's a subscription record. The order is LRO-114, so subscription might be LRS-114. Let's do a need_read for `orders_get_subscription` with `subscription_id: LRS-114`."
+ },
+ "approved": [],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,91 @@
+{
+ "subject": "LR-65",
+ "request_id": "LR-65",
+ "virtual_now": "2026-03-10T05:34:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-65",
+   "ticket_id": "LR-65"
+  },
+  "orders_get(order_id=LRO-65)": {
+   "customer": "cust-LR65",
+   "delivered_at": "2026-03-10T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4405,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-65)": {
+   "credited": 0,
+   "order_id": "LRO-65",
+   "paid": 4405,
+   "refunded": 0,
+   "remaining": 4405
+  },
+  "helpdesk_get_ticket(ticket_id=LR-65)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR65",
+    "kind": "swap",
+    "order_id": "LRO-65",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-65"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "Delivery is Tuesday 2026-03-10. Cutoff is Sunday 18:00 before the delivery week.",
+  "reasoning": "The customer wants to swap a meal for next week. Per rule R2, changes after the cutoff apply to the following week.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-65",
+     "text": "Hello, your meal swap request was received after the packing cutoff and will apply to the following week per rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-65"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-65",
+    "text": "Hello, your meal swap request was received after the packing cutoff and will apply to the following week per rule R2.",
+    "idempotency_key": "LR-65:helpdesk_reply:aec6cee5c07fc841"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-65",
+    "idempotency_key": "LR-65:helpdesk_set_status:17eca16856981a90"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

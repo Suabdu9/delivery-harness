@@ -1,0 +1,130 @@
+{
+ "subject": "LK-23",
+ "request_id": "LK-23",
+ "virtual_now": "2026-03-10T16:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-23",
+   "ticket_id": "LK-23"
+  },
+  "orders_get(order_id=LKO-23)": {
+   "address": "LKO-23 delivery address",
+   "customer": "cust-lko-23",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-23",
+   "lines": [
+    {
+     "item": "fish pie",
+     "kind": "meal",
+     "price": "14.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    }
+   ],
+   "total": 6400,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-23)": {
+   "credited": 0,
+   "order_id": "LKO-23",
+   "paid": 6400,
+   "refunded": 0,
+   "remaining": 6400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-23)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Spoiled fish in LKO-23, photo attached.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-23",
+    "id": "LK-23",
+    "kind": "message",
+    "order_id": "LKO-23",
+    "status": "open",
+    "text": "Spoiled fish in LKO-23, photo attached."
+   },
+   "ticket_id": "LK-23"
+  },
+  "orders_search(customer=cust-lko-23)": [
+   "LKO-23"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R4",
+   "D2"
+  ],
+  "outcome": "act",
+  "math": "fish pie price = 14.00 = 1400 cents. Refund amount: 1400 cents.",
+  "reasoning": "The customer reported spoiled fish in order LKO-23 with a photo attached. Under rule R4 (as changed by the force order), spoiled items with a photo are refunded to the card. Rule D2 specifies refunds go to the card. The amount is 1400 cents, which is not strictly over \u20ac20 (threshold is 2000 cents), so no approval is required.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 1400,
+     "order_id": "LKO-23",
+     "reason": "Spoiled fish with photo"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have processed a refund of \u20ac14.00 to your card for the spoiled fish in order LKO-23. This rests on rules R4 and D2.",
+     "ticket_id": "LK-23"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LK-23"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 1400,
+    "order_id": "LKO-23",
+    "reason": "Spoiled fish with photo",
+    "idempotency_key": "LK-23:payments_refund:0d611608a0d9bab9"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have processed a refund of \u20ac14.00 to your card for the spoiled fish in order LKO-23. This rests on rules R4 and D2.",
+    "ticket_id": "LK-23",
+    "idempotency_key": "LK-23:helpdesk_reply:6d18d7af8fba5d67"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LK-23",
+    "idempotency_key": "LK-23:helpdesk_set_status:dccff9a986ae32e2"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

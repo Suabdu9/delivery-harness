@@ -1,0 +1,91 @@
+{
+ "subject": "LR-30",
+ "request_id": "LR-30",
+ "virtual_now": "2026-03-09T17:19:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-30",
+   "ticket_id": "LR-30"
+  },
+  "orders_get(order_id=LRO-30)": {
+   "customer": "cust-LR30",
+   "delivered_at": "2026-03-03T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5610,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-30)": {
+   "credited": 0,
+   "order_id": "LRO-30",
+   "paid": 5610,
+   "refunded": 0,
+   "remaining": 5610
+  },
+  "helpdesk_get_ticket(ticket_id=LR-30)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR30",
+    "kind": "skip",
+    "order_id": "LRO-30",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-30"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "hand_to_person",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box for order LRO-30 delivered on 2026-03-03. However, subscription skipping tool requires a subscription_id which is not present in the order record, and the request is to skip 'next week's box' without specifying the exact week string. Rule R2 handles delivery day cutoffs, but since we lack the subscription ID to perform a skip, we must hand it to a person or ask for subscription details. Wait, the prompt says 'If information the rules need is missing from the request, ask the customer for it and take no other action'. But wait, let's check if subscription_id is needed. The tool `subscription_skip` requires `subscription_id` and `week`. Since we don't have a subscription ID in the records, we should hand it to a person or ask customer. Let's look at the rules: subscription skip requires a subscription_id. We only have order_id LRO-30. Let's check `orders_get_subscription` if we had subscription id. Since we don't, we hand to a person.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-30",
+     "text": "Hello, we need your subscription details to process your skip request per rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-30"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-30",
+    "text": "Hello, we need your subscription details to process your skip request per rule R2.",
+    "idempotency_key": "LR-30:helpdesk_reply:0335178253c2020f"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-30",
+    "idempotency_key": "LR-30:helpdesk_set_status:a92c757e786f4830"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

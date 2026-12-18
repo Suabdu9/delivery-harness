@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LK-1",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 0: payments_refund - can't read what is left to refund on LKO-1/None, so the cap can't be checked)",
+  "payload": {
+    "order_id": "LKO-1",
+    "ticket_id": "LK-1"
+  },
+  "result": {
+    "request_id": "LK-1",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 0: payments_refund - can't read what is left to refund on LKO-1/None, so the cap can't be checked)"
+  },
+  "created_at": 1797583448.0043995
+}

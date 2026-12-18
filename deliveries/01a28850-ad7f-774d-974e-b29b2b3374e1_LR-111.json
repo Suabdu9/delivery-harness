@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LR-111",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 1: helpdesk_reply missing ['text', 'ticket_id'])",
+  "payload": {
+    "order_id": "LRO-111",
+    "ticket_id": "LR-111"
+  },
+  "result": {
+    "request_id": "LR-111",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 1: helpdesk_reply missing ['text', 'ticket_id'])"
+  },
+  "created_at": 1797584743.7260067
+}

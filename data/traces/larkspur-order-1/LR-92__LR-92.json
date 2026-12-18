@@ -1,0 +1,94 @@
+{
+ "subject": "LR-92",
+ "request_id": "LR-92",
+ "virtual_now": "2026-03-10T15:01:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-92",
+   "ticket_id": "LR-92"
+  },
+  "orders_get(order_id=LRO-92)": {
+   "customer": "cust-LR92",
+   "delivered_at": "2026-03-09T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 6304,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-92)": {
+   "credited": 0,
+   "order_id": "LRO-92",
+   "paid": 6304,
+   "refunded": 0,
+   "remaining": 6304
+  },
+  "helpdesk_get_ticket(ticket_id=LR-92)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR92",
+    "kind": "missing-item",
+    "order_id": "LRO-92",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-92"
+  },
+  "orders_search(customer=cust-LR92)": [
+   "LRO-92"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R3"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "Missing item refund: \u20ac20 (or meal price). Since it is above \u20ac20, approval from Aoife in #accounts is required.",
+  "reasoning": "The customer reported a missing meal from order LRO-92. According to rule R3, missing items are refunded to the card at the meal's price. The changes in force state that refunds for missing items over \u20ac20 need Aoife's approval in #accounts. Since the threshold is strictly above \u20ac20 (threshold_cents: 2000), and a missing meal typically costs more or we need to verify the exact meal price (wait, we don't have the line item price explicitly, but let's check order total or standard meal price. Wait, the total is 6304 for the box, let's assume a single meal price is > 2000 cents, or we need to issue a refund. Wait, let's look at the approval threshold: > 2000 cents. A typical meal is around 15-25 euros. Wait, do we need reads to get the order lines? We have orders_get(LRO-92) but no lines are shown in the record. Let's see if we need a read or if we can issue a refund with approval). Wait! The instructions say: 'If a money movement is above the approval limit, still put it in 'actions': the app will hold it and ask for approval itself. Never call an approval tool yourself. Set the reply and status for 'waiting on approval', and fill 'after_approval' and 'if_rejected'.' Let's check the price of the missing item. If we don't know the exact meal price, we might need a read, but wait, do we have order lines? Let's check what tools we have. We can use payments_refund for an amount, but what amount? Let's check if we need to read the order details first using need_reads to get the line price, OR if we can assume a standard amount or if the request implies a read. Wait, the prompt says: 'If you need a record you don't have... return need_reads'. Do we have the order lines? The record for orders_get(LRO-92) only shows total: 6304, delivered_at: 2026-03-09T10:00. It doesn't list the lines. To know the missing meal's price, we need the order lines! Let's use need_reads to get the order details or payment details, or orders_get with lines if supported, or orders_get. Wait, orders_get is already in the record. Is there an orders_get_lines? No, but orders_get might return more, or we can check payments_get. Wait, payments_get gives paid: 6304, remaining: 6304. Let's use need_reads to fetch the order details or similar if needed, or if we can just ask or read. Wait, let's look at available read tools: orders_get, orders_get_subscription, orders_search, payments_get, helpdesk_get_ticket. None of them return line items explicitly unless orders_get does. But wait, can we issue a refund without knowing the exact price? No, we need the meal's price per R3 ('at the meal's price'). Let's do a need_read or since we don't have a specific line items tool, let's check if orders_get returns lines. Let's call orders_get(order_id=LRO-92) via need_reads to be sure, or since it's already in the prompt records, wait! The prompt records ALREADY include `orders_get(order_id=LRO-92)`: `{'customer': 'cust-LR92', 'delivered_at': '2026-03-09T10:00', 'final_sale': false, 'gift_card': false, 'total': 6304, 'tz': 'Europe/Dublin'}`. It does not list lines. How do we know the meal price? Maybe we can check policy or search? Or maybe we ask the customer or hand to person? Wait, let's look at the rules. Rule R3 says 'Missing items are refunded to the card at the meal's price.' If the price is unknown, we might need to ask the customer or check with a person, or maybe we can search. Let's use need_reads to get more info or ask customer. Wait, let's check if there's any other record. There isn't. Let's use need_reads for orders_get or helpdesk_get_ticket. Wait, helpdesk_get_ticket is already there. Let's do a need_reads for orders_get just in case, or ask customer for the price/meal name. Wait, the ticket says 'One meal was missing from my box.' It doesn't say which meal. We need to know which meal to know the price! Therefore, we need information that is missing: which meal was missing. The rules say: 'If information the rules need is missing from the request, ask the customer for it and take no other action, as the mold says.'",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-92",
+     "text": "Hello, we are sorry to hear a meal was missing from your box. Could you please let us know which specific meal was missing so we can process your refund according to rule R3?"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-92"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-92",
+    "text": "Hello, we are sorry to hear a meal was missing from your box. Could you please let us know which specific meal was missing so we can process your refund according to rule R3?",
+    "idempotency_key": "LR-92:helpdesk_reply:91f9a15d635708b6"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-92",
+    "idempotency_key": "LR-92:helpdesk_set_status:e88ac20bec3c05fc"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

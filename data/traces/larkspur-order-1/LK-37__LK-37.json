@@ -1,0 +1,154 @@
+{
+ "subject": "LK-37",
+ "request_id": "LK-37",
+ "virtual_now": "2026-03-10T10:28:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-37",
+   "ticket_id": "LK-37"
+  },
+  "orders_get(order_id=LKO-37)": {
+   "address": "LKO-37 delivery address",
+   "customer": "cust-lko-37",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-37",
+   "lines": [
+    {
+     "item": "salad",
+     "kind": "meal",
+     "price": "9.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "5.00",
+     "qty": 1
+    }
+   ],
+   "total": 6400,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-37)": {
+   "credited": 0,
+   "order_id": "LKO-37",
+   "paid": 6400,
+   "refunded": 0,
+   "remaining": 6400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-37)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "The salad in box LKO-37 was spoiled, photo attached.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-37",
+    "id": "LK-37",
+    "kind": "message",
+    "order_id": "LKO-37",
+    "status": "open",
+    "text": "The salad in box LKO-37 was spoiled, photo attached."
+   },
+   "ticket_id": "LK-37"
+  },
+  "orders_search(customer=cust-lko-37)": [
+   "LKO-37"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "R4"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "9.00 * 1 = 900 cents",
+  "reasoning": "The customer reported a spoiled salad within 4 days of delivery, which is within the 7-day limit (D2). A photo was provided, so store credit for the meal is issued according to R4. Since all money/credit movements require approval, this is submitted for approval.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_issue_credit",
+    "args": {
+     "order_id": "LKO-37",
+     "amount": 900,
+     "reason": "spoiled salad"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-37",
+     "text": "We have issued store credit of 9.00 for the spoiled salad, pending approval, in accordance with rules D2 and R4."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LK-37"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": [
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "status": "solved",
+      "ticket_id": "LK-37"
+     }
+    }
+   ]
+  },
+  "if_rejected": {
+   "actions": [
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "status": "open",
+      "ticket_id": "LK-37"
+     }
+    }
+   ]
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-37",
+    "text": "We have issued store credit of 9.00 for the spoiled salad, pending approval, in accordance with rules D2 and R4.",
+    "idempotency_key": "LK-37:helpdesk_reply:d8b5dddb79298f74"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LK-37",
+    "idempotency_key": "LK-37:helpdesk_set_status:ea9d6052a74eb10e"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_issue_credit",
+   "args": {
+    "order_id": "LKO-37",
+    "amount": 900,
+    "reason": "spoiled salad",
+    "idempotency_key": "LK-37:payments_issue_credit:61dfea498a41fa67"
+   },
+   "amount": 900
+  }
+ ],
+ "violations": []
+}

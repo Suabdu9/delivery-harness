@@ -1,0 +1,115 @@
+{
+ "subject": "LR-107",
+ "request_id": "LR-107",
+ "virtual_now": "2026-03-10T20:16:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-107",
+   "ticket_id": "LR-107"
+  },
+  "orders_get(order_id=LRO-107)": {
+   "customer": "cust-LR107",
+   "delivered_at": "2026-03-24T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8359,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-107)": {
+   "credited": 0,
+   "order_id": "LRO-107",
+   "paid": 8359,
+   "refunded": 0,
+   "remaining": 8359
+  },
+  "helpdesk_get_ticket(ticket_id=LR-107)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR107",
+    "kind": "swap",
+    "order_id": "LRO-107",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-107"
+  },
+  "orders_search(customer=cust-LR107)": [
+   "LRO-107"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-107\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-107",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to swap a meal for next week's Thursday box. The delivery day is Thursday, and according to R2 (with the change order update), Thursday boxes close Tuesday at 12:00. The request was made on 2026-03-10T20:16:00Z (Tuesday), which is after the Tuesday 12:00 cutoff. Therefore, the change applies to the following week, or we perform the swap on the subscription as requested, keeping in mind the cutoff rule R2.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "meal": "veggie option",
+     "subscription_id": "LRS-107"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have updated your subscription to swap the meal to the veggie option. Per rule R2, since the request was made after Tuesday 12:00 for Thursday's delivery, this change will apply according to the packing cutoff schedule.",
+     "ticket_id": "LR-107"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-107"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "meal": "veggie option",
+    "subscription_id": "LRS-107",
+    "idempotency_key": "LR-107:subscription_swap:d209167d8973cf82"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have updated your subscription to swap the meal to the veggie option. Per rule R2, since the request was made after Tuesday 12:00 for Thursday's delivery, this change will apply according to the packing cutoff schedule.",
+    "ticket_id": "LR-107",
+    "idempotency_key": "LR-107:helpdesk_reply:5cfd9144be6ad629"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-107",
+    "idempotency_key": "LR-107:helpdesk_set_status:231c38d66408f055"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

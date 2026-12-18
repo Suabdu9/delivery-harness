@@ -1,0 +1,94 @@
+{
+ "subject": "LR-86",
+ "request_id": "LR-86",
+ "virtual_now": "2026-03-10T12:55:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-86",
+   "ticket_id": "LR-86"
+  },
+  "orders_get(order_id=LRO-86)": {
+   "customer": "cust-LR86",
+   "delivered_at": "2026-03-03T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 1882,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-86)": {
+   "credited": 0,
+   "order_id": "LRO-86",
+   "paid": 1882,
+   "refunded": 0,
+   "remaining": 1882
+  },
+  "helpdesk_get_ticket(ticket_id=LR-86)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR86",
+    "kind": "missing-item",
+    "order_id": "LRO-86",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-86"
+  },
+  "orders_search(customer=cust-LR86)": [
+   "LRO-86"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2"
+  ],
+  "outcome": "decline",
+  "math": "delivered_at = 2026-03-03, today = 2026-03-10, days_since = 7",
+  "reasoning": "The customer reported a missing item 7 days after delivery (delivered on March 3, reported on March 10). Rule D2 requires contacting us within 7 days. However, looking closely at days_since, it is 7 days. Wait, Rule D2 says 'contact us within 7 days'. Delivered March 3, today March 10 is exactly 7 days. But let's check order lines or meal price? Wait, we don't have the meal price or line items. Also, approval threshold is 0 (strictly above 0), so any refund needs approval. But wait, is 7 days within 7 days? 'within 7 days' usually means <= 7 days. Let's check if we need to refund or if it's outside. Wait, if it's 7 days, it's within. But we don't have the meal price from the records provided (orders_get only shows total 1882, no line items). Wait, do we need to read the order or payments? We have payments_get. Wait, we don't know which meal was missing or its price. Wait, rule R3 says 'Missing items are refunded to the card at the meal's price.' Since we don't have the meal price or lines, let's see if we need a read, or if we can hand to person, or if we should ask. Wait, the prompt says: 'Missing or damaged items are refunded to your card; contact us within 7 days.' (D2). Let's check if we need reads or if we should hand to person because we don't know the meal price. Wait, let's look at the read tools available: orders_get doesn't return lines, but payments_get does not either. Is there an orders_get_subscription or something? No, it's an order LRO-86. Wait, let's check if we can hand to person or ask customer for the missing meal item details, or if we can refund the whole or what. Actually, let's look at the instructions: 'If information the rules need is missing from the request, ask the customer for it and take no other action, as the mold says.' Wait, does the rule need the meal price? R3: 'Missing items are refunded to the card at the meal's price.' We don't know which meal was missing or its price. Let's ask the customer which meal was missing.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-86",
+     "text": "Hello, we received your report about a missing meal. Could you please let us know which specific meal was missing so we can process your refund according to policy D2 and R3?"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-86"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-86",
+    "text": "Hello, we received your report about a missing meal. Could you please let us know which specific meal was missing so we can process your refund according to policy D2 and R3?",
+    "idempotency_key": "LR-86:helpdesk_reply:1b9a5e98fc90fd3a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-86",
+    "idempotency_key": "LR-86:helpdesk_set_status:8d4af33452fb781e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

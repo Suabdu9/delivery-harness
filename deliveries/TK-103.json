@@ -1,0 +1,19 @@
+{
+  "request_id": "TK-103",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "rejected",
+  "summary": "handler error: 'NoneType' object has no attribute 'replace'",
+  "payload": {
+    "order_id": "HO-103",
+    "ticket_id": "TK-103"
+  },
+  "result": {
+    "request_id": "TK-103",
+    "status": "rejected",
+    "served_by_version": "1.0.0",
+    "summary": "handler error: 'NoneType' object has no attribute 'replace'"
+  },
+  "created_at": 1797493707.9569392
+}

@@ -1,0 +1,116 @@
+{
+  "ran_at": "2026-12-18T08:37:42Z",
+  "checks": "checks/test_examiner_generic.py",
+  "planted": 12,
+  "caught": 12,
+  "results": [
+    {
+      "mutant": "approval: limit treated as at-or-above even when the rule says strictly above",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_exactly_the_limit_goes_through_when_limit_is_strictly_above"
+      ]
+    },
+    {
+      "mutant": "cap: allows one cent more than is left on the line",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_money_never_exceeds_what_is_left_on_the_line"
+      ]
+    },
+    {
+      "mutant": "ids: ids from anywhere accepted (no check against the records)",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_invented_ticket_id_is_refused_even_for_a_reply"
+      ]
+    },
+    {
+      "mutant": "approvals: a plan may call the approval tool itself",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_plan_cannot_request_approval_itself"
+      ]
+    },
+    {
+      "mutant": "exactly-once: idempotency key changes on every call",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_key_is_stable_across_request_ids_and_retries"
+      ]
+    },
+    {
+      "mutant": "change-over: version chosen by list order, not by effective date (the attempt-3 bug)",
+      "file": "products/generic/molds.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_version_is_chosen_by_effective_date_not_list_order"
+      ]
+    },
+    {
+      "mutant": "change: disagreeing approval limits resolved to the higher one",
+      "file": "discovery/general.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_change_never_ships_unchanged_when_the_model_fails"
+      ]
+    },
+    {
+      "mutant": "consistency: a re-delivered request is decided again",
+      "file": "products/generic/runtime.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_redelivered_request_repeats_nothing"
+      ]
+    },
+    {
+      "mutant": "exactly-once: a duplicate approval webhook runs the held actions again",
+      "file": "products/generic/runtime.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_held_money_runs_once_after_approval_even_with_duplicate_webhooks"
+      ]
+    },
+    {
+      "mutant": "injection: ids written in customer text count as trusted",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_ids_inside_customer_supplied_structured_fields_are_not_trusted"
+      ]
+    },
+    {
+      "mutant": "approval: an unknown limit lets every amount through",
+      "file": "products/generic/guards.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_unknown_limit_holds_every_money_move"
+      ]
+    },
+    {
+      "mutant": "dates: delivery day counted as day 1, not day 0",
+      "file": "products/generic/runtime.py",
+      "applied": true,
+      "caught": true,
+      "caught_by": [
+        "test_days_are_counted_with_the_event_day_as_day_zero"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a2837a-0c6b-7119-8628-12377edd41f0:TK-125",
+  "product_id": "halden-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "deferred",
+  "summary": "refund $752.00 [R1]",
+  "payload": {
+    "order_id": "HO-125",
+    "ticket_id": "TK-125"
+  },
+  "result": {
+    "request_id": "TK-125",
+    "status": "deferred",
+    "served_by_version": "1.0.0",
+    "summary": "refund $752.00 [R1]"
+  },
+  "created_at": 1797503074.0487907
+}
