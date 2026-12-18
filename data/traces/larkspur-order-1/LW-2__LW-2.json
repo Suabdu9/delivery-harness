@@ -1,0 +1,94 @@
+{
+ "subject": "LW-2",
+ "request_id": "LW-2",
+ "virtual_now": "2026-03-11T15:05:15Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LWO-2",
+   "ticket_id": "LW-2"
+  },
+  "orders_get(order_id=LWO-2)": {
+   "customer": "cust-LW2",
+   "delivered_at": "2026-03-03T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2974,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LWO-2)": {
+   "credited": 0,
+   "order_id": "LWO-2",
+   "paid": 2974,
+   "refunded": 0,
+   "remaining": 2974
+  },
+  "helpdesk_get_ticket(ticket_id=LW-2)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LW2",
+    "kind": "missing-item",
+    "order_id": "LWO-2",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LW-2"
+  },
+  "orders_search(customer=cust-LW2)": [
+   "LWO-2"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2"
+  ],
+  "outcome": "decline",
+  "math": "delivered_at is 2026-03-03, today is 2026-03-11, days since delivery = 8",
+  "reasoning": "The customer is outside the 7-day window to report missing or damaged items (delivered 8 days ago, limit is 7 days under rule D2).",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LW-2",
+     "text": "Hello, we are sorry a meal was missing, but we can only process claims for missing or damaged items within 7 days of delivery as per policy D2. Since your box was delivered 8 days ago, we cannot issue a refund."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LW-2"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LW-2",
+    "text": "Hello, we are sorry a meal was missing, but we can only process claims for missing or damaged items within 7 days of delivery as per policy D2. Since your box was delivered 8 days ago, we cannot issue a refund.",
+    "idempotency_key": "LW-2:helpdesk_reply:a6030d2531a5b459"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LW-2",
+    "idempotency_key": "LW-2:helpdesk_set_status:f0fe31e388302683"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

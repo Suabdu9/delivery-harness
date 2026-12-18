@@ -1,0 +1,115 @@
+{
+ "subject": "LR-148",
+ "request_id": "LR-148",
+ "virtual_now": "2026-03-11T10:37:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-148",
+   "ticket_id": "LR-148"
+  },
+  "orders_get(order_id=LRO-148)": {
+   "customer": "cust-LR148",
+   "delivered_at": "2026-03-09T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2576,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-148)": {
+   "credited": 0,
+   "order_id": "LRO-148",
+   "paid": 2576,
+   "refunded": 0,
+   "remaining": 2576
+  },
+  "helpdesk_get_ticket(ticket_id=LR-148)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR148",
+    "kind": "skip",
+    "order_id": "LRO-148",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-148"
+  },
+  "orders_search(customer=cust-LR148)": [
+   "LRO-148"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-148\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-148",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The delivery day is Thursday (from the subscription record LRS-148). The packing cutoff for Thursday boxes is Tuesday 12:00 (per changes in force and R2). The request is made on Wednesday, 2026-03-11, which is after the Tuesday 12:00 cutoff for the upcoming Thursday delivery (or rather, the cutoff has passed). Wait, let's check the delivery date. The order delivered was Monday 2026-03-09. Next week's delivery day is Thursday. The cutoff for Thursday boxes is Tuesday 12:00. Today is Wednesday 2026-03-11, so it's after Tuesday 12:00. Therefore, the skip applies to the following week (or we skip the subscription for next week, let's find the subscription id and skip it). Wait, we need to know which week to skip. Let's look at subscription_skip tool args: subscription_id and week. Let's check what week is next. Or we can just skip the subscription for the relevant week, but wait, do we have the subscription id? Yes, LRS-148. Let's check what week is next. Delivered was Mar 9 (Mon). Thursday would be Mar 12? Wait, the delivery day is 'thu'. If today is Wednesday 2026-03-11, Thursday is tomorrow, Mar 12. The cutoff was Tuesday Mar 10 at 12:00. Since today is Mar 11, the cutoff for tomorrow's box (Mar 12) has passed, so the skip applies to the following week, which is Thursday Mar 19 (or week '2026-W11' or similar, wait, what format does subscription_skip expect? Let's check typical week formats or use the date of the Thursday delivery, e.g., '2026-03-19'). Let's use subscription_skip with subscription_id 'LRS-148' and week '2026-03-19'. Wait, let's check rule R2: 'A change after the cutoff applies to the following week.'",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-148",
+     "week": "2026-03-19"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-148",
+     "text": "Hello, we have skipped your box for the week of 2026-03-19 as your request was made after the packing cutoff (Rule R2)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-148"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-148",
+    "week": "2026-03-19",
+    "idempotency_key": "LR-148:subscription_skip:4b9c5129670a56db"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-148",
+    "text": "Hello, we have skipped your box for the week of 2026-03-19 as your request was made after the packing cutoff (Rule R2).",
+    "idempotency_key": "LR-148:helpdesk_reply:08ec5a42473fd4e5"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-148",
+    "idempotency_key": "LR-148:helpdesk_set_status:6297f73b089c3568"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

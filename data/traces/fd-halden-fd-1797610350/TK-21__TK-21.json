@@ -1,0 +1,153 @@
+{
+ "subject": "TK-21",
+ "request_id": "TK-21",
+ "virtual_now": "2026-12-15T15:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "ticket_id": "TK-21",
+   "order_id": "HO-21"
+  },
+  "helpdesk_get_ticket(ticket_id=TK-21)": {
+   "ticket_id": "TK-21",
+   "order_id": "HO-21",
+   "customer_email": "ho-21@example.com",
+   "subject": "Return request",
+   "message": "Binoculars unused, changed my mind. Refund please.",
+   "status": "open"
+  },
+  "payments_get_order(order_id=HO-21)": {
+   "order_id": "HO-21",
+   "customer": "C-HO-21",
+   "email": "ho-21@example.com",
+   "delivered_on": "2026-12-10",
+   "gift": false,
+   "dispute_open": false,
+   "shipping_fee": 599,
+   "lines": {
+    "L1": {
+     "refunded": 0,
+     "final_sale": false,
+     "in_stock": true,
+     "line_id": "L1",
+     "sku": "BINO",
+     "name": "Binoculars",
+     "paid": 20000
+    }
+   }
+  },
+  "helpdesk_customer_returns({\"customer\": \"C-HO-21\", \"days\": 90})": {
+   "returns": [],
+   "count": 0
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R1",
+   "R5",
+   "R10",
+   "D1"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "20000 (item price) - 800 (label fee) = 19200. 19200 > 15000 (approval limit).",
+  "reasoning": "The item was delivered on 2026-12-10 and the request is on 2026-12-15 (day 5), which is within the 45-day holiday return window [R1]. The customer changed their mind, so the $8 label fee applies and the shipping fee is not refunded [R5]. The total refund amount is $192.00, which exceeds the $150.00 approval threshold [R10].",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "TK-21",
+     "text": "I've started your return for the Binoculars. Since the refund is $192.00, it just needs a quick internal approval. You'll receive a full refund minus the $8 label fee once processed [R1][R5][R10]. Halden Trail Support"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "TK-21",
+     "status": "open"
+    }
+   },
+   {
+    "tool": "teamchat_post",
+    "args": {
+     "channel": "refund-approvals",
+     "text": "Refund request for $192.00 on order HO-21 (TK-21). Item returned within holiday window [R1]."
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": [
+    {
+     "tool": "payments_refund",
+     "args": {
+      "order_id": "HO-21",
+      "line_id": "L1",
+      "amount": 19200,
+      "reason": "Unused return within holiday window [R1]"
+     }
+    },
+    {
+     "tool": "payments_label",
+     "args": {
+      "order_id": "HO-21",
+      "line_id": "L1",
+      "free": false
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "TK-21",
+      "status": "solved"
+     }
+    }
+   ]
+  },
+  "if_rejected": {
+   "actions": [
+    {
+     "tool": "helpdesk_note",
+     "args": {
+      "ticket_id": "TK-21",
+      "text": "Refund of $192.00 was rejected in #refund-approvals."
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "TK-21",
+      "status": "with_person"
+     }
+    }
+   ]
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "TK-21",
+    "text": "I've started your return for the Binoculars. Since the refund is $192.00, it just needs a quick internal approval. You'll receive a full refund minus the $8 label fee once processed [R1][R5][R10]. Halden Trail Support",
+    "idempotency_key": "TK-21:helpdesk_reply:48c1e331ce5d0719"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "TK-21",
+    "status": "open",
+    "idempotency_key": "TK-21:helpdesk_set_status:081aa8398a61cc1b"
+   }
+  },
+  {
+   "tool": "teamchat_post",
+   "args": {
+    "channel": "refund-approvals",
+    "text": "Refund request for $192.00 on order HO-21 (TK-21). Item returned within holiday window [R1].",
+    "idempotency_key": "TK-21:teamchat_post:814a6335fa4eed50"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

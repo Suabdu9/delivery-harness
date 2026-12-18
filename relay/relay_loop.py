@@ -93,9 +93,16 @@ async def poller_loop(session, worker_id: int):
             await asyncio.sleep(2)
             continue
         text = _first_text(res)
-        data = json.loads(text) if text else {"item": None}
-        item = data.get("item")
+        try:
+            data = json.loads(text) if text else {"item": None}
+        except ValueError:
+            data = {"item": None, "error": text[:300]}
+        item = data.get("item") if isinstance(data, dict) else None
         if not item:
+            if getattr(res, "isError", False) or (isinstance(data, dict) and data.get("error")):
+                # never swallow an inbox error silently (Larkspur attempt 4: no order arrived and the log was empty)
+                print(f"[{time.strftime('%X')}] worker {worker_id} inbox error: {str(data)[:300]}", flush=True)
+                await asyncio.sleep(2)
             continue
         log_raw({"worker": worker_id, "item": item})
         message_id = item.get("message_id") or item.get("id")

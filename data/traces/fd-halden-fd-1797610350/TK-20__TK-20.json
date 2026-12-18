@@ -1,0 +1,77 @@
+{
+ "subject": "TK-20",
+ "request_id": "TK-20",
+ "virtual_now": "2026-12-28T15:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "ticket_id": "TK-20",
+   "order_id": "HO-20"
+  },
+  "helpdesk_get_ticket(ticket_id=TK-20)": {
+   "ticket_id": "TK-20",
+   "order_id": "HO-20",
+   "customer_email": "ho-20@example.com",
+   "subject": "Return request",
+   "message": "Unworn vest, doesn't fit. Refund please.",
+   "status": "open"
+  },
+  "payments_get_order(order_id=HO-20)": {
+   "order_id": "HO-20",
+   "customer": "C-HO-20",
+   "email": "ho-20@example.com",
+   "delivered_on": "2026-11-16",
+   "gift": false,
+   "dispute_open": false,
+   "shipping_fee": 599,
+   "lines": {
+    "L1": {
+     "refunded": 0,
+     "final_sale": false,
+     "in_stock": true,
+     "line_id": "L1",
+     "sku": "VEST",
+     "name": "Down vest",
+     "paid": 9000
+    }
+   }
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R1",
+   "R2",
+   "R6",
+   "R10",
+   "D1",
+   "D3"
+  ],
+  "outcome": "act",
+  "math": "Refund window is 45 days for delivery on 2026-11-16; today is day 42, so outside full refund window but within late return window (31-60 days). Refund not allowed, store credit with 10% bonus applies. Paid 9000 cents, minus 800 cents label fee = 8200 cents credit, plus 10% bonus = 9020 cents credit. Credit 9020 cents store credit.",
+  "reasoning": "Order delivered 2026-11-16 is in holiday return window period (Nov 15-Dec 31) with 45 days full refund window [R1]. Today is day 42, so outside full refund window but within late return window (31-60 days) [R2]. Refund not allowed, store credit with 10% bonus applies [R2]. Label fee of 800 cents deducted [R5]. Refund or credit capped at amount paid minus label fee [R6]. Amount is below approval limit of 15000 cents [R10].",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_credit",
+    "args": {
+     "order_id": "HO-20",
+     "line_id": "L1",
+     "amount": 9020,
+     "customer": "C-HO-20",
+     "reason": "Late return store credit with 10% bonus after label fee"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [],
+ "held": [],
+ "violations": [
+  "action 0: payments_credit 9020 exceeds the 9000 cents left on HO-20/L1"
+ ]
+}

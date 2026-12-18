@@ -1,0 +1,19 @@
+{
+  "request_id": "01a289fa-2085-77ea-8f41-c824c707cc37:LK-5",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "deferred",
+  "summary": "wait_for_approval [D6,D9]: approval ap_1 requested for payments_refund 30001; helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "order_id": "LKO-5",
+    "ticket_id": "LK-5"
+  },
+  "result": {
+    "request_id": "LK-5",
+    "status": "deferred",
+    "served_by_version": "1.0.0",
+    "summary": "wait_for_approval [D6,D9]: approval ap_1 requested for payments_refund 30001; helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797611625.350491
+}

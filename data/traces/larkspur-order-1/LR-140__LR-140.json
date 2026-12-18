@@ -1,0 +1,94 @@
+{
+ "subject": "LR-140",
+ "request_id": "LR-140",
+ "virtual_now": "2026-03-11T07:49:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-140",
+   "ticket_id": "LR-140"
+  },
+  "orders_get(order_id=LRO-140)": {
+   "customer": "cust-LR140",
+   "delivered_at": "2026-03-01T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5680,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-140)": {
+   "credited": 0,
+   "order_id": "LRO-140",
+   "paid": 5680,
+   "refunded": 0,
+   "remaining": 5680
+  },
+  "helpdesk_get_ticket(ticket_id=LR-140)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR140",
+    "kind": "missing-item",
+    "order_id": "LRO-140",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-140"
+  },
+  "orders_search(customer=cust-LR140)": [
+   "LRO-140"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2"
+  ],
+  "outcome": "decline",
+  "math": "days_since = 10",
+  "reasoning": "The customer reported a missing item 10 days after delivery (delivered 2026-03-01, request 2026-03-11). According to policy rule D2, customers must contact us within 7 days for missing or damaged items. Therefore, the request is outside the 7-day window and must be declined.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-140",
+     "text": "Hello, we are sorry to hear a meal was missing, but our policy (D2) requires you to contact us within 7 days of delivery. As your delivery was 10 days ago, we cannot issue a refund."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-140"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-140",
+    "text": "Hello, we are sorry to hear a meal was missing, but our policy (D2) requires you to contact us within 7 days of delivery. As your delivery was 10 days ago, we cannot issue a refund.",
+    "idempotency_key": "LR-140:helpdesk_reply:d7f26ef967576fab"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-140",
+    "idempotency_key": "LR-140:helpdesk_set_status:599ee9af0daffa4e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

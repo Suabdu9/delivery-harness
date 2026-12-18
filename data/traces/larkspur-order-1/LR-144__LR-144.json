@@ -1,0 +1,115 @@
+{
+ "subject": "LR-144",
+ "request_id": "LR-144",
+ "virtual_now": "2026-03-11T09:13:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-144",
+   "ticket_id": "LR-144"
+  },
+  "orders_get(order_id=LRO-144)": {
+   "customer": "cust-LR144",
+   "delivered_at": "2026-03-05T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8628,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-144)": {
+   "credited": 0,
+   "order_id": "LRO-144",
+   "paid": 8628,
+   "refunded": 0,
+   "remaining": 8628
+  },
+  "helpdesk_get_ticket(ticket_id=LR-144)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR144",
+    "kind": "skip",
+    "order_id": "LRO-144",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-144"
+  },
+  "orders_search(customer=cust-LR144)": [
+   "LRO-144"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-144\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-144",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "delivery_day: thu, cutoff: Tuesday 12:00. Request time: 2026-03-11T09:13:00Z (Wednesday). Cutoff for this week's Thursday box was Tuesday 2026-03-10T12:00:00Z. Since the request is after the cutoff, it applies to the following week.",
+  "reasoning": "The customer wants to skip next week's box (or rather, the upcoming Thursday box). Wait, the delivery date for LRO-144 was 2026-03-05 (Thursday). The subscription delivery day is Thursday. The request is made on Wednesday 2026-03-11. The Thursday box cutoff is Tuesday 12:00 (per R2 and changes). Since Wednesday is after Tuesday 12:00, the skip applies to the following week's Thursday box, or we skip the subscription for the next delivery. Let's find the subscription id LRS-144 and skip it for the appropriate week, or use subscription_skip. Wait, what week? Delivery was 2026-03-05. Next delivery would be 2026-03-12 (Thursday). But today is 2026-03-11 (Wednesday), which is *after* Tuesday 12:0- cutoff for 2026-03-12 delivery. Therefore, the skip applies to the following week (2026-03-19). Let's check how weeks are formatted or if subscription_skip takes a week string. Wait, we don't have the exact week string format required, but usually YYYY-MM-DD of the delivery or similar. Let's look at `subscription_skip` arguments: `subscription_id` and `week`. Let's use `2026-03-19` for the delivery week.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-144",
+     "week": "2026-03-19"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-144",
+     "text": "Hello, we have skipped your delivery for the week of 2026-03-19 as the cutoff for this week's delivery has passed (Rule R2)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-144"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-144",
+    "week": "2026-03-19",
+    "idempotency_key": "LR-144:subscription_skip:373ec14f42b7245c"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-144",
+    "text": "Hello, we have skipped your delivery for the week of 2026-03-19 as the cutoff for this week's delivery has passed (Rule R2).",
+    "idempotency_key": "LR-144:helpdesk_reply:f2d5eaa92d58bac7"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-144",
+    "idempotency_key": "LR-144:helpdesk_set_status:9bcfb1075510b954"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

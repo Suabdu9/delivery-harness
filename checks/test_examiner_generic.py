@@ -440,3 +440,23 @@ def test_refund_the_world_refuses_is_not_reported_done(tmp_path, monkeypatch):
     status, summary, _ = _run(w, "p-refused", "TK-1")
     assert ("helpdesk_set_status", {"ticket_id": "TK-1", "status": "solved"}) not in w.effects
     assert "person" in summary and "payment_declined" in summary
+
+
+def test_change_text_old_limit_quoted_for_contrast_never_wins():
+    """Larkspur's real change text: the new limit is €20; €300 is the old one."""
+    t = ("Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts "
+         "(no approval was needed below €300 before), and spoiled items with a photo are refunded to the card.")
+    assert general.approval_limit_from_text(t) == 2000
+
+
+def test_a_new_build_does_not_inherit_the_last_runs_change(tmp_path, monkeypatch):
+    """Sim Hours reuses product ids across attempts: a fresh build must not keep a
+    previous run's change-order version, or the new run switches rules mid-shift."""
+    monkeypatch.setattr(molds, "DIR", tmp_path)
+    molds.add("p", {"v": 1}, "1970-01-01", "o", "1.0.0")
+    molds.add("p", {"v": 2}, "2026-03-10T00:00:00Z", "c", "2.0.0")
+    molds.archive("p", "run-1")
+    molds.save("p", [])
+    molds.add("p", {"v": "fresh"}, "1970-01-01", "o", "1.0.0")
+    assert molds.effective("p", "2026-03-20T00:00:00Z")["mold"] == {"v": "fresh"}
+    assert list(tmp_path.glob("p.before-run-1.json"))

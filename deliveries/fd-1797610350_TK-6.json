@@ -1,0 +1,19 @@
+{
+  "request_id": "fd-1797610350:TK-6",
+  "product_id": "fd-halden-fd-1797610350",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "wait_for_approval [R1,R5,R6,R10,D1,D3]: payments_refund 25000; payments_label; helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "ticket_id": "TK-6",
+    "order_id": "HO-6"
+  },
+  "result": {
+    "request_id": "TK-6",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "wait_for_approval [R1,R5,R6,R10,D1,D3]: payments_refund 25000; payments_label; helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797610500.1517513
+}

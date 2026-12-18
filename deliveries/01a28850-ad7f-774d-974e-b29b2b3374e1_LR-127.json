@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LR-127",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 0: orders_update_address missing ['order_id'])",
+  "payload": {
+    "order_id": "LRO-127",
+    "ticket_id": "LR-127"
+  },
+  "result": {
+    "request_id": "LR-127",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 0: orders_update_address missing ['order_id'])"
+  },
+  "created_at": 1797584932.6853228
+}

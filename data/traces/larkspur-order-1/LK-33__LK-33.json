@@ -1,0 +1,130 @@
+{
+ "subject": "LK-33",
+ "request_id": "LK-33",
+ "virtual_now": "2026-03-11T15:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-33",
+   "ticket_id": "LK-33"
+  },
+  "orders_get(order_id=LKO-33)": {
+   "address": "LKO-33 delivery address",
+   "customer": "cust-lko-33",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-33",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-33)": {
+   "credited": 0,
+   "order_id": "LKO-33",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-33)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "A meal was missing from my box LKO-33, 12.50 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-33",
+    "id": "LK-33",
+    "kind": "message",
+    "order_id": "LKO-33",
+    "status": "open",
+    "text": "A meal was missing from my box LKO-33, 12.50 please."
+   },
+   "ticket_id": "LK-33"
+  },
+  "orders_search(customer=cust-lko-33)": [
+   "LKO-33"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "R3"
+  ],
+  "outcome": "act",
+  "math": "12.50 EUR = 1250 cents",
+  "reasoning": "The customer reported a missing meal for order LKO-33 within 7 days (5 days since delivery). The refund amount is 1250 cents (\u20ac12.50), which is below the \u20ac20 approval threshold. Per rules D2 and R3, missing items are refunded to the card.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 1250,
+     "order_id": "LKO-33",
+     "reason": "Missing meal"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have refunded \u20ac12.50 to your card for the missing meal, per rules D2 and R3.",
+     "ticket_id": "LK-33"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LK-33"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 1250,
+    "order_id": "LKO-33",
+    "reason": "Missing meal",
+    "idempotency_key": "LK-33:payments_refund:5c1b83332e9b2270"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have refunded \u20ac12.50 to your card for the missing meal, per rules D2 and R3.",
+    "ticket_id": "LK-33",
+    "idempotency_key": "LK-33:helpdesk_reply:a69307c0473a0b8c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LK-33",
+    "idempotency_key": "LK-33:helpdesk_set_status:63ae7b071e5f2718"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

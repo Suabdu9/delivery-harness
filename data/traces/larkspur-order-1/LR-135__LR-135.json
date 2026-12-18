@@ -1,0 +1,115 @@
+{
+ "subject": "LR-135",
+ "request_id": "LR-135",
+ "virtual_now": "2026-03-11T06:04:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-135",
+   "ticket_id": "LR-135"
+  },
+  "orders_get(order_id=LRO-135)": {
+   "customer": "cust-LR135",
+   "delivered_at": "2026-03-24T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 1995,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-135)": {
+   "credited": 0,
+   "order_id": "LRO-135",
+   "paid": 1995,
+   "refunded": 0,
+   "remaining": 1995
+  },
+  "helpdesk_get_ticket(ticket_id=LR-135)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LR135",
+    "kind": "pause",
+    "order_id": "LRO-135",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-135"
+  },
+  "orders_search(customer=cust-LR135)": [
+   "LRO-135"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-135\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-135",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "Delivery day: Thursday. Packing cutoff: Tuesday 12:00. Request time: 2026-03-11T06:04:00Z (Wednesday). Since Wednesday is after Tuesday 12:00, the pause applies to the following week.",
+  "reasoning": "The customer wants to pause their subscription. The delivery day is Thursday, and the current request is made on Wednesday, March 11, 2026, which is past Tuesday 12:00 cutoff for Thursday boxes. Per rule R2, a change after the cutoff applies to the following week. We need to pause the subscription (subscription_id LRS-135) and reply to the ticket.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRS-135",
+     "until_week": "2026-W13"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-135",
+     "text": "Your subscription pause has been processed for the following week as the cutoff for this week's Thursday delivery has passed (Rule R2)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-135"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRS-135",
+    "until_week": "2026-W13",
+    "idempotency_key": "LR-135:subscription_pause:2d66d13a8a992d75"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-135",
+    "text": "Your subscription pause has been processed for the following week as the cutoff for this week's Thursday delivery has passed (Rule R2).",
+    "idempotency_key": "LR-135:helpdesk_reply:751684fdbc987dbe"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-135",
+    "idempotency_key": "LR-135:helpdesk_set_status:29e87e2901151f5b"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

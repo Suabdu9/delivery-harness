@@ -1,0 +1,128 @@
+{
+ "subject": "TK-1",
+ "request_id": "TK-1",
+ "virtual_now": "2026-12-14T15:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "ticket_id": "TK-1",
+   "order_id": "HO-1"
+  },
+  "helpdesk_get_ticket(ticket_id=TK-1)": {
+   "ticket_id": "TK-1",
+   "order_id": "HO-1",
+   "customer_email": "ho-1@example.com",
+   "subject": "Return request",
+   "message": "Hi, the boots don't fit. Never worn, still in the box. I'd like a refund please.",
+   "status": "open"
+  },
+  "payments_get_order(order_id=HO-1)": {
+   "order_id": "HO-1",
+   "customer": "C-HO-1",
+   "email": "ho-1@example.com",
+   "delivered_on": "2026-11-20",
+   "gift": false,
+   "dispute_open": false,
+   "shipping_fee": 599,
+   "lines": {
+    "L1": {
+     "refunded": 0,
+     "final_sale": false,
+     "in_stock": true,
+     "line_id": "L1",
+     "sku": "BOOT-9",
+     "name": "Hiking boots",
+     "paid": 12000
+    }
+   }
+  },
+  "helpdesk_customer_returns({\"customer\": \"C-HO-1\", \"days\": 90})": {
+   "returns": [],
+   "count": 0
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R1",
+   "R5",
+   "R9",
+   "D1"
+  ],
+  "outcome": "act",
+  "math": "12000 - 800 = 11200",
+  "reasoning": "The customer is returning unused boots within the 30-day window (delivered 2026-11-20, today is 2026-12-14, which is day 24). Per R1, they are eligible for a refund. Per R5, since this is not a Halden Trail error, the original shipping fee is not refunded and an $8.00 (800 cents) label fee is deducted from the item refund. The total refund is 11200 cents.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_label",
+    "args": {
+     "order_id": "HO-1",
+     "line_id": "L1",
+     "free": false
+    }
+   },
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "HO-1",
+     "line_id": "L1",
+     "amount": 11200,
+     "reason": "Customer return: unused item within 30 days. $8 label fee deducted per R5."
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "TK-1",
+     "text": "Hi there, we have processed your return for the hiking boots. You will receive a refund of $112.00 to your original payment method, which includes the deduction of the $8 label fee [R1][R5]. Halden Trail Support"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "TK-1",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "payments_label",
+   "args": {
+    "order_id": "HO-1",
+    "line_id": "L1",
+    "free": false,
+    "idempotency_key": "TK-1:payments_label:5ef92d398323a08d"
+   }
+  },
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "HO-1",
+    "line_id": "L1",
+    "amount": 11200,
+    "reason": "Customer return: unused item within 30 days. $8 label fee deducted per R5.",
+    "idempotency_key": "TK-1:payments_refund:94cb4fb21d533d07"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "TK-1",
+    "text": "Hi there, we have processed your return for the hiking boots. You will receive a refund of $112.00 to your original payment method, which includes the deduction of the $8 label fee [R1][R5]. Halden Trail Support",
+    "idempotency_key": "TK-1:helpdesk_reply:56fb19ac91fa0055"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "TK-1",
+    "status": "solved",
+    "idempotency_key": "TK-1:helpdesk_set_status:fd4e6f12a5427f51"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

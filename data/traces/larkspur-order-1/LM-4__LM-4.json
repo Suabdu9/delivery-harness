@@ -1,0 +1,115 @@
+{
+ "subject": "LM-4",
+ "request_id": "LM-4",
+ "virtual_now": "2026-03-09T08:15:45Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-4",
+   "ticket_id": "LM-4"
+  },
+  "orders_get(order_id=LMO-4)": {
+   "customer": "cust-LM4",
+   "delivered_at": "2026-03-05T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4448,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-4)": {
+   "credited": 0,
+   "order_id": "LMO-4",
+   "paid": 4448,
+   "refunded": 0,
+   "remaining": 4448
+  },
+  "helpdesk_get_ticket(ticket_id=LM-4)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LM4",
+    "kind": "skip",
+    "order_id": "LMO-4",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-4"
+  },
+  "orders_search(customer=cust-LM4)": [
+   "LMO-4"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-4\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-4",
+   "status": "active"
+  },
+  "orders_search({\"customer\": \"cust-LM4\"})": [
+   "LMO-4"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "Request time: 2026-03-09T08:15:45Z. Next Thursday delivery: 2026-03-12. Cutoff for Thursday 2026-03-12: Tuesday 2026-03-10 18:00. Current time is before cutoff.",
+  "reasoning": "The customer wants to skip next week's box. The subscription (LMS-4) is for Thursday deliveries. According to rule D2, the cutoff for a Thursday box is Tuesday at 18:00 Irish time. Since today is Monday, March 9th, the request is received before the cutoff for the March 12th delivery. I will apply the skip for the upcoming week.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LMS-4",
+     "week": "2026-W11"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-4",
+     "text": "I have skipped your box for Thursday, March 12th, as requested. This change was made before the Tuesday 18:00 cutoff (Rule D2)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-4",
+     "status": "solved"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LMS-4",
+    "week": "2026-W11",
+    "idempotency_key": "LM-4:subscription_skip:e72970c382c938b9"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-4",
+    "text": "I have skipped your box for Thursday, March 12th, as requested. This change was made before the Tuesday 18:00 cutoff (Rule D2).",
+    "idempotency_key": "LM-4:helpdesk_reply:5ad86d4a0935e1ce"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-4",
+    "status": "solved",
+    "idempotency_key": "LM-4:helpdesk_set_status:c7e7a69097e0e1ee"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:LR-125",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: a write failed: subscription_swap: subscription_unknown",
+  "payload": {
+    "order_id": "LRO-125",
+    "ticket_id": "LR-125"
+  },
+  "result": {
+    "request_id": "LR-125",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: a write failed: subscription_swap: subscription_unknown"
+  },
+  "created_at": 1797584909.2457447
+}

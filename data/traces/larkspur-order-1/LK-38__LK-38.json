@@ -1,0 +1,136 @@
+{
+ "subject": "LK-38",
+ "request_id": "LK-38",
+ "virtual_now": "2026-03-11T05:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-38",
+   "ticket_id": "LK-38"
+  },
+  "orders_get(order_id=LKO-38)": {
+   "address": "LKO-38 delivery address",
+   "customer": "cust-lko-38",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-38",
+   "lines": [
+    {
+     "item": "salad",
+     "kind": "meal",
+     "price": "9.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "5.00",
+     "qty": 1
+    }
+   ],
+   "total": 6400,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-38)": {
+   "credited": 0,
+   "order_id": "LKO-38",
+   "paid": 6400,
+   "refunded": 0,
+   "remaining": 6400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-38)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "The salad in box LKO-38 was spoiled, photo attached.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-38",
+    "id": "LK-38",
+    "kind": "message",
+    "order_id": "LKO-38",
+    "status": "open",
+    "text": "The salad in box LKO-38 was spoiled, photo attached."
+   },
+   "ticket_id": "LK-38"
+  },
+  "orders_search(customer=cust-lko-38)": [
+   "LKO-38"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R4",
+   "D2"
+  ],
+  "outcome": "act",
+  "math": "salad price is 9.00 -> 900 cents; refund amount: 900 <= 2000 (no approval needed)",
+  "reasoning": "The customer reported a spoiled salad with a photo attached in order LKO-38, delivered 5 days ago (within 7 days). Per rule R4 and the change in force, spoiled items with a photo are refunded to the card. The salad price is 900 cents, which is not strictly over \u20ac20 (2000 cents), so no approval is needed.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "amount": 900,
+     "order_id": "LKO-38",
+     "reason": "Spoiled salad with photo"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have refunded 9.00 to your card for the spoiled salad, as per rule R4 and D2.",
+     "ticket_id": "LK-38"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LK-38"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "amount": 900,
+    "order_id": "LKO-38",
+    "reason": "Spoiled salad with photo",
+    "idempotency_key": "LK-38:payments_refund:68acb64483c1ed20"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have refunded 9.00 to your card for the spoiled salad, as per rule R4 and D2.",
+    "ticket_id": "LK-38",
+    "idempotency_key": "LK-38:helpdesk_reply:4037830c8775e4f5"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LK-38",
+    "idempotency_key": "LK-38:helpdesk_set_status:e8da29f923a6c863"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,94 @@
+{
+ "subject": "LR-128",
+ "request_id": "LR-128",
+ "virtual_now": "2026-03-11T03:37:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-128",
+   "ticket_id": "LR-128"
+  },
+  "orders_get(order_id=LRO-128)": {
+   "customer": "cust-LR128",
+   "delivered_at": "2026-03-17T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5836,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-128)": {
+   "credited": 0,
+   "order_id": "LRO-128",
+   "paid": 5836,
+   "refunded": 0,
+   "remaining": 5836
+  },
+  "helpdesk_get_ticket(ticket_id=LR-128)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR128",
+    "kind": "missing-item",
+    "order_id": "LRO-128",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-128"
+  },
+  "orders_search(customer=cust-LR128)": [
+   "LRO-128"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R3"
+  ],
+  "outcome": "hand_to_person",
+  "math": "Missing item refund: we need the specific meal price or item cost, but the order total is 5836 and we don't have the line-item breakdown or price for the missing meal. Wait, let's check if we need reads or hand to person. Actually, let's see what tool can get the order details or if we need reads. But wait, we have orders_get(order_id=LRO-128), which doesn't give line items. Wait! The prompt says: 'If you need a record you don't have... return need_reads'. But do we have orders_get already? Yes. Is there an orders_get tool that returns line items? Let's check available read tools: helpdesk_get_ticket, helpdesk_search, kitchen_get_cutoffs, orders_get, orders_get_subscription, orders_search, payments_get, policy_list, policy_read, teamchat_get_approval. orders_get only takes order_id. Wait, how do we know the meal's price? Let's check payments_get: paid 5836, remaining 5836. Since we don't know the exact price of the missing meal and no line item is specified, we must hand it to a person or ask the customer, or maybe we can't determine the amount. Wait, rule R3 says 'Missing items are refunded to the card at the meal's price.' Since the customer didn't specify which meal or its price, and we lack the line-item breakdown, we should hand it to a person or ask the customer. Wait, let's look at the rules for missing information: 'If information the rules need is missing from the request, ask the customer for it and take no other action'. Let's ask the customer which meal was missing.",
+  "reasoning": "The customer reported a missing meal but did not specify which meal was missing or its price, so we must ask the customer for clarification.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-128",
+     "text": "Hello, could you please let us know which specific meal was missing from your box so we can process your refund under rule R3?"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-128"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-128",
+    "text": "Hello, could you please let us know which specific meal was missing from your box so we can process your refund under rule R3?",
+    "idempotency_key": "LR-128:helpdesk_reply:6b079002e089a47f"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-128",
+    "idempotency_key": "LR-128:helpdesk_set_status:5722aab75ce55b7b"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

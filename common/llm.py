@@ -3,7 +3,9 @@
 Where it sends calls:
   - In the Sim Hours sandbox (Final 2): SIMHOURS_MODEL_OPENAI_BASE_URL with
     SIMHOURS_MODEL_API_KEY, within SIMHOURS_BUDGET_USD.
-  - Locally: Google's OpenAI-compatible Gemini endpoint with GEMINI_API_KEY.
+  - Locally, with OPENROUTER_API_KEY: OpenRouter (paid, no per-model daily cap).
+  - Locally otherwise: Google's OpenAI-compatible Gemini endpoint with GEMINI_API_KEY
+    (free tier: 20 requests per model per day, which a full shift exceeds).
     (The OpenAI key first provided had no billing credit; see CLAIMS.md.)
 
 Which model each stage uses lives in common/routing.py, so a routing change is a
@@ -23,11 +25,18 @@ from common import ledger
 from common import routing
 
 GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
+OPENROUTER_BASE = "https://openrouter.ai/api/v1"
 
 # USD per million tokens (input, output). Estimates from the providers' public
 # price pages; used only for the ledger's cost column when the gateway does not
 # report a cost itself. Marked as estimates in RESULTS.md.
 PRICES = {
+    "google/gemini-3-flash-preview": (0.50, 3.00),
+    "google/gemini-3.5-flash-lite": (0.10, 0.40),
+    "google/gemini-3.1-flash-lite": (0.10, 0.40),
+    "openai/gpt-4.1-mini": (0.40, 1.60),
+    "openai/gpt-4.1-nano": (0.10, 0.40),
+    "anthropic/claude-haiku-4.5": (1.00, 5.00),
     "gemini-3.5-flash-lite": (0.10, 0.40),
     "gemini-3.1-flash-lite": (0.10, 0.40),
     "gemini-3-flash-preview": (0.50, 3.00),
@@ -49,6 +58,9 @@ def provider():
     key = os.environ.get("SIMHOURS_MODEL_API_KEY")
     if base and key:
         return "simhours", base.rstrip("/"), key
+    okey = os.environ.get("OPENROUTER_API_KEY")
+    if okey:
+        return "openrouter", OPENROUTER_BASE, okey
     gkey = os.environ.get("GEMINI_API_KEY")
     if gkey:
         return "gemini", GEMINI_OPENAI_BASE, gkey
@@ -102,6 +114,10 @@ def chat_json(system_prompt, user_text, role="decide", product_id="harness", sta
         }
         if name == "gemini" and routing.REASONING_EFFORT.get(role):
             body["reasoning_effort"] = routing.REASONING_EFFORT[role]
+        if name == "openrouter":
+            body["usage"] = {"include": True}      # OpenRouter then reports the real cost per call
+            if routing.REASONING_EFFORT.get(role):
+                body["reasoning"] = {"effort": routing.REASONING_EFFORT[role]}
         req = urllib.request.Request(
             f"{base}/chat/completions", data=json.dumps(body).encode(), method="POST",
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})

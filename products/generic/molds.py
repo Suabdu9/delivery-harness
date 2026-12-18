@@ -38,6 +38,14 @@ def save(product_id, versions):
     _path(product_id).write_text(json.dumps(versions, indent=2, default=str))
 
 
+def archive(product_id, run_id=None):
+    """Keep the previous run's versions for the record before a fresh build."""
+    p = _path(product_id)
+    if p.exists():
+        stamp = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+        p.rename(p.with_name(p.stem + f".before-{stamp}.json"))
+
+
 def add(product_id, mold, effective_from, order_id, version=None):
     versions = load(product_id)
     version = version or f"{len(versions) + 1}.0.0"

@@ -1,0 +1,97 @@
+{
+ "subject": "LM-13",
+ "request_id": "LM-13",
+ "virtual_now": "2026-03-09T09:03:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-13",
+   "ticket_id": "LM-13"
+  },
+  "orders_get(order_id=LMO-13)": {
+   "customer": "cust-LM13",
+   "delivered_at": "2026-03-14T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2081,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-13)": {
+   "credited": 0,
+   "order_id": "LMO-13",
+   "paid": 2081,
+   "refunded": 0,
+   "remaining": 2081
+  },
+  "helpdesk_get_ticket(ticket_id=LM-13)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LM13",
+    "kind": "address",
+    "order_id": "LMO-13",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-13"
+  },
+  "orders_search(customer=cust-LM13)": [
+   "LMO-13"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-13\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-13",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer is requesting an address change for their next box. According to the subscription record (LMS-13), the delivery day is Thursday. Rule D2 states that Thursday boxes close on Tuesday at 18:00 Irish time. The current request time is Monday, March 9th, 2026, at 09:03, which is before the cutoff for the upcoming Thursday (March 12th). However, the customer has not provided the new address in the ticket text. I must ask for the address before the change can be processed.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-13",
+     "text": "I can certainly update the address for your upcoming Thursday delivery. Please provide the new delivery address so I can update your records before the Tuesday 18:00 cutoff (D2, D4)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-13",
+     "status": "pending"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-13",
+    "text": "I can certainly update the address for your upcoming Thursday delivery. Please provide the new delivery address so I can update your records before the Tuesday 18:00 cutoff (D2, D4).",
+    "idempotency_key": "LM-13:helpdesk_reply:25f8bbad40895899"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-13",
+    "status": "pending",
+    "idempotency_key": "LM-13:helpdesk_set_status:44ad6105d19610cc"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

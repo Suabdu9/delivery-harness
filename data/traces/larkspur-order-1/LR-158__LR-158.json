@@ -1,0 +1,94 @@
+{
+ "subject": "LR-158",
+ "request_id": "LR-158",
+ "virtual_now": "2026-03-11T14:07:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-158",
+   "ticket_id": "LR-158"
+  },
+  "orders_get(order_id=LRO-158)": {
+   "customer": "cust-LR158",
+   "delivered_at": "2026-03-19T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9946,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-158)": {
+   "credited": 0,
+   "order_id": "LRO-158",
+   "paid": 9946,
+   "refunded": 0,
+   "remaining": 9946
+  },
+  "helpdesk_get_ticket(ticket_id=LR-158)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR158",
+    "kind": "missing-item",
+    "order_id": "LRO-158",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-158"
+  },
+  "orders_search(customer=cust-LR158)": [
+   "LRO-158"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2"
+  ],
+  "outcome": "decline",
+  "math": "delivered_at is 2026-03-19, request is on 2026-03-11 (8 days later, outside the 7-day window)",
+  "reasoning": "The customer is reporting a missing item 8 days after delivery, which exceeds the 7-day contact window specified in rule D2.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-158",
+     "text": "Hello, we are sorry your meal was missing, but under rule D2, missing or damaged items must be reported within 7 days of delivery. As it has been 8 days, we cannot issue a refund."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-158"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-158",
+    "text": "Hello, we are sorry your meal was missing, but under rule D2, missing or damaged items must be reported within 7 days of delivery. As it has been 8 days, we cannot issue a refund.",
+    "idempotency_key": "LR-158:helpdesk_reply:b51837dc006a2f60"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-158",
+    "idempotency_key": "LR-158:helpdesk_set_status:7ed3f04fc0e0d0b9"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

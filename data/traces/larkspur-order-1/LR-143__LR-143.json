@@ -1,0 +1,115 @@
+{
+ "subject": "LR-143",
+ "request_id": "LR-143",
+ "virtual_now": "2026-03-11T08:52:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-143",
+   "ticket_id": "LR-143"
+  },
+  "orders_get(order_id=LRO-143)": {
+   "customer": "cust-LR143",
+   "delivered_at": "2026-03-04T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7891,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-143)": {
+   "credited": 0,
+   "order_id": "LRO-143",
+   "paid": 7891,
+   "refunded": 0,
+   "remaining": 7891
+  },
+  "helpdesk_get_ticket(ticket_id=LR-143)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR143",
+    "kind": "swap",
+    "order_id": "LRO-143",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-143"
+  },
+  "orders_search(customer=cust-LR143)": [
+   "LRO-143"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-143\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-143",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "delivery_day: thu, request_time: 2026-03-11T08:52:00Z (Wednesday), cutoff: Tuesday 12:00",
+  "reasoning": "The customer wants to swap the curry for the veggie option next week for their Thursday delivery. The request is made on Wednesday 2026-03-11, which is after Tuesday 12:00 for this week's Thursday box, so per rule R2, the change applies to the following week (or is processed as a subscription meal swap). We use the subscription ID found via LRS-143.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "meal": "veggie option",
+     "subscription_id": "LRS-143"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "Hello, we have swapped your meal to the veggie option for next week in accordance with rule R2.",
+     "ticket_id": "LR-143"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-143"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "meal": "veggie option",
+    "subscription_id": "LRS-143",
+    "idempotency_key": "LR-143:subscription_swap:38ad9c8a0a4307d6"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "Hello, we have swapped your meal to the veggie option for next week in accordance with rule R2.",
+    "ticket_id": "LR-143",
+    "idempotency_key": "LR-143:helpdesk_reply:4a40a45c3f519032"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-143",
+    "idempotency_key": "LR-143:helpdesk_set_status:62e00c9ee0b2b20f"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

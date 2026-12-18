@@ -1,0 +1,125 @@
+{
+ "subject": "CK-1",
+ "request_id": "CK-1",
+ "virtual_now": "2026-01-05T09:02:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "CKO-1",
+   "repeat_of": "CK-1",
+   "ticket_id": "CK-1"
+  },
+  "payments_get(order_id=CKO-1)": {
+   "credited": 0,
+   "order_id": "CKO-1",
+   "paid": 1000,
+   "refunded": 0,
+   "remaining": 1000
+  },
+  "helpdesk_get_ticket(ticket_id=CK-1)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please refund order CKO-1, 10.00.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-cko-1",
+    "id": "CK-1",
+    "kind": "message",
+    "order_id": "CKO-1",
+    "status": "open",
+    "text": "Please refund order CKO-1, 10.00."
+   },
+   "ticket_id": "CK-1"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D1",
+   "D2"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "Customer requested 10.00 (1000 cents). Order paid: 1000 cents. Refunded: 0 cents. Remaining: 1000 cents. 1000 <= 1000. Refund amount: 1000 cents.",
+  "reasoning": "The customer requested a full refund of 10.00 for order CKO-1. According to rule D1, we refund what is asked up to the amount paid. The order has 1000 cents remaining. Since the approval threshold is 0 cents (strictly above), any refund requires approval. I have staged the refund and the customer notification to occur after approval.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "CK-1",
+     "text": "Your refund request for order CKO-1 is currently waiting on approval. (Rule IDs: D1, D2)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "CK-1",
+     "status": "pending"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": [
+    {
+     "tool": "payments_refund",
+     "args": {
+      "order_id": "CKO-1",
+      "amount": 1000,
+      "reason": "Customer requested refund via ticket CK-1"
+     }
+    },
+    {
+     "tool": "helpdesk_reply",
+     "args": {
+      "ticket_id": "CK-1",
+      "text": "The refund of 10.00 for order CKO-1 has been processed. (Rule IDs: D1, D2)"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "CK-1",
+      "status": "solved"
+     }
+    }
+   ]
+  },
+  "if_rejected": {
+   "actions": [
+    {
+     "tool": "helpdesk_reply",
+     "args": {
+      "ticket_id": "CK-1",
+      "text": "Your refund request for order CKO-1 was not approved. (Rule IDs: D1, D2)"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "CK-1",
+      "status": "open"
+     }
+    }
+   ]
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "CK-1",
+    "text": "Your refund request for order CKO-1 is currently waiting on approval. (Rule IDs: D1, D2)",
+    "idempotency_key": "CK-1:helpdesk_reply:b1cc45bc5f0abe8c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "CK-1",
+    "status": "pending",
+    "idempotency_key": "CK-1:helpdesk_set_status:9fd0564ad09a3942"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

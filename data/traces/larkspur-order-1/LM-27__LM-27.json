@@ -1,0 +1,117 @@
+{
+ "subject": "LM-27",
+ "request_id": "LM-27",
+ "virtual_now": "2026-03-09T10:16:30Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-27",
+   "ticket_id": "LM-27"
+  },
+  "orders_get(order_id=LMO-27)": {
+   "customer": "cust-LM27",
+   "delivered_at": "2026-03-28T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3399,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-27)": {
+   "credited": 0,
+   "order_id": "LMO-27",
+   "paid": 3399,
+   "refunded": 0,
+   "remaining": 3399
+  },
+  "helpdesk_get_ticket(ticket_id=LM-27)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LM27",
+    "kind": "pause",
+    "order_id": "LMO-27",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-27"
+  },
+  "orders_search(customer=cust-LM27)": [
+   "LMO-27"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-27\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-27",
+   "status": "active"
+  },
+  "kitchen_get_cutoffs({})": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "2026-03-09 is a Monday. The next Thursday delivery is 2026-03-12. The cutoff for Thursday 2026-03-12 is Tuesday 2026-03-10 at 18:00. Since the request is on Monday 2026-03-09, it is before the cutoff.",
+  "reasoning": "The customer requested to pause their subscription for two weeks. Their delivery day is Thursday. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. The request was received on Monday, March 9th, which is before the cutoff for the upcoming Thursday (March 12th). Therefore, the pause can begin with the current week's box. I will pause the subscription until the week starting two weeks from now.",
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LMS-27",
+     "until_week": "2026-W13"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-27",
+     "text": "I have paused your subscription for two weeks, starting with your delivery this Thursday. Your service will resume the week of March 23rd. (Rules: D2, D4)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-27",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LMS-27",
+    "until_week": "2026-W13",
+    "idempotency_key": "LM-27:subscription_pause:7ce346c5cd6edc1a"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-27",
+    "text": "I have paused your subscription for two weeks, starting with your delivery this Thursday. Your service will resume the week of March 23rd. (Rules: D2, D4)",
+    "idempotency_key": "LM-27:helpdesk_reply:93beecc3ced173c2"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-27",
+    "status": "solved",
+    "idempotency_key": "LM-27:helpdesk_set_status:119dcbea38e30701"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

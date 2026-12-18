@@ -1,0 +1,97 @@
+{
+ "subject": "LR-7",
+ "request_id": "LR-7",
+ "virtual_now": "2026-03-09T09:16:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-7",
+   "ticket_id": "LR-7"
+  },
+  "orders_get(order_id=LRO-7)": {
+   "customer": "cust-LR7",
+   "delivered_at": "2026-03-08T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 6659,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-7)": {
+   "credited": 0,
+   "order_id": "LRO-7",
+   "paid": 6659,
+   "refunded": 0,
+   "remaining": 6659
+  },
+  "helpdesk_get_ticket(ticket_id=LR-7)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR7",
+    "kind": "address",
+    "order_id": "LRO-7",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-7"
+  },
+  "orders_search(customer=cust-LR7)": [
+   "LRO-7"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-7\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-7",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer is requesting an address change. According to rule D2, Thursday boxes close on Tuesday at 18:00 Irish time. The current request time is Monday, March 9th, 2026, at 09:16:00Z, which is before the cutoff for the upcoming Thursday (March 12th) box. However, the customer's message does not provide the new address. Per the MOLD instruction to ask the customer for missing information required by the rules, I must request the new address before the change can be applied.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-7",
+     "text": "Thank you for reaching out. To update your delivery address for your upcoming Thursday box, please provide the new address details. Per rules D2 and D4, as long as we receive this before Tuesday at 18:00, we can apply it to this week's delivery."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-7",
+     "status": "pending"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-7",
+    "text": "Thank you for reaching out. To update your delivery address for your upcoming Thursday box, please provide the new address details. Per rules D2 and D4, as long as we receive this before Tuesday at 18:00, we can apply it to this week's delivery.",
+    "idempotency_key": "LR-7:helpdesk_reply:32efc6616fec1e21"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-7",
+    "status": "pending",
+    "idempotency_key": "LR-7:helpdesk_set_status:f823118a7508a301"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

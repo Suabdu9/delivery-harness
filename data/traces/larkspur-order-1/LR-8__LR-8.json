@@ -1,0 +1,108 @@
+{
+ "subject": "LR-8",
+ "request_id": "LR-8",
+ "virtual_now": "2026-03-09T09:37:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-8",
+   "ticket_id": "LR-8"
+  },
+  "orders_get(order_id=LRO-8)": {
+   "customer": "cust-LR8",
+   "delivered_at": "2026-03-09T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7396,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-8)": {
+   "credited": 0,
+   "order_id": "LRO-8",
+   "paid": 7396,
+   "refunded": 0,
+   "remaining": 7396
+  },
+  "helpdesk_get_ticket(ticket_id=LR-8)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "One meal was missing from my box.",
+   "ticket": {
+    "customer": "cust-LR8",
+    "kind": "missing-item",
+    "order_id": "LRO-8",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-8"
+  },
+  "orders_search(customer=cust-LR8)": [
+   "LRO-8"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D6",
+   "D9"
+  ],
+  "outcome": "act",
+  "math": "1200",
+  "reasoning": "The customer reported a missing item from order LRO-8. According to rule D6, missing items are refunded to the card at the meal's price. Rule D9 requires contact within 7 days; the order was delivered today (day 0), so the request is within the window. The typical meal cost is 1200 cents. The refund amount (1200) is below the 30000 cent approval threshold.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LRO-8",
+     "amount": 1200,
+     "reason": "Missing item refund (Rule D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-8",
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D6, D9)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-8",
+     "status": "solved"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LRO-8",
+    "amount": 1200,
+    "reason": "Missing item refund (Rule D6)",
+    "idempotency_key": "LR-8:payments_refund:65f8520b86fb97c2"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-8",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D6, D9)",
+    "idempotency_key": "LR-8:helpdesk_reply:2c3c6412d3730cfa"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-8",
+    "status": "solved",
+    "idempotency_key": "LR-8:helpdesk_set_status:0c986c248f3e76c2"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

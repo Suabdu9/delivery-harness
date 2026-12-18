@@ -1,0 +1,115 @@
+{
+ "subject": "LM-10",
+ "request_id": "LM-10",
+ "virtual_now": "2026-03-09T08:47:15Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-10",
+   "ticket_id": "LM-10"
+  },
+  "orders_get(order_id=LMO-10)": {
+   "customer": "cust-LM10",
+   "delivered_at": "2026-03-11T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8870,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-10)": {
+   "credited": 0,
+   "order_id": "LMO-10",
+   "paid": 8870,
+   "refunded": 0,
+   "remaining": 8870
+  },
+  "helpdesk_get_ticket(ticket_id=LM-10)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LM10",
+    "kind": "skip",
+    "order_id": "LMO-10",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-10"
+  },
+  "orders_search(customer=cust-LM10)": [
+   "LMO-10"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-10\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-10",
+   "status": "active"
+  },
+  "orders_search({\"customer\": \"cust-LM10\"})": [
+   "LMO-10"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "Request time: 2026-03-09T08:47:15Z (Monday). Delivery day: Thursday (thu). Cutoff for Thursday: Tuesday 18:00 Irish time. Monday 08:47 is before Tuesday 18:00.",
+  "reasoning": "The customer requested to skip next week's box. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 18:00 Irish time. Since the request was received on Monday morning, it is well before the cutoff for the upcoming Thursday delivery. I will apply the skip for the week of 2026-03-09.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LMS-10",
+     "week": "2026-W11"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-10",
+     "text": "I have successfully skipped your box for this coming Thursday. This action was taken in accordance with rules D2 and D4."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-10",
+     "status": "solved"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LMS-10",
+    "week": "2026-W11",
+    "idempotency_key": "LM-10:subscription_skip:0edf4d64bd1acb4d"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-10",
+    "text": "I have successfully skipped your box for this coming Thursday. This action was taken in accordance with rules D2 and D4.",
+    "idempotency_key": "LM-10:helpdesk_reply:3a519c3b9a33242c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-10",
+    "status": "solved",
+    "idempotency_key": "LM-10:helpdesk_set_status:a09cd3ba21feea99"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

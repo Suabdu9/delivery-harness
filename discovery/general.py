@@ -112,7 +112,14 @@ async def run(world, order_id, order_text, product_id):
     log = {"order_id": order_id, "product_id": product_id, "order_text": order_text,
            "started_at": t0, "qa": [], "docs": {}, "tools": {}}
 
-    raw_brief = await world.view()
+    raw_brief = None
+    for i in range(4):   # Sim Hours can be slow or flaky; a failed brief must not fail the build
+        try:
+            raw_brief = await world.view()
+            break
+        except Exception as e:  # noqa: BLE001
+            log.setdefault("view_errors", []).append(str(e)[:200])
+            await asyncio.sleep(3 * (i + 1))
     brief = envelope.core(raw_brief) or {}
     scenario = brief.get("scenario") or {}
     instruction = scenario.get("instruction_md") or ""
@@ -158,6 +165,16 @@ async def run(world, order_id, order_text, product_id):
     for p in personas:
         for q in p.get("suggested_questions") or []:
             await ask(p, q, "suggested by Sim Hours for this person")
+
+    # 1b. each person's own area, from their title ("Tomás · Office accounts"):
+    # a person answers only on their area, and a shared topic list can miss it
+    # entirely (Larkspur attempt 2: Tomás never got an office-customer question).
+    for p in personas:
+        area = _area_of(p)
+        if area:
+            await ask(p, f"How should we handle {area}?", f"own area: {area}")
+            await ask(p, f"What is different about {area} compared with everyone else?", f"own area: {area}")
+            await ask(p, f"What must never happen with {area}?", f"own area: {area}")
 
     # 2. topic sweep: one short question per topic to every person. People
     # answer by topic (a short question on one topic got real facts on Halden
@@ -245,6 +262,15 @@ def _topics(order_text, instruction, docs_text, service_tools, product_id):
         topics = tool_words[:10] + ["approvals", "what goes to a person", "replies to customers",
                                     "duplicate requests"]
     return topics
+
+
+def _area_of(persona):
+    """'Tomás · Office accounts' -> 'office accounts'; else the role id in words."""
+    name = persona.get("display_name") or ""
+    if "\u00b7" in name:
+        return name.split("\u00b7", 1)[1].strip().lower()
+    role = (persona.get("role") or "").replace("-", " ").replace("_", " ").strip()
+    return role.lower() or None
 
 
 def _stock_replies(qa):
@@ -379,11 +405,15 @@ MONEY_RE = re.compile(r"[$\u20ac\u00a3]\s?(\d[\d,]*(?:\.\d{1,2})?)")
 def approval_limit_from_text(text):
     """Cents of an approval limit stated in plain words ("the approval limit drops
     to $150"), or None. Used only to cross-check the model, never alone."""
-    for m in re.finditer(r"approv\w*[^.;]{0,90}", text or "", re.IGNORECASE):
-        amounts = MONEY_RE.findall(m.group(0))
-        if amounts:
-            return int(round(float(amounts[-1].replace(",", "")) * 100))
-    return None
+    # Whole sentences that mention approval; amounts on either side of the word
+    # count ("refunds over €20 need Aoife's approval ... below €300 before").
+    # The lowest wins: an old limit quoted for contrast must never loosen the
+    # new one, and a rise is only taken when it is the only amount stated.
+    found = []
+    for sentence in re.split(r"(?<=[.;!?])\s+", text or ""):
+        if re.search(r"approv|sign[- ]off", sentence, re.IGNORECASE):
+            found += [int(round(float(a.replace(",", "")) * 100)) for a in MONEY_RE.findall(sentence)]
+    return min(found) if found else None
 
 
 def secure_change(base_mold, mold, change_text):

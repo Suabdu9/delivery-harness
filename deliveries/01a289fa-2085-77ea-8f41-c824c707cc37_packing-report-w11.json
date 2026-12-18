@@ -1,0 +1,19 @@
+{
+  "request_id": "01a289fa-2085-77ea-8f41-c824c707cc37:packing-report-w11",
+  "product_id": "larkspur-order-1",
+  "kind": "schedule.packing_report",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (action 0: helpdesk_reply uses ids not found in the records read: ticket_id=) (same request seen before; same answer)",
+  "payload": {
+    "job": "packing_report",
+    "week": "2026-W10"
+  },
+  "result": {
+    "request_id": "packing-report-w11",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handed to a person: plan failed the app's checks (action 0: helpdesk_reply uses ids not found in the records read: ticket_id=) (same request seen before; same answer)"
+  },
+  "created_at": 1797611618.9077382
+}

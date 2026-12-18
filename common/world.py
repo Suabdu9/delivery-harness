@@ -46,10 +46,27 @@ class World:
             self._tools_cache[token] = {t.name: t.input_schema for t in res.tools}
         return self._tools_cache[token]
 
-    async def _call(self, token, tool, args=None):
-        session = await self._get_session(token)
-        async with self._locks[token]:
-            res = await session.call_tool(tool, args or {})
+    async def _call(self, token, tool, args=None, timeout=30.0):
+        """Call on the shared session, bounded in time. If it hangs or fails,
+        drop that session (it may be dead, or bound to another asyncio task) and
+        retry once on a one-shot session opened in this task. Larkspur attempt 1:
+        report_change_live on a shared session hung with no timeout and the
+        change was never reported live until done by hand. Writes are safe to
+        retry: service writes carry idempotency keys, and the world's own
+        release calls are idempotent for the same version."""
+        try:
+            session = await self._get_session(token)
+            async with self._locks[token]:
+                res = await asyncio.wait_for(session.call_tool(tool, args or {}), timeout)
+            return _extract(res)
+        except Exception:  # noqa: BLE001
+            self._sessions.pop(token, None)
+            self._cms.pop(token, None)   # never awaited here: closing it from this task can hang
+            return await self._call_fresh(token, tool, args, timeout)
+
+    async def _call_fresh(self, token, tool, args=None, timeout=30.0):
+        async with mcp_session(self.mcp_url, token) as s:
+            res = await asyncio.wait_for(s.call_tool(tool, args or {}), timeout)
         return _extract(res)
 
     async def close(self):
@@ -68,8 +85,10 @@ class World:
     async def ask_person(self, persona_id: str, question: str):
         return await self._call(self.factory_token, "ask_person", {"persona_id": persona_id, "question": question})
 
+    # Release calls are rare and decide whether a build or change counts as
+    # live: always on their own one-shot session, opened in the calling task.
     async def mark_build_complete(self, order_id: str, release: dict):
-        return await self._call(self.factory_token, "mark_build_complete", {"order_id": order_id, "release": release})
+        return await self._call_with_retry("mark_build_complete", {"order_id": order_id, "release": release})
 
     async def report_change_live(self, order_id: str, version: str, commit_sha=None, endpoints=None):
         args = {"order_id": order_id, "version": version}
@@ -77,7 +96,17 @@ class World:
             args["commit_sha"] = commit_sha
         if endpoints:
             args["endpoints"] = endpoints
-        return await self._call(self.factory_token, "report_change_live", args)
+        return await self._call_with_retry("report_change_live", args)
+
+    async def _call_with_retry(self, tool, args, attempts=3):
+        last = None
+        for i in range(attempts):
+            try:
+                return await self._call_fresh(self.factory_token, tool, args, timeout=30.0)
+            except Exception as e:  # noqa: BLE001
+                last = e
+                await asyncio.sleep(2 * (i + 1))
+        raise RuntimeError(f"{tool} failed after {attempts} attempts: {last}")
 
     async def practice_reset(self):
         return await self._call(self.factory_token, "practice_reset")

@@ -1,0 +1,20 @@
+{
+  "request_id": "01a289f7-3052-7336-8045-7e885d1b29cf:CK-1",
+  "product_id": "check-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "deferred",
+  "summary": "wait_for_approval [D1,D2]: approval ap_1 requested for payments_refund 1000; helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "order_id": "CKO-1",
+    "repeat_of": "CK-1",
+    "ticket_id": "CK-1"
+  },
+  "result": {
+    "request_id": "CK-1",
+    "status": "deferred",
+    "served_by_version": "1.0.0",
+    "summary": "wait_for_approval [D1,D2]: approval ap_1 requested for payments_refund 1000; helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797611129.46819
+}

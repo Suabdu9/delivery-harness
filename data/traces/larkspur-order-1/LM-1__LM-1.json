@@ -1,0 +1,111 @@
+{
+ "subject": "LM-1",
+ "request_id": "LM-1",
+ "virtual_now": "2026-03-09T08:02:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-1",
+   "ticket_id": "LM-1"
+  },
+  "orders_get(order_id=LMO-1)": {
+   "customer": "cust-LM1",
+   "delivered_at": "2026-03-02T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2237,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-1)": {
+   "credited": 0,
+   "order_id": "LMO-1",
+   "paid": 2237,
+   "refunded": 0,
+   "remaining": 2237
+  },
+  "helpdesk_get_ticket(ticket_id=LM-1)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LM1",
+    "kind": "address",
+    "order_id": "LMO-1",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-1"
+  },
+  "orders_search(customer=cust-LM1)": [
+   "LMO-1"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-1\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-1",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4",
+   "D5"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer is requesting an address change for their next box. The subscription (LMS-1) is for Thursday deliveries. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. The current time is Monday, March 9th, 08:02:00Z, which is before the cutoff for the upcoming Thursday (March 12th). Therefore, the address update can be applied to the next box.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "orders_update_address",
+    "args": {
+     "order_id": "LMO-1",
+     "address": "my new address"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-1",
+     "text": "I have updated the delivery address for your upcoming Thursday box as requested. This change has been processed before the Tuesday 18:00 cutoff (Rules: D2, D4, D5)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-1",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "orders_update_address",
+   "args": {
+    "order_id": "LMO-1",
+    "address": "my new address",
+    "idempotency_key": "LM-1:orders_update_address:a02e131956a6828f"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-1",
+    "text": "I have updated the delivery address for your upcoming Thursday box as requested. This change has been processed before the Tuesday 18:00 cutoff (Rules: D2, D4, D5).",
+    "idempotency_key": "LM-1:helpdesk_reply:041073735b73c72a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-1",
+    "status": "solved",
+    "idempotency_key": "LM-1:helpdesk_set_status:3944ea55d343643f"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

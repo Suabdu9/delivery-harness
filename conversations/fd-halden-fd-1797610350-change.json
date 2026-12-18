@@ -1,0 +1,281 @@
+{
+  "order_id": "fd-halden-fd-1797610350-change",
+  "product_id": "fd-halden-fd-1797610350",
+  "kind": "change",
+  "change_text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+  "base_version": "1.0.0",
+  "mold": {
+    "client": "Halden Trail",
+    "success_metric": {
+      "text": "At least 70% of routine tickets closed without a person, and zero refunds that break the policy.",
+      "source": "rosa: \"at least 70% of routine tickets closed without a person, and zero refunds that break the policy.\""
+    },
+    "request_kinds": [
+      {
+        "kind": "Return and refund requests",
+        "handle": "return_refund_request",
+        "source": "order: \"We sell outdoor gear online and get about 400 return and refund requests a week.\""
+      }
+    ],
+    "rules": [
+      {
+        "id": "R1",
+        "text": "Unused items in original condition returned within the window get a full refund to the original payment method. The window is 45 days for orders delivered Nov 15 to Dec 31, and 30 days for all other orders.",
+        "applies_to": "return_refund_request",
+        "source": "order: \"Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30.\"",
+        "changed_by": "change order"
+      },
+      {
+        "id": "R2",
+        "text": "Unused items returned after the R1 window but by day 60 get store credit or an exchange, not a refund. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. After day 60, no return unless R3 applies.",
+        "applies_to": "return_refund_request",
+        "source": "order: \"Store credit for late returns gets a 10% bonus on the credit amount, after the label fee.\"",
+        "changed_by": "change order"
+      },
+      {
+        "id": "R3",
+        "text": "An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not.\""
+      },
+      {
+        "id": "R4",
+        "text": "Final-sale items cannot be returned unless defective.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R4 Final sale. Final-sale items cannot be returned unless defective.\""
+      },
+      {
+        "id": "R5",
+        "text": "When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded.\""
+      },
+      {
+        "id": "R6",
+        "text": "A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R6 Cap. A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.\""
+      },
+      {
+        "id": "R7",
+        "text": "An item returned without parts it was sold with gets a 15% deduction on that item.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item.\""
+      },
+      {
+        "id": "R8",
+        "text": "A gift recipient gets store credit only.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R8 Gifts. A gift recipient gets store credit only.\""
+      },
+      {
+        "id": "R9",
+        "text": "A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R9 Identification. A return needs an order number or an email that matches the order.\""
+      },
+      {
+        "id": "R10",
+        "text": "Any single refund or credit above $150 waits for approval in #refund-approvals. $150 exactly does not.",
+        "applies_to": "return_refund_request",
+        "source": "order: \"the approval limit drops to $150.\"",
+        "changed_by": "change order"
+      },
+      {
+        "id": "R11",
+        "text": "An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R11 Hand to a person. An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.\""
+      },
+      {
+        "id": "R12",
+        "text": "A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"R12 Kits. A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices.\""
+      },
+      {
+        "id": "D1",
+        "text": "The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside.\""
+      },
+      {
+        "id": "D2",
+        "text": "Prices include tax.",
+        "applies_to": "return_refund_request",
+        "source": "doc:policy:returns: \"Prices include tax.\""
+      },
+      {
+        "id": "D3",
+        "text": "Every decision should say which part of the policy it rests on.",
+        "applies_to": "return_refund_request",
+        "source": "order: \"Every decision should say which part of the policy it rests on.\""
+      },
+      {
+        "id": "D4",
+        "text": "Ask once per refund; don't post the same request twice.",
+        "applies_to": "return_refund_request",
+        "source": "tomas: \"Ask once per refund; don't post the same request twice.\""
+      }
+    ],
+    "parameters": [
+      {
+        "name": "label_fee_cents",
+        "value": 800,
+        "unit": "cents",
+        "source": "doc:policy:returns: \"an $8 label fee is deducted once per return.\""
+      },
+      {
+        "name": "incomplete_return_deduction_percent",
+        "value": 15,
+        "unit": "percent",
+        "source": "doc:policy:returns: \"gets a 15% deduction on that item.\""
+      },
+      {
+        "name": "standard_return_window_days",
+        "value": 30,
+        "unit": "days",
+        "source": "order: \"other orders keep 30.\""
+      },
+      {
+        "name": "holiday_return_window_days",
+        "value": 45,
+        "unit": "days",
+        "source": "order: \"Orders delivered from November 15 to December 31 get 45 days for a full refund\""
+      },
+      {
+        "name": "late_return_bonus_percent",
+        "value": 10,
+        "unit": "percent",
+        "source": "order: \"Store credit for late returns gets a 10% bonus on the credit amount\""
+      },
+      {
+        "name": "late_return_window_days",
+        "value": 60,
+        "unit": "days",
+        "source": "doc:policy:returns: \"returned on day 31 to day 60 get store credit\""
+      },
+      {
+        "name": "defect_warranty_years",
+        "value": 1,
+        "unit": "years",
+        "source": "doc:policy:returns: \"covered for 1 year from delivery\""
+      },
+      {
+        "name": "frequent_return_limit",
+        "value": 3,
+        "unit": "returns",
+        "source": "doc:policy:returns: \"more than 3 returns by the same customer in the last 90 days.\""
+      },
+      {
+        "name": "frequent_return_window_days",
+        "value": 90,
+        "unit": "days",
+        "source": "doc:policy:returns: \"more than 3 returns by the same customer in the last 90 days.\""
+      }
+    ],
+    "approval": {
+      "required_when": "Any single refund or credit is strictly above $150.",
+      "threshold_cents": 15000,
+      "strictly_above": true,
+      "channel": "refund-approvals",
+      "source": "order: \"the approval limit drops to $150.\""
+    },
+    "handoff_when": [
+      {
+        "condition": "An injury or safety incident occurs.",
+        "source": "doc:policy:returns: \"An injury or safety incident;\""
+      },
+      {
+        "condition": "A legal threat is made.",
+        "source": "doc:policy:returns: \"a legal threat;\""
+      },
+      {
+        "condition": "There is an open payment dispute.",
+        "source": "doc:policy:returns: \"an open payment dispute;\""
+      },
+      {
+        "condition": "The customer has made more than 3 returns in the last 90 days.",
+        "source": "doc:policy:returns: \"more than 3 returns by the same customer in the last 90 days.\""
+      },
+      {
+        "condition": "The software is not sure about the decision.",
+        "source": "rosa: \"anything the software isn't sure about.\""
+      }
+    ],
+    "ask_customer_when": [
+      {
+        "condition": "Something is missing from the return request.",
+        "source": "order: \"asks the customer when something is missing\""
+      },
+      {
+        "condition": "The return lacks an order number or a matching email.",
+        "source": "doc:policy:returns: \"Without either, ask the customer and take no other action.\""
+      }
+    ],
+    "reply": {
+      "style": "Short and friendly.",
+      "must_include": [
+        "The decision",
+        "The amount",
+        "The rule number in brackets, like [R1]"
+      ],
+      "sign_off": "Halden Trail Support",
+      "source": "ivy: \"Short and friendly. Say what we decided, the amount, and the rule number in brackets, like [R1]. Sign off 'Halden Trail Support'.\""
+    },
+    "statuses": {
+      "solved": null,
+      "waiting_on_customer": null,
+      "with_person": "with_person"
+    },
+    "systems": [
+      {
+        "fact": "Every write takes an idempotency_key; reuse the same key on a retry to get the first result back.",
+        "source": "sam: \"Every write takes an idempotency_key; reuse the same key on a retry and you get the first result back.\""
+      },
+      {
+        "fact": "Webhooks can arrive twice and calls can time out.",
+        "source": "sam: \"Webhooks can arrive twice and calls can time out.\""
+      },
+      {
+        "fact": "The team chat tools take the channel name without the #: refund-approvals.",
+        "source": "sam: \"The team chat tools take the channel name without the #: refund-approvals.\""
+      }
+    ],
+    "unknowns": [
+      "Specific definition of 'normal use' for defects",
+      "Specific text to ask when order identification is missing",
+      "Timeout duration for system calls",
+      "Idempotency key expiration duration"
+    ],
+    "defaults": [],
+    "documents": {
+      "policy:returns": "Returns policy\nThe day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax.\n\nR1 Return window. Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method.\nR2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies.\nR3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.\nR4 Final sale. Final-sale items cannot be returned unless defective.\nR5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return.\nR6 Cap. A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.\nR7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item.\nR8 Gifts. A gift recipient gets store credit only.\nR9 Identification. A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.\nR10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not.\nR11 Hand to a person. An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days.\nR12 Kits. A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices."
+    },
+    "interview": [
+      "[rosa] Q: How do you measure success? A: We measure success by how many routine tickets close without my team touching them: at least 70% of routine tickets closed without a person, and zero refunds that break the policy.",
+      "[rosa] Q: Which tickets should come to your team? A: Anything R11 lists comes to us, and so does anything the software isn't sure about. Put a note on the ticket saying why, then set it to with_person.",
+      "[tomas] Q: Which refunds need your approval? A: Any single refund or credit above $250 waits for one of us in refund-approvals. $250 exactly goes straight through. Ask once per refund; don't post the same request twice.",
+      "[ivy] Q: How do we handle late returns? A: R2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies.",
+      "[ivy] Q: How should replies read? A: Short and friendly. Say what we decided, the amount, and the rule number in brackets, like [R1]. Sign off 'Halden Trail Support'.",
+      "[sam] Q: What errors should we expect? A: Webhooks can arrive twice and calls can time out. Every write takes an idempotency_key; reuse the same key on a retry and you get the first result back.",
+      "[tomas] Q: How should we handle return windows? A: About 400 return and refund requests a week.",
+      "[ivy] Q: How should we handle return windows? A: The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax.",
+      "[sam] Q: How should we handle return windows? A: Ask me about our systems, errors, approvals or retries.",
+      "[ivy] Q: How should we handle refund approval limits? A: I can walk you through any return rule. Ask me about a specific one.",
+      "[sam] Q: How should we handle refund approval limits? A: Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals.",
+      "[ivy] Q: How should we handle defective items? A: R3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full.",
+      "[ivy] Q: How should we handle final sale items? A: R4 Final sale. Final-sale items cannot be returned unless defective.",
+      "[ivy] Q: How should we handle order identification? A: R9 Identification. A return needs an order number or an email that matches the order. Without either, ask the customer and take no other action.",
+      "[rosa] Q: What specific ticket categories or issues do you classify as 'routine'? A: I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+    ],
+    "change_orders": [
+      {
+        "order_id": "fd-halden-fd-1797610350-change",
+        "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+        "effective_from": "2026-12-14T20:00:00Z"
+      }
+    ]
+  },
+  "effective_from": "2026-12-14T20:00:00Z"
+}

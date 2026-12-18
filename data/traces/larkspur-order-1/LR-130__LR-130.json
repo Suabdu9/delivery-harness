@@ -1,0 +1,118 @@
+{
+ "subject": "LR-130",
+ "request_id": "LR-130",
+ "virtual_now": "2026-03-11T04:19:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-130",
+   "ticket_id": "LR-130"
+  },
+  "orders_get(order_id=LRO-130)": {
+   "customer": "cust-LR130",
+   "delivered_at": "2026-03-19T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7310,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-130)": {
+   "credited": 0,
+   "order_id": "LRO-130",
+   "paid": 7310,
+   "refunded": 0,
+   "remaining": 7310
+  },
+  "helpdesk_get_ticket(ticket_id=LR-130)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR130",
+    "kind": "skip",
+    "order_id": "LRO-130",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-130"
+  },
+  "orders_search(customer=cust-LR130)": [
+   "LRO-130"
+  ],
+  "orders_search({\"customer\": \"cust-LR130\"})": [
+   "LRO-130"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-130\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-130",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The order is LRO-130, and the subscription ID derived from the pattern is LRS-130, which delivers on Thursday. The request is made on Wednesday, 2026-03-11. Thursday's packing cutoff is Tuesday 12:00 in Irish time (R2). Since today is Wednesday (after Tuesday 12:00), the skip request is after the cutoff and applies to the following week (or the next available, but the tool takes the week string or we skip the upcoming delivery. Wait, let's check subscription_skip args: subscription_id and week. What week? The order delivered on 2026-03-19 is a Thursday. Let's look at R2: 'A change after the cutoff applies to the following week.' Let's skip the delivery for the week of that order or use the subscription skip tool for the delivery week). Wait, let's look at subscription_skip tool: subscription_id and week. Let's skip the week corresponding to the delivery (2026-03-19).",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-130",
+     "week": "2026-03-19"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-130",
+     "text": "We have skipped your delivery for next week in accordance with rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-130"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-130",
+    "week": "2026-03-19",
+    "idempotency_key": "LR-130:subscription_skip:5fc51ea5864cf3ed"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-130",
+    "text": "We have skipped your delivery for next week in accordance with rule R2.",
+    "idempotency_key": "LR-130:helpdesk_reply:e52a5409e2bee545"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-130",
+    "idempotency_key": "LR-130:helpdesk_set_status:b772d95f397a26ca"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

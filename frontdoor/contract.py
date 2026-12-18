@@ -258,6 +258,8 @@ async def _run_pipeline(order_id: str):
                            release.get("notes"), live=True)
 
         if kind == "change":
+            # before reporting: requests timed after the change already use the new
+            # mold by effective date; this tells Sim Hours the switch is live
             await world.report_change_live(order_id, release["version"], release.get("commit_sha"))
             ledger.record(product_id, "deploy", outcome="live", notes="change reported live")
         else:

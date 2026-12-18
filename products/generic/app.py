@@ -39,6 +39,14 @@ async def build(order, world, kind):
         mold, log = await general.run(world, order_id, order.get("request_text") or "", product_id)
         mold["documents"] = log.get("docs") or {}
         mold["interview"] = _interview_lines(log)
+        # A new product order starts a fresh version history. Sim Hours reuses the
+        # product id across attempts, and a previous run's change-order version
+        # (dated at that run's change time) would otherwise switch this run onto
+        # old rules mid-shift before its own change arrives.
+        old_versions = molds.load(product_id)
+        if old_versions:
+            molds.archive(product_id, run_id)
+        molds.save(product_id, [])
         version = molds.add(product_id, mold, "1970-01-01T00:00:00Z", order_id, version="1.0.0")
         title = f"Build {mold.get('client') or product_id} app from order {order_id}"
         body = _issue_body_new(order, mold, log)

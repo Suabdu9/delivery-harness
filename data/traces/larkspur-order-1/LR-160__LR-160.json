@@ -1,0 +1,115 @@
+{
+ "subject": "LR-160",
+ "request_id": "LR-160",
+ "virtual_now": "2026-03-11T14:49:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-160",
+   "ticket_id": "LR-160"
+  },
+  "orders_get(order_id=LRO-160)": {
+   "customer": "cust-LR160",
+   "delivered_at": "2026-03-21T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 2420,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-160)": {
+   "credited": 0,
+   "order_id": "LRO-160",
+   "paid": 2420,
+   "refunded": 0,
+   "remaining": 2420
+  },
+  "helpdesk_get_ticket(ticket_id=LR-160)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR160",
+    "kind": "skip",
+    "order_id": "LRO-160",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-160"
+  },
+  "orders_search(customer=cust-LR160)": [
+   "LRO-160"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-160\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-160",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The delivery day is Thursday (from subscription LRS-160). The current time is Wednesday 2026-03-11T14:49:00Z. Thursday's packing cutoff is Tuesday 12:00 (per R2 and the change order). Since the request is made after Tuesday 12:00, the skip applies to the following week or we skip the subscription for the upcoming Thursday delivery (wait, let's check the delivery date. Order LRO-160 was delivered on 2026-03-21, which is a Saturday? Wait, subscription says delivery_day: thu, but delivered_at is 2026-03-21 which is a Saturday. Let's look at the subscription_skip tool args: subscription_id and week. Wait, what week? Let's check subscription_skip: LRS-160. But wait, what week string? Usually the week of the delivery or next delivery. Let's find the subscription id LRS-160 and call subscription_skip). Wait, let's check if we need to find the exact week string or use subscription_skip with the order's week or delivery date. Wait, subscription_skip takes `week`. Let's check delivery date or week format. Wait, order LRO-160 delivered_at is 2026-03-21. But the subscription says delivery_day: thu. Wait, let's check if we can use subscription_skip for the next Thursday. The request is made on Wednesday 2026-03-11, which is after Tuesday 12:00 cutoff for Thursday delivery of that week (if delivery was that week), but 2026-03-21 is a Saturday. Wait, let's look at the tools: subscription_skip requires `subscription_id` and `week`. Let's use week '2026-W12' or similar, or let's check what week is appropriate. Wait, let's look at the records: LRS-160. Let's call subscription_skip for the subscription LRS-160.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-160",
+     "week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-160",
+     "text": "Hello! We've skipped your box for next week as requested, in accordance with rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-160"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-160",
+    "week": "2026-W12",
+    "idempotency_key": "LR-160:subscription_skip:c5deebbe71b620c3"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-160",
+    "text": "Hello! We've skipped your box for next week as requested, in accordance with rule R2.",
+    "idempotency_key": "LR-160:helpdesk_reply:b59d91a48bc2daed"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-160",
+    "idempotency_key": "LR-160:helpdesk_set_status:971009075a22c40a"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

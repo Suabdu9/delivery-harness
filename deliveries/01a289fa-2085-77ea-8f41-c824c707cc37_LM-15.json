@@ -1,0 +1,19 @@
+{
+  "request_id": "01a289fa-2085-77ea-8f41-c824c707cc37:LM-15",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "act [D2,D4]: subscription_pause; helpdesk_reply; helpdesk_set_status",
+  "payload": {
+    "order_id": "LMO-15",
+    "ticket_id": "LM-15"
+  },
+  "result": {
+    "request_id": "LM-15",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "act [D2,D4]: subscription_pause; helpdesk_reply; helpdesk_set_status"
+  },
+  "created_at": 1797611636.6182437
+}

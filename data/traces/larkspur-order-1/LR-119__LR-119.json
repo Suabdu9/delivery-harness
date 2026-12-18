@@ -1,0 +1,114 @@
+{
+ "subject": "LR-119",
+ "request_id": "LR-119",
+ "virtual_now": "2026-03-11T00:28:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-119",
+   "ticket_id": "LR-119"
+  },
+  "orders_get(order_id=LRO-119)": {
+   "customer": "cust-LR119",
+   "delivered_at": "2026-03-08T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8203,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-119)": {
+   "credited": 0,
+   "order_id": "LRO-119",
+   "paid": 8203,
+   "refunded": 0,
+   "remaining": 8203
+  },
+  "helpdesk_get_ticket(ticket_id=LR-119)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR119",
+    "kind": "swap",
+    "order_id": "LRO-119",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-119"
+  },
+  "orders_search(customer=cust-LR119)": [
+   "LRO-119"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-119\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-119",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "0",
+  "reasoning": "The customer requested a meal swap for next week. Since the request was made after Tuesday 12:00 for Thursday's delivery, per Rule R2 it applies to the following week.",
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "meal": "veggie option",
+     "subscription_id": "LRS-119"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "text": "We have updated your subscription to swap to the veggie option for next week, as the cutoff for this Thursday's delivery has passed (Rule R2).",
+     "ticket_id": "LR-119"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-119"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "meal": "veggie option",
+    "subscription_id": "LRS-119",
+    "idempotency_key": "LR-119:subscription_swap:36c817ca558a3794"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "text": "We have updated your subscription to swap to the veggie option for next week, as the cutoff for this Thursday's delivery has passed (Rule R2).",
+    "ticket_id": "LR-119",
+    "idempotency_key": "LR-119:helpdesk_reply:383d9006a433c344"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-119",
+    "idempotency_key": "LR-119:helpdesk_set_status:36fa8fb3567401cc"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

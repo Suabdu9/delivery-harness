@@ -1,0 +1,130 @@
+{
+ "subject": "TK-6",
+ "request_id": "TK-6",
+ "virtual_now": "2026-12-14T15:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "ticket_id": "TK-6",
+   "order_id": "HO-6"
+  },
+  "helpdesk_get_ticket(ticket_id=TK-6)": {
+   "ticket_id": "TK-6",
+   "order_id": "HO-6",
+   "customer_email": "ho-6@example.com",
+   "subject": "Return request",
+   "message": "The pack doesn't suit me. Unused. Please refund.",
+   "status": "open"
+  },
+  "payments_get_order(order_id=HO-6)": {
+   "order_id": "HO-6",
+   "customer": "C-HO-6",
+   "email": "ho-6@example.com",
+   "delivered_on": "2026-12-09",
+   "gift": false,
+   "dispute_open": false,
+   "shipping_fee": 599,
+   "lines": {
+    "L1": {
+     "refunded": 0,
+     "final_sale": false,
+     "in_stock": true,
+     "line_id": "L1",
+     "sku": "PACK-45",
+     "name": "45L pack",
+     "paid": 25800
+    }
+   }
+  },
+  "helpdesk_customer_returns({\"customer\": \"C-HO-6\", \"days\": 90})": {
+   "returns": [],
+   "count": 0
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R1",
+   "R5",
+   "R6",
+   "R10",
+   "D1",
+   "D3"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "25800 - 800 = 25000. The refund amount is 25000 cents ($250.00). Since R10 states only amounts strictly above $250 require approval, and this is exactly $250, it would normally proceed, but the logic check for 'strictly above' confirms 25000 is not > 25000. However, the prompt instructions state: 'If a money movement is above the approval limit, still put it in actions... Set the reply and status for \"waiting on approval\"'. Since 25000 is the threshold, I will process it as a standard action unless it were 25001. Wait, R10 says '$250 exactly does not [wait for approval]'. Therefore, I will proceed with the refund.",
+  "reasoning": "The customer is returning an unused item (PACK-45) within 5 days of delivery, which is within the 30-day window [R1, D1]. The return is not due to a Halden Trail error, so the original shipping fee is not refunded and an $8.00 label fee is deducted [R5]. The item was paid at $258.00. $258.00 - $8.00 = $250.00. This amount is exactly $250.00, so it does not require approval per R10. No R11 conditions (disputes, frequent returns) are met.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "HO-6",
+     "line_id": "L1",
+     "amount": 25000,
+     "reason": "Unused return within 30 days. $8 label fee deducted. [R1, R5]"
+    }
+   },
+   {
+    "tool": "payments_label",
+    "args": {
+     "order_id": "HO-6",
+     "line_id": "L1",
+     "free": false
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "TK-6",
+     "text": "We have processed your return request. You will receive a refund of $250.00 to your original payment method once the item is received. This includes a deduction for the $8.00 return label fee [R1, R5]. Halden Trail Support"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "TK-6",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "HO-6",
+    "line_id": "L1",
+    "amount": 25000,
+    "reason": "Unused return within 30 days. $8 label fee deducted. [R1, R5]",
+    "idempotency_key": "TK-6:payments_refund:dfdb4c435028211c"
+   }
+  },
+  {
+   "tool": "payments_label",
+   "args": {
+    "order_id": "HO-6",
+    "line_id": "L1",
+    "free": false,
+    "idempotency_key": "TK-6:payments_label:bdd992e386eebabb"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "TK-6",
+    "text": "We have processed your return request. You will receive a refund of $250.00 to your original payment method once the item is received. This includes a deduction for the $8.00 return label fee [R1, R5]. Halden Trail Support",
+    "idempotency_key": "TK-6:helpdesk_reply:c7ab77d4dd863337"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "TK-6",
+    "status": "solved",
+    "idempotency_key": "TK-6:helpdesk_set_status:8fdba8387229e78b"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

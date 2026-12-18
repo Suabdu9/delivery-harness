@@ -1,0 +1,115 @@
+{
+ "subject": "LR-118",
+ "request_id": "LR-118",
+ "virtual_now": "2026-03-11T00:07:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-118",
+   "ticket_id": "LR-118"
+  },
+  "orders_get(order_id=LRO-118)": {
+   "customer": "cust-LR118",
+   "delivered_at": "2026-03-07T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 7466,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-118)": {
+   "credited": 0,
+   "order_id": "LRO-118",
+   "paid": 7466,
+   "refunded": 0,
+   "remaining": 7466
+  },
+  "helpdesk_get_ticket(ticket_id=LR-118)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR118",
+    "kind": "skip",
+    "order_id": "LRO-118",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-118"
+  },
+  "orders_search(customer=cust-LR118)": [
+   "LRO-118"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-118\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-118",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to skip next week's box. The delivery day for subscription LRS-118 is Thursday. According to the updated rules, Thursday's packing cutoff is Tuesday 12:00 in Irish time. The request time is 2026-03-11T00:07:00Z (Wednesday), which is after Tuesday 12:00 cutoff for the upcoming Thursday box (or rather, the cutoff for Thursday boxes is Tuesday 12:00. Wait, let's check the date: 2026-03-11 is Wednesday. The Thursday delivery of this week was already delivered on Mar 7? No, delivered_at was 2026-03-07 which was a Saturday. Wait, LRS-118 delivery_day is 'thu'. Delivered at 2026-03-07 was a Saturday? Wait, 2026-03-07 is Saturday. But subscription delivery day is 'thu'. Let's look at R2: Thursday boxes close Tuesday 12:00. Today is Wednesday 2026-03-11, so the upcoming Thursday is 2026-03-12. The cutoff for Thursday 2026-03-12 was Tuesday 2026-03-10 at 12:00. Since the request is made on Wednesday 2026-03-11, it is after the cutoff, so the skip applies to the following week, or we skip the subscription for the appropriate week. Wait, the tool to skip is subscription_skip. What week? The request is to skip 'next week's box', but let's see what week needs to be skipped or if we use subscription_skip with the subscription id LRS-118. Wait, what week string? Let's check subscription_skip args: subscription_id and week. Usually week is in YYYY-MM-DD or similar format, or we can check what week is next. But wait, does the record give us subscription skip tools easily? Let's check subscription_skip args: subscription_id, week. What week is next week? Delivery is Thursday, 2026-03-12 is this week's Thursday, next Thursday is 2026-03-19. Let's use subscription_skip for 2026-03-19.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-118",
+     "week": "2026-03-19"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-118",
+     "text": "Hello, we have skipped your box for the week of 2026-03-19 in accordance with rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "solved",
+     "ticket_id": "LR-118"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-118",
+    "week": "2026-03-19",
+    "idempotency_key": "LR-118:subscription_skip:2add5e5720478fe6"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-118",
+    "text": "Hello, we have skipped your box for the week of 2026-03-19 in accordance with rule R2.",
+    "idempotency_key": "LR-118:helpdesk_reply:0a93fa4abd7cc21d"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "solved",
+    "ticket_id": "LR-118",
+    "idempotency_key": "LR-118:helpdesk_set_status:72e2940ef536a6f3"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

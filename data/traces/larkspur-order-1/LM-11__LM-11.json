@@ -1,0 +1,113 @@
+{
+ "subject": "LM-11",
+ "request_id": "LM-11",
+ "virtual_now": "2026-03-09T08:52:30Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-11",
+   "ticket_id": "LM-11"
+  },
+  "orders_get(order_id=LMO-11)": {
+   "customer": "cust-LM11",
+   "delivered_at": "2026-03-12T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9607,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-11)": {
+   "credited": 0,
+   "order_id": "LMO-11",
+   "paid": 9607,
+   "refunded": 0,
+   "remaining": 9607
+  },
+  "helpdesk_get_ticket(ticket_id=LM-11)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LM11",
+    "kind": "swap",
+    "order_id": "LMO-11",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-11"
+  },
+  "orders_search(customer=cust-LM11)": [
+   "LMO-11"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-11\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-11",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LM11\"})": [
+   "LM-11"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D11"
+  ],
+  "outcome": "act",
+  "math": "Request time: 2026-03-09T08:52:30Z. Delivery day: Thursday. Cutoff: Tuesday 18:00 Irish time. Current time is before the cutoff for the upcoming Thursday box.",
+  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LMS-11) delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, March 9th, the request is before the cutoff. The subscription record shows no allergens, so rule D11 is satisfied. I will perform the swap to the veggie option.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LMS-11",
+     "meal": "veggie option"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-11",
+     "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D11)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-11",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LMS-11",
+    "meal": "veggie option",
+    "idempotency_key": "LM-11:subscription_swap:19bce12fab5b42d6"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-11",
+    "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D11).",
+    "idempotency_key": "LM-11:helpdesk_reply:367bd25c4a18ea8e"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-11",
+    "status": "solved",
+    "idempotency_key": "LM-11:helpdesk_set_status:6c3a6318152de03d"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

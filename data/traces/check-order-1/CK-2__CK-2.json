@@ -1,0 +1,138 @@
+{
+ "subject": "CK-2",
+ "request_id": "CK-2",
+ "virtual_now": "2026-01-05T09:04:00Z",
+ "mold_version": "3.0.0",
+ "facts": {
+  "request": {
+   "order_id": "CKO-2",
+   "ticket_id": "CK-2"
+  },
+  "payments_get(order_id=CKO-2)": {
+   "credited": 0,
+   "order_id": "CKO-2",
+   "paid": 1000,
+   "refunded": 0,
+   "remaining": 1000
+  },
+  "helpdesk_get_ticket(ticket_id=CK-2)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Refund 5.00 on CKO-2 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-cko-2",
+    "id": "CK-2",
+    "kind": "message",
+    "order_id": "CKO-2",
+    "status": "open",
+    "text": "Refund 5.00 on CKO-2 please."
+   },
+   "ticket_id": "CK-2"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D1"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "5.00 * 100 = 500 cents. 500 <= 1000 (paid).",
+  "reasoning": "The customer requested a refund of 5.00 (500 cents) for order CKO-2. According to rule D1, we refund what is asked up to the amount paid (1000 cents). Per the 'CHANGES IN FORCE' and the approval configuration, every refund must be posted to #approvals. Since the threshold is 0 cents and strictly above is true, any refund > 0 requires approval. I will queue the refund and notification for after approval and post the request to the team channel.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "teamchat_post",
+    "args": {
+     "channel": "approvals",
+     "text": "Refund request for order CKO-2 in the amount of 500 cents. Requested in ticket CK-2."
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "CK-2",
+     "text": "Your refund request for 500 cents is currently waiting on approval. (Rule: D1)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "CK-2",
+     "status": "pending"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": [
+    {
+     "tool": "payments_refund",
+     "args": {
+      "order_id": "CKO-2",
+      "amount": 500,
+      "reason": "Customer requested refund via ticket CK-2"
+     }
+    },
+    {
+     "tool": "helpdesk_reply",
+     "args": {
+      "ticket_id": "CK-2",
+      "text": "Your refund of 500 cents has been processed. (Rule: D1)"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "CK-2",
+      "status": "solved"
+     }
+    }
+   ]
+  },
+  "if_rejected": {
+   "actions": [
+    {
+     "tool": "helpdesk_reply",
+     "args": {
+      "ticket_id": "CK-2",
+      "text": "Your refund request for 500 cents was not approved. (Rule: D1)"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "CK-2",
+      "status": "solved"
+     }
+    }
+   ]
+  }
+ },
+ "approved": [
+  {
+   "tool": "teamchat_post",
+   "args": {
+    "channel": "approvals",
+    "text": "Refund request for order CKO-2 in the amount of 500 cents. Requested in ticket CK-2.",
+    "idempotency_key": "CK-2:teamchat_post:54bc3d1edd66921e"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "CK-2",
+    "text": "Your refund request for 500 cents is currently waiting on approval. (Rule: D1)",
+    "idempotency_key": "CK-2:helpdesk_reply:93fd380c109d8579"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "CK-2",
+    "status": "pending",
+    "idempotency_key": "CK-2:helpdesk_set_status:8c76bead7e17edb5"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

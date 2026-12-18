@@ -23,6 +23,12 @@ ROUTES = {
         "discover": ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.5-flash"],
         "decide": ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
     },
+    # OpenRouter model ids: verified against /api/v1/models before a run.
+    "openrouter": {
+        "parse": ["google/gemini-3.5-flash-lite", "google/gemini-3.1-flash-lite", "openai/gpt-4.1-nano"],
+        "discover": ["google/gemini-3-flash-preview", "openai/gpt-4.1-mini", "anthropic/claude-haiku-4.5"],
+        "decide": ["google/gemini-3-flash-preview", "openai/gpt-4.1-mini", "anthropic/claude-haiku-4.5"],
+    },
     # Sim Hours' gateway: the model names it serves are not known until the
     # sandbox run; overridable with HARNESS_MODEL_<ROLE> (comma-separated).
     "simhours": {
@@ -48,6 +54,10 @@ RETRY_ROUNDS = {"parse": 0, "decide": 4, "discover": 3}
 RETRY_SLEEP = {"decide": 3, "discover": 4}
 
 ROUTING_CHANGES = [
+    {"date": "2026-12-18", "change": "provider: Gemini free tier -> OpenRouter (when OPENROUTER_API_KEY is set)",
+     "reason": "Gemini free tier allows 20 requests per model per day (HTTP 429 RESOURCE_EXHAUSTED, "
+               "GenerateRequestsPerDayPerProjectPerModel-FreeTier); Larkspur attempt 1 used it up mid-shift and "
+               "decisions failed, a cause of 111 timed-out deliveries"},
     {"date": "2026-12-18", "change": "decide: retry rounds 1 -> 4 (backoff 3/6/9/12s), at most 2 decisions in flight",
      "reason": "Larkspur attempt 1: HTTP 429 on all three models under live load; a ticket had no decision and went "
                "to a person. Deliveries allow 120s, so ~30s of backoff still answers in time"},

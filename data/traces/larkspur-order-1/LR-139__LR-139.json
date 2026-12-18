@@ -1,0 +1,94 @@
+{
+ "subject": "LR-139",
+ "request_id": "LR-139",
+ "virtual_now": "2026-03-11T07:28:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-139",
+   "ticket_id": "LR-139"
+  },
+  "orders_get(order_id=LRO-139)": {
+   "customer": "cust-LR139",
+   "delivered_at": "2026-03-28T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4943,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-139)": {
+   "credited": 0,
+   "order_id": "LRO-139",
+   "paid": 4943,
+   "refunded": 0,
+   "remaining": 4943
+  },
+  "helpdesk_get_ticket(ticket_id=LR-139)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR139",
+    "kind": "address",
+    "order_id": "LRO-139",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-139"
+  },
+  "orders_search(customer=cust-LR139)": [
+   "LRO-139"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to change their delivery address for order LRO-139 (delivered on 2026-03-28). According to rule R2, address changes are subject to packing cutoffs. However, the request text says 'Please send my next box to my new address.' Wait, let's check the ticket content: `orders_update_address` tool needs an address, but the text doesn't contain a new address! Ah, wait, let's look at the customer text: 'Please send my next box to my new address.' Wait, does it have an address? No, the customer didn't provide the new address. Wait! If information the rules need is missing from the request, ask the customer for it and take no other action, as the mold says. Wait, is an address missing? Yes, 'my new address' does not specify the actual address string.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-139",
+     "text": "Hello! Could you please provide your new address so we can update your upcoming delivery? This rests on rule R2."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-139"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-139",
+    "text": "Hello! Could you please provide your new address so we can update your upcoming delivery? This rests on rule R2.",
+    "idempotency_key": "LR-139:helpdesk_reply:00f10fb66ee01413"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-139",
+    "idempotency_key": "LR-139:helpdesk_set_status:94fe2d9baa87312e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

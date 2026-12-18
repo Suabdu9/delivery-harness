@@ -1,0 +1,113 @@
+{
+ "subject": "LM-5",
+ "request_id": "LM-5",
+ "virtual_now": "2026-03-09T08:21:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-5",
+   "ticket_id": "LM-5"
+  },
+  "orders_get(order_id=LMO-5)": {
+   "customer": "cust-LM5",
+   "delivered_at": "2026-03-06T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5185,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-5)": {
+   "credited": 0,
+   "order_id": "LMO-5",
+   "paid": 5185,
+   "refunded": 0,
+   "remaining": 5185
+  },
+  "helpdesk_get_ticket(ticket_id=LM-5)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LM5",
+    "kind": "swap",
+    "order_id": "LMO-5",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-5"
+  },
+  "orders_search(customer=cust-LM5)": [
+   "LMO-5"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-5\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-5",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LM5\"})": [
+   "LM-5"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D11"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LMS-5) delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. The current request time is Monday, March 9th, 2026, at 08:21:00Z, which is before the cutoff for the upcoming Thursday (March 12th). The subscription record shows no allergens, so the swap is permitted under rule D11. I will perform the swap to the 'veggie' option as requested.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LMS-5",
+     "meal": "veggie"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-5",
+     "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was processed in accordance with our Tuesday 18:00 cutoff (Rule D2) and allergen safety policies (Rule D11)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-5",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LMS-5",
+    "meal": "veggie",
+    "idempotency_key": "LM-5:subscription_swap:deab55f06f32384e"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-5",
+    "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was processed in accordance with our Tuesday 18:00 cutoff (Rule D2) and allergen safety policies (Rule D11).",
+    "idempotency_key": "LM-5:helpdesk_reply:12fccd78503f449a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-5",
+    "status": "solved",
+    "idempotency_key": "LM-5:helpdesk_set_status:76488611efd9badf"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a289fa-2085-77ea-8f41-c824c707cc37:LM-17",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handed to a person: a write failed: helpdesk_reply: unknown_tool: no such tool",
+  "payload": {
+    "order_id": "LMO-17",
+    "ticket_id": "LM-17"
+  },
+  "result": {
+    "request_id": "LM-17",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handed to a person: a write failed: helpdesk_reply: unknown_tool: no such tool"
+  },
+  "created_at": 1797611747.333045
+}

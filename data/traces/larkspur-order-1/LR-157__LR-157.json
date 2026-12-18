@@ -1,0 +1,94 @@
+{
+ "subject": "LR-157",
+ "request_id": "LR-157",
+ "virtual_now": "2026-03-11T13:46:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-157",
+   "ticket_id": "LR-157"
+  },
+  "orders_get(order_id=LRO-157)": {
+   "customer": "cust-LR157",
+   "delivered_at": "2026-03-18T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9209,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-157)": {
+   "credited": 0,
+   "order_id": "LRO-157",
+   "paid": 9209,
+   "refunded": 0,
+   "remaining": 9209
+  },
+  "helpdesk_get_ticket(ticket_id=LR-157)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR157",
+    "kind": "address",
+    "order_id": "LRO-157",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-157"
+  },
+  "orders_search(customer=cust-LR157)": [
+   "LRO-157"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "act",
+  "math": "N/A",
+  "reasoning": "The customer is requesting an address change for order LRO-157 (delivered_at 2026-03-18, which is a Wednesday? Wait, let's look at the order date or delivery day, delivery is 2026-03-18 which is a Wednesday or we check the cutoff rule R2. Actually, wait, let's see if the address change has a cutoff. Rule R2 mentions packing cutoffs for delivery days: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 12:00, Saturday boxes Thursday 18:00. But wait, what about address changes? Let's check what tools are available. We can update the address using orders_update_address. Let's check if the request provides the new address. The customer text says: 'Please send my next box to my new address.' Wait, does it give the new address? No, wait, let's check helpdesk_get_ticket: 'Please send my next box to my new address.' It doesn't specify the new address! So information is missing: ask the customer for it.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-157",
+     "text": "Please provide your new address so we can update your delivery details. [R2]"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-157"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-157",
+    "text": "Please provide your new address so we can update your delivery details. [R2]",
+    "idempotency_key": "LR-157:helpdesk_reply:31da7d3a16e46e7f"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-157",
+    "idempotency_key": "LR-157:helpdesk_set_status:40efbd8b4bfbe0fa"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

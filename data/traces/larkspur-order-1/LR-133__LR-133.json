@@ -1,0 +1,94 @@
+{
+ "subject": "LR-133",
+ "request_id": "LR-133",
+ "virtual_now": "2026-03-11T05:22:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-133",
+   "ticket_id": "LR-133"
+  },
+  "orders_get(order_id=LRO-133)": {
+   "customer": "cust-LR133",
+   "delivered_at": "2026-03-22T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9521,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-133)": {
+   "credited": 0,
+   "order_id": "LRO-133",
+   "paid": 9521,
+   "refunded": 0,
+   "remaining": 9521
+  },
+  "helpdesk_get_ticket(ticket_id=LR-133)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR133",
+    "kind": "address",
+    "order_id": "LRO-133",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-133"
+  },
+  "orders_search(customer=cust-LR133)": [
+   "LRO-133"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "R2"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested an address change but did not provide the new address. Per policy, we must ask the customer for the missing information before proceeding.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-133",
+     "text": "Hello! Could you please provide your new address so we can update your delivery? This is in accordance with our change policy [R2]."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "status": "pending",
+     "ticket_id": "LR-133"
+    }
+   }
+  ],
+  "after_approval": {
+   "actions": []
+  },
+  "if_rejected": {
+   "actions": []
+  }
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-133",
+    "text": "Hello! Could you please provide your new address so we can update your delivery? This is in accordance with our change policy [R2].",
+    "idempotency_key": "LR-133:helpdesk_reply:5bbf2b53d5623fd8"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "status": "pending",
+    "ticket_id": "LR-133",
+    "idempotency_key": "LR-133:helpdesk_set_status:08963b7ec423f041"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

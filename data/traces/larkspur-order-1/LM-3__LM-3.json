@@ -1,0 +1,118 @@
+{
+ "subject": "LM-3",
+ "request_id": "LM-3",
+ "virtual_now": "2026-03-09T08:10:30Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-3",
+   "ticket_id": "LM-3"
+  },
+  "orders_get(order_id=LMO-3)": {
+   "customer": "cust-LM3",
+   "delivered_at": "2026-03-04T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3711,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-3)": {
+   "credited": 0,
+   "order_id": "LMO-3",
+   "paid": 3711,
+   "refunded": 0,
+   "remaining": 3711
+  },
+  "helpdesk_get_ticket(ticket_id=LM-3)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LM3",
+    "kind": "pause",
+    "order_id": "LMO-3",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-3"
+  },
+  "orders_search(customer=cust-LM3)": [
+   "LMO-3"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-3\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-3",
+   "status": "active"
+  },
+  "kitchen_get_cutoffs({})": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested to pause their subscription. The subscription (LMS-3) delivery day is Thursday. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. The current request time is Monday, 2026-03-09T08:10:30Z, which is before the Tuesday 18:00 cutoff for the current week's box. Therefore, the pause can be applied starting from the current week. The customer requested a two-week pause, which corresponds to the next two delivery weeks (2026-W11 and 2026-W12).",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LMS-3",
+     "until_week": "2026-W13"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-3",
+     "text": "I have paused your subscription for two weeks as requested. This change is effective immediately for your upcoming Thursday delivery. (Rules: D2, D4)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-3",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LMS-3",
+    "until_week": "2026-W13",
+    "idempotency_key": "LM-3:subscription_pause:def1328786eaec38"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-3",
+    "text": "I have paused your subscription for two weeks as requested. This change is effective immediately for your upcoming Thursday delivery. (Rules: D2, D4)",
+    "idempotency_key": "LM-3:helpdesk_reply:66aee890ffcd3afd"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-3",
+    "status": "solved",
+    "idempotency_key": "LM-3:helpdesk_set_status:b00bf2470eef61cc"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

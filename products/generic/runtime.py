@@ -58,6 +58,9 @@ often share a number: ticket XX-36, order XXO-36, subscription XXS-36). Try seve
 id a read returned may be used in an action.
 - Before an action that changes what a customer receives (a meal swap, a box change), check what their \
 records say about restrictions such as allergens.
+- A scheduled job (a request kind that is not a ticket, e.g. "schedule.*") has no customer: don't reply \
+or set a ticket status. Gather what the job needs with need_reads, then do the job with the write tool \
+made for it (e.g. file the report), as the MOLD says it should look.
 - Replies follow the MOLD reply style. Every reply names the rule ids it rests on.
 - End with a status action when a status tool exists.
 

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28850-ad7f-774d-974e-b29b2b3374e1:again-LK-1",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: the decision model could not be reached",
+  "payload": {
+    "order_id": "LKO-1",
+    "ticket_id": "LK-1"
+  },
+  "result": {
+    "request_id": "again-LK-1",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: the decision model could not be reached"
+  },
+  "created_at": 1797585892.7106614
+}
