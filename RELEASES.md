@@ -1,5 +1,83 @@
 # Releases
 
+Every product version the harness shipped. Each one comes from an order, is
+written up as an issue in the product's repository, is committed with a message
+naming that issue and the run, passes the checks gate, and is then reported
+live. Commit hashes refer to the product repository named in each section.
+
+# Larkspur Pantry box desk (final) — `Suabdu9/larkspur-order-1`
+
+Product id `larkspur-order-1`, general engine. Sim Hours reuses the product id
+on every attempt, so the repository holds one build, and one change if it came,
+per attempt. Issue numbers on GitHub match the local `issues/NNNN-*.md` files.
+
+| Attempt / run | Version | Issue | Commit | What it was |
+|---|---|---|---|---|
+| 1 `01a28850` | 1.0.0 | #1 | `185cfc2` | Build from order `larkspur-order-1` |
+| 1 `01a28850` | 2.0.0 | #2 | `98dc7bd` | Change order `larkspur-change-1` |
+| 2 `01a289fa` | 1.0.0 | #3 | `0de96d1` | Build (the relay died mid-run; no change arrived in time) |
+| 6 `01a28ee1` | 1.0.0 | #4 | `567e428` | Build: 58 questions, 10 rules, 1 default |
+| 6 `01a28ee1` | 2.0.0 | #5 | `26e03ad` | Change order `larkspur-change-1`, live 13 s after it arrived |
+
+Attempts 3–5 never reached a build: Sim Hours failed on its side (see RESULTS.md).
+
+## Attempt 6, v1.0.0 — build (issue #4, commit `567e428`)
+
+- **Discovery:** 58 questions to Roisín (care), Declan (kitchen), Aoife (accounts) and Tomás (office accounts), plus 2 policy pages. The questions about each person's own area found Tomás's hidden rule, which became D10: office customers need his approval in #office-orders for any refund or change.
+- **Mold:** D1–D10, each quoting its source:
+  - cut-offs (D1–D4);
+  - the 7-day report window (D5);
+  - missing items refunded to the card (D6);
+  - spoiled items credited, with a photo (D7);
+  - allergens (D8, D9);
+  - office customers (D10).
+- **One default:** the approval threshold. No one stated the general limit (€300), so code set it to 0, which means approval for any money. This was safe but over-cautious, and RESULTS.md has the cost.
+- **Checks:** 50 held-out checks, run twice. Passed.
+- **Live:** `mark_build_complete`.
+
+## Attempt 6, v2.0.0 — change order (issue #5, commit `26e03ad`)
+
+- **Change text:** missing-item refunds over €20 need Aoife's approval in #accounts; spoiled items with a photo are refunded to the card; Thursday's packing cutoff moves to Tuesday 12:00.
+- **Extraction:**
+  - Rules were rewritten in place against v1.0.0.
+  - The approval limit became 2000 cents. `secure_change` checked it against the text, where the lowest amount in an approval sentence is €20.
+  - The approval rule now covers both cases: office customers, and missing items over €20.
+- **Effective** from the change's virtual time, 2026-03-10T13:00Z. Deliveries dated earlier keep v1.0.0.
+- **Checks:** 51 passed, twice. Then `report_change_live`. The change was live 13 seconds after it arrived.
+
+## Harness fixes during attempt 6
+
+These are fixes to the harness, not new product versions. Each came from
+evidence in the run.
+
+1. **Outcomes remembered across runs** (`common/state.py: reset_product`, called from `products/generic/app.py: build`).
+   - Outcome memos were keyed by product and ticket id, and both repeat on every attempt. So 86 tickets in attempt 6 were answered "same request seen before" from attempts 1–2, and nothing happened in the new world.
+   - Found by reading delivery records: the ledger had 17 decisions but there were 99 replies.
+   - Fixed by clearing that product's memos, finished-approval marks and webhook dedupe on every new build.
+   - The operator cleared the stale entries and re-ran those tickets through the engine (`tools/replay_stale.py`, ledger stage `deliver.replay`).
+   - New check: `test_new_build_forgets_earlier_runs_outcomes`.
+2. **Approval channel written as a sentence** (`runtime.approval_channels`).
+   - After the change, the mold's channel was "accounts for missing items > €20; #office-orders for office customers".
+   - The model now names the channel for each case. Code keeps only channel names the mold gives, and tries the next one if the world refuses a channel.
+   - New check: `test_approval_channel_from_a_sentence`.
+3. **Approval whatever the amount.**
+   - With the limit at €20, an office customer's €12 refund would have gone through without Tomás.
+   - The plan can now set `needs_approval`. The guard then holds every money action in that plan.
+4. **Scheduled job filed nothing.**
+   - The weekly packing report used up its read rounds and filed no report.
+   - The last round now tells the model that no more reads are possible, and that the job must file its output.
+5. **Health checks timing out** during the Sim Hours slowdown. Acknowledging now runs in parallel with processing (DESIGN.md §1).
+
+After fixes 2–4 the relay was restarted once, mid-run. Sim Hours redelivers
+unanswered messages (`delivery: 2`).
+
+# Halden Trail returns desk (interim) — `Suabdu9/halden-order-1`
+
+This product was built by the first, Halden-specific engine. That engine
+committed to a local repository but did not write issues, so the published
+repository has commits and no issues. The general engine writes both.
+
+
 Product `halden-order-1` (world/scenario: `halden-trail`, run
 `01a282ed-e2af-759a-b2ca-2b4b4ba526a5`).
 

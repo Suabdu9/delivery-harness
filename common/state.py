@@ -178,6 +178,16 @@ def put_value(key, value):
                   (key, json.dumps(value, default=str), time.time()))
 
 
+def reset_product(product_id):
+    """Forget a product's remembered outcomes, finished approvals and seen
+    webhooks: a new run of the same product starts with a new world."""
+    with _lock, _conn() as c:
+        n = c.execute("DELETE FROM idempotency WHERE key LIKE ? OR key LIKE ?",
+                      (f"outcome:{product_id}:%", f"approval-done:{product_id}:%")).rowcount
+        n += c.execute("DELETE FROM webhook_dedup WHERE webhook_id LIKE ?", (f"{product_id}:%",)).rowcount
+    return n
+
+
 def get_idempotent(key):
     with _lock, _conn() as c:
         row = c.execute("SELECT result_json FROM idempotency WHERE key=?", (key,)).fetchone()

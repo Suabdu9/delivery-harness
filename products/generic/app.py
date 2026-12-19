@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import ledger, publish
+from common import ledger, publish, state
 from discovery import general
 from products.generic import molds, runtime
 
@@ -47,6 +47,13 @@ async def build(order, world, kind):
         if old_versions:
             molds.archive(product_id, run_id)
         molds.save(product_id, [])
+        # ...and fresh memory. Outcome memos, "approval already acted on" marks
+        # and webhook dedupe are keyed by product and ticket id, and a new run
+        # reuses both: in Larkspur attempt 6, 86 tickets were answered "same
+        # request seen before" from attempts 1-2 and nothing was done in the new
+        # world until the operator cleared them and replayed the tickets.
+        cleared = state.reset_product(product_id)
+        ledger.record(product_id, "build.reset", outcome="ok", notes=f"cleared {cleared} remembered outcomes from earlier runs")
         version = molds.add(product_id, mold, "1970-01-01T00:00:00Z", order_id, version="1.0.0")
         title = f"Build {mold.get('client') or product_id} app from order {order_id}"
         body = _issue_body_new(order, mold, log)

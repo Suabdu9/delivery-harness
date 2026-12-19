@@ -46,6 +46,9 @@ counts and what is left to refund; don't recount dates yourself.
 - If a money movement is above the approval limit, still put it in "actions": the app will hold it and ask \
 for approval itself. Never call an approval tool yourself. Set the reply and status for "waiting on \
 approval", and fill "after_approval" and "if_rejected".
+- If a MOLD approval rule covers this case whatever the amount (for example a kind of customer), set \
+"needs_approval": true. Whenever money waits for approval, set "approval_channel" to the one channel the \
+MOLD names for this case (a bare name, no "#").
 - If a MOLD rule says a person must handle it, take no money action: add a note saying which rule and why, \
 and set the status for a person.
 - If information the rules need is missing from the request, ask the customer for it and take no other \
@@ -76,7 +79,8 @@ Return JSON:
   "need_reads": [{{"tool": str, "args": {{}}}}],
   "actions": [{{"tool": str, "args": {{}}}}],
   "after_approval": {{"actions": [{{"tool": str, "args": {{}}}}]}},
-  "if_rejected": {{"actions": [{{"tool": str, "args": {{}}}}]}}}}"""
+  "if_rejected": {{"actions": [{{"tool": str, "args": {{}}}}]}},
+  "needs_approval": bool, "approval_channel": str}}"""
 
 
 def _compact_schema(schema):
@@ -248,6 +252,8 @@ async def decide(world, mold, facts, payload, kind, tools, virtual_now, product_
                          "differ):\n" + "\n".join(f"- from {c.get('effective_from')}: {c.get('text')}"
                                                   for c in changes) + "\n\n")
     for _round in range(3):
+        last = ("\n\nLAST ROUND: no more reads are possible. Give your final actions now with the records "
+                "you have; a scheduled job still files its output.") if _round == 2 else ""
         user = (changes_block +
                 f"MOLD:\n{json.dumps(_mold_for_prompt(mold), indent=1)[:16000]}\n\n"
                 + ("DOCUMENTS (as originally written; the changes above override them):\n" if changes
@@ -256,7 +262,7 @@ async def decide(world, mold, facts, payload, kind, tools, virtual_now, product_
                 f"WHAT THE CLIENT'S PEOPLE SAID:\n" + "\n".join(interview)[:8000] + "\n\n"
                 f"REQUEST KIND: {kind}\nREQUEST TIME: {virtual_now}\n\n"
                 f"RECORDS:\n{json.dumps(_quote_free_text(facts), indent=1, default=str)[:14000]}\n\n"
-                f"DERIVED BY CODE:\n{json.dumps(derive(facts, virtual_now), indent=1)}")
+                f"DERIVED BY CODE:\n{json.dumps(derive(facts, virtual_now), indent=1)}" + last)
         # off the event loop: a slow or retrying model call must not stall other deliveries
         async with _decide_slots():
             plan = await asyncio.to_thread(chat_json, system, user, role="decide", product_id=product_id,
@@ -349,6 +355,28 @@ async def _handle(world, payload, virtual_now, kind, product_id, request_id, ver
         _, held_more, v_more = guards.check_plan({"actions": moved}, facts, schemas, force, product_id, subject_id)
         held += held_more
         violations += v_more
+    # A rule that needs approval whatever the amount (Larkspur: office customers
+    # need Tomás's approval) holds every money action, not just those over the limit.
+    if (plan.get("needs_approval") or cites_amountless_approval(mold, plan)) and not violations:
+        # A change the rule covers ("any refund or change") waits too: skip,
+        # pause, swap, address... everything but the reply, note and status.
+        status_tool_, _ = guards.status_enum(schemas)
+        changes = [a for a in approved if a["tool"] not in tools["money"] and a["tool"] != status_tool_
+                   and not any(w in a["tool"] for w in ("reply", "note", "post", "merge", "message"))]
+        if changes:
+            held += [dict(a, amount=0) for a in changes]
+            approved = [a for a in approved if a not in changes]
+        money_now = [a for a in plan.get("actions") or [] if isinstance(a, dict) and a.get("tool") in tools["money"]]
+        if money_now:
+            force = dict(mold, approval=dict(mold.get("approval") or {}, threshold_cents=-1))
+            _, held_more, v_more = guards.check_plan({"actions": money_now}, facts, schemas, force, product_id,
+                                                     subject_id)
+            held_tools = {(h.get("tool"), h.get("idempotency_key") or json.dumps(h.get("args"), sort_keys=True))
+                          for h in held}
+            held += [h for h in held_more if (h.get("tool"), h.get("idempotency_key")
+                                              or json.dumps(h.get("args"), sort_keys=True)) not in held_tools]
+            approved = [a for a in approved if a.get("tool") not in tools["money"]]
+            violations += v_more
     # held money runs once, from the held list; never again from after_approval
     plan["after_approval"] = {"actions": [a for a in after if a.get("tool") not in tools["money"]]}
     rules = ",".join(plan.get("rule_ids") or []) or "no rule cited"
@@ -432,6 +460,43 @@ def _remember(key, status, summary):
     state.put_value(key, {"status": status, "summary": summary})
 
 
+def cites_amountless_approval(mold, plan):
+    """True when the plan cites a rule that asks for approval with no amount
+    attached ("office customers require approval for any refund or change").
+    A rule with an amount ("over €20 need approval") is the threshold's job."""
+    cited = set(plan.get("rule_ids") or [])
+    for r in mold.get("rules") or []:
+        if not isinstance(r, dict) or r.get("id") not in cited:
+            continue
+        text = str(r.get("text") or "")
+        if re.search(r"approv|sign.?off", text, re.I) and not re.search(r"[€$£]\s?\d|\d+\s?(eur|usd|cents)", text, re.I):
+            return True
+    return False
+
+
+def approval_channels(mold_channel, chosen=None):
+    """Channel names the mold gives, best first. A plain name is used as is; a
+    sentence is read for #names, then for the bare words before "for"."""
+    text = str(mold_channel or "")
+    names = re.findall(r"#([A-Za-z0-9_-]+)", text)
+    if not names:
+        names = [p.strip().split()[0] for p in re.split(r"[;,/]| or ", text) if p.strip()]
+    # "accounts for missing items > 20; #office-orders for office" -> accounts, office-orders
+    names += [p.strip().lstrip("#").split()[0] for p in re.split(r"[;,/]", text) if p.strip()]
+    clean = []
+    for n in names:
+        n = re.sub(r"[^A-Za-z0-9_-]", "", n.lstrip("#")).lower()
+        if n and n not in clean:
+            clean.append(n)
+    pick = re.sub(r"[^A-Za-z0-9_-]", "", str(chosen or "").lstrip("#")).lower()
+    if pick and pick in clean:
+        clean.remove(pick)
+        clean.insert(0, pick)
+    elif pick and not clean:
+        clean = [pick]
+    return clean or ["approvals"]
+
+
 async def _request_approval(world, tools, mold, product_id, subject_id, held, plan, payload):
     tool = tools["approval"]
     if not tool:
@@ -441,8 +506,9 @@ async def _request_approval(world, tools, mold, product_id, subject_id, held, pl
     appr = mold.get("approval") or {}
     total = sum(h["amount"] for h in held)
     args = {}
+    channels = approval_channels(appr.get("channel"), plan.get("approval_channel"))
     if "channel" in props:
-        args["channel"] = (appr.get("channel") or "approvals").lstrip("#")
+        args["channel"] = channels[0]
     if "subject" in props:
         args["subject"] = f"Approve {', '.join(h['tool'] for h in held)} for {subject_id}"[:200]
     if "amount" in props:
@@ -458,6 +524,15 @@ async def _request_approval(world, tools, mold, product_id, subject_id, held, pl
             args[k] = v
     args["idempotency_key"] = guards.idempotency_key(product_id, subject_id, tool, {"amount": total})
     ok, err, res = await _write(world, tool, args)
+    # The mold may name several channels in one field ("#accounts for missing
+    # items; #office-orders for office customers"). If the world does not know
+    # the chosen one, try the others the mold names, in order.
+    for other in channels[1:]:
+        if ok or "channel" not in props or "channel" not in str(err).lower():
+            break
+        args["channel"] = other
+        args["idempotency_key"] = guards.idempotency_key(product_id, subject_id, tool, {"amount": total, "ch": other})
+        ok, err, res = await _write(world, tool, args)
     if not ok:
         return None, err
     aid = None

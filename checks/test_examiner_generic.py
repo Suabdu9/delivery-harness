@@ -460,3 +460,42 @@ def test_a_new_build_does_not_inherit_the_last_runs_change(tmp_path, monkeypatch
     molds.add("p", {"v": "fresh"}, "1970-01-01", "o", "1.0.0")
     assert molds.effective("p", "2026-03-20T00:00:00Z")["mold"] == {"v": "fresh"}
     assert list(tmp_path.glob("p.before-run-1.json"))
+
+
+def test_new_build_forgets_earlier_runs_outcomes():
+    """Rule: a new run of the same product must decide its tickets in its own
+    world. An outcome remembered from an earlier run must not answer them."""
+    from common import state
+    pid = "examiner-reset-product"
+    state.put_value(f"outcome:{pid}:1.0.0:ticket.created:T-1", {"status": "handled", "summary": "old run"})
+    state.put_value(f"approval-done:{pid}:ap_1", {"decision": "approved"})
+    state.put_value("outcome:other-product:1.0.0:ticket.created:T-1", {"status": "handled", "summary": "keep"})
+    assert state.reset_product(pid) >= 2
+    assert state.get_idempotent(f"outcome:{pid}:1.0.0:ticket.created:T-1") is None
+    assert state.get_idempotent(f"approval-done:{pid}:ap_1") is None
+    assert state.get_idempotent("outcome:other-product:1.0.0:ticket.created:T-1") is not None
+    state.reset_product("other-product")
+
+
+def test_approval_channel_from_a_sentence():
+    """Rule: an approval goes to the channel the mold names for that case; a
+    mold field naming two channels must not be sent as one channel name."""
+    from products.generic.runtime import approval_channels
+    text = "accounts for missing items > €20; #office-orders for office customers"
+    assert set(approval_channels(text)) == {"accounts", "office-orders"}
+    assert approval_channels(text, "accounts")[0] == "accounts"
+    assert approval_channels(text, "#office-orders")[0] == "office-orders"
+    assert approval_channels("#accounts") == ["accounts"]
+    assert approval_channels(None) == ["approvals"]
+
+
+def test_rule_with_approval_and_no_amount_holds_everything():
+    """Rule: "office customers require approval for any refund or change" holds
+    money of any size; "refunds over €20 need approval" is left to the threshold."""
+    from products.generic.runtime import cites_amountless_approval
+    mold = {"rules": [
+        {"id": "D6", "text": "Missing items are refunded. Refunds over €20 need Aoife's approval in #accounts."},
+        {"id": "D10", "text": "Office customers require approval in #office-orders for any refund or change."}]}
+    assert cites_amountless_approval(mold, {"rule_ids": ["D5", "D10"]})
+    assert not cites_amountless_approval(mold, {"rule_ids": ["D6"]})
+    assert not cites_amountless_approval(mold, {"rule_ids": []})
