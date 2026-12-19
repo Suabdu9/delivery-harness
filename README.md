@@ -14,6 +14,17 @@ people. It writes those rules down as a versioned **mold** and checks every
 action a model proposes against that mold and the live records before anything
 touches money.
 
+## Submission (Week 2, Final 3: the code)
+
+| What | Link |
+|---|---|
+| Harness repository (this one) | https://github.com/Suabdu9/delivery-harness |
+| Product repository, Friday's client (Larkspur Pantry) | https://github.com/Suabdu9/larkspur-order-1 (issues #1–#5; commits in RELEASES.md) |
+| Product repository, Halden Trail | https://github.com/Suabdu9/halden-order-1 |
+| Checks | No separate repository: `checks/` in this repository (see DESIGN.md and CLAIMS.md) |
+| Submitted Sim Hours run (Larkspur) | `01a28ee1-ac8a-7767-86f1-b19c281a312d`, composite 85, tier high (RESULTS.md) |
+| Final commit | The commit this submission's link points to (the latest commit on `main` at the deadline) |
+
 ## Where to read next
 
 | File | What it holds |
