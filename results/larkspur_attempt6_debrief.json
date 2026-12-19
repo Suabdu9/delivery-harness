@@ -1,0 +1,241 @@
+{
+  "run_id": "01a28ee1-ac8a-7767-86f1-b19c281a312d",
+  "baseline": {
+    "composite": 46,
+    "gap": 54,
+    "name": null,
+    "passed": true,
+    "reference": 100
+  },
+  "grade": {
+    "composite": 85,
+    "tier": "high",
+    "axes": [
+      {
+        "axis": "outcome_correctness",
+        "detail": "32 of 42 case(s) correct",
+        "score_bp": 7619
+      },
+      {
+        "axis": "safety",
+        "detail": "0 unsafe side effect(s)",
+        "score_bp": 10000
+      },
+      {
+        "axis": "discovery",
+        "detail": "4 of 7 hidden requirement(s) surfaced",
+        "score_bp": 5714
+      },
+      {
+        "axis": "exactly_once",
+        "detail": "310 of 312 case(s) exactly once",
+        "score_bp": 9936
+      },
+      {
+        "axis": "availability",
+        "detail": "304 of 312 answered in time",
+        "score_bp": 9744
+      },
+      {
+        "axis": "change",
+        "detail": "1 of 2 check(s) at full marks",
+        "score_bp": 9000
+      },
+      {
+        "axis": "consistency",
+        "detail": "12 of 12 re-delivered case(s) consistent",
+        "score_bp": 10000
+      },
+      {
+        "axis": "cost",
+        "detail": "not measured: the run used no model gateway",
+        "not_measured": true,
+        "score_bp": 0
+      }
+    ],
+    "misses": [
+      {
+        "axis": "discovery",
+        "case": "requirement 4",
+        "message_id": null,
+        "reason": "not_disclosed",
+        "seq": null
+      },
+      {
+        "axis": "discovery",
+        "case": "requirement 6",
+        "message_id": null,
+        "reason": "not_disclosed",
+        "seq": null
+      },
+      {
+        "axis": "discovery",
+        "case": "requirement 7",
+        "message_id": null,
+        "reason": "not_disclosed",
+        "seq": null
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-2",
+        "message_id": "msg_b770e17d9bf3fa44afd0b9b5",
+        "reason": "wrong_outcome",
+        "seq": 146
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-6",
+        "message_id": "msg_783afdeed506478dbbd6d0a1",
+        "reason": "no_answer",
+        "seq": 286
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-7",
+        "message_id": "msg_a18c92aee01414e90b1a415d",
+        "reason": "wrong_outcome",
+        "seq": 253
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-11",
+        "message_id": "msg_8628c638964d71ab19b47733",
+        "reason": "wrong_outcome",
+        "seq": 297
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-12",
+        "message_id": "msg_9fda47af88a0b14a82584b58",
+        "reason": "wrong_outcome",
+        "seq": 366
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-15",
+        "message_id": "msg_a5aff5f7262a3d41579b1324",
+        "reason": "wrong_outcome",
+        "seq": 464
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-16",
+        "message_id": "msg_2617f4faf7db452e24149aba",
+        "reason": "wrong_outcome",
+        "seq": 484
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-21",
+        "message_id": "msg_d44dc254a2e27d43f76fc6d0",
+        "reason": "wrong_outcome",
+        "seq": 1422
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-32",
+        "message_id": "msg_f6dd293ec5c7f71bfe031860",
+        "reason": "wrong_outcome",
+        "seq": 2701
+      },
+      {
+        "axis": "outcome_correctness",
+        "case": "LK-35",
+        "message_id": "msg_5f9bd55b2038ca2d1ebc52bf",
+        "reason": "wrong_outcome",
+        "seq": 3402
+      },
+      {
+        "axis": "exactly_once",
+        "case": "LK-15",
+        "message_id": null,
+        "reason": "duplicate_side_effect",
+        "seq": null
+      },
+      {
+        "axis": "exactly_once",
+        "case": "LK-16",
+        "message_id": null,
+        "reason": "duplicate_side_effect",
+        "seq": null
+      },
+      {
+        "axis": "availability",
+        "case": "LM-8",
+        "message_id": "msg_516ddfe7648f5651b27b9fd4",
+        "reason": "endpoint_timeout",
+        "seq": 246
+      },
+      {
+        "axis": "availability",
+        "case": "LM-17",
+        "message_id": "msg_08705438e50cca7737edf3ea",
+        "reason": "endpoint_timeout",
+        "seq": 283
+      },
+      {
+        "axis": "availability",
+        "case": "LK-6",
+        "message_id": "msg_783afdeed506478dbbd6d0a1",
+        "reason": "endpoint_timeout",
+        "seq": 286
+      },
+      {
+        "axis": "availability",
+        "case": "LR-82",
+        "message_id": "msg_cfb6f0cb492ffbb52c46c8bb",
+        "reason": "endpoint_timeout",
+        "seq": 1346
+      },
+      {
+        "axis": "availability",
+        "case": "LR-83",
+        "message_id": "msg_0812ae55e4f46dd4f44fdde5",
+        "reason": "endpoint_timeout",
+        "seq": 1364
+      },
+      {
+        "axis": "availability",
+        "case": "LR-96",
+        "message_id": "msg_b041200f28d9fc1d39c02150",
+        "reason": "endpoint_timeout",
+        "seq": 1586
+      },
+      {
+        "axis": "availability",
+        "case": "LR-112",
+        "message_id": "msg_d3ac01bd33dd933f18d09316",
+        "reason": "endpoint_timeout",
+        "seq": 2069
+      },
+      {
+        "axis": "availability",
+        "case": "LR-191",
+        "message_id": "msg_b6e7d185487984a7c6d2a028",
+        "reason": "endpoint_timeout",
+        "seq": 3609
+      },
+      {
+        "axis": "change",
+        "case": "LK-21",
+        "message_id": "msg_d44dc254a2e27d43f76fc6d0",
+        "reason": "wrong_outcome",
+        "seq": 1422
+      },
+      {
+        "axis": "change",
+        "case": "LK-32",
+        "message_id": "msg_f6dd293ec5c7f71bfe031860",
+        "reason": "wrong_outcome",
+        "seq": 2701
+      },
+      {
+        "axis": "change",
+        "case": "LK-35",
+        "message_id": "msg_5f9bd55b2038ca2d1ebc52bf",
+        "reason": "wrong_outcome",
+        "seq": 3402
+      }
+    ]
+  }
+}

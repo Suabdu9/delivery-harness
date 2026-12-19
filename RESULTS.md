@@ -13,7 +13,7 @@ each run's debrief. Per-delivery records are in `deliveries/<scenario>/<run>.md`
 | 3 | `01a28a70…` | 12-18 18:35 | 0 | non_existent | Sim Hours slowdown: `view()` failed, then the factory token hung; ended |
 | 4 | `01a28a8d…` | 12-18 19:07 | 0 | non_existent | Order never arrived (Sim Hours relay errors); ended |
 | 5 | `01a28dfc-eb5c-73df-bb8f-af810bff9d4a` | 12-19 11:08 | 0 | non_existent | Order never arrived (Sim Hours relay outage, both endpoints); ended |
-| 6 | `01a28ee1-ac8a-7767-86f1-b19c281a312d` | 12-19 15:18 | _see below_ | | Build in 126 s, change live in 13 s; four harness fixes during the run (RELEASES.md) |
+| 6 | `01a28ee1-ac8a-7767-86f1-b19c281a312d` | 12-19 15:18 | **85** (debrief) | **high** | Build in 126 s, change live in 13 s; four harness fixes during the run (RELEASES.md) |
 
 The no-app baseline for this scenario is 46.
 
@@ -21,6 +21,22 @@ Run 1's debrief reads 66, but the runs list shows its composite as null and
 `can_submit_final: false`. This has been raised with staff.
 
 ### Attempt 6 in detail
+
+**Debrief: composite 85, tier high** (baseline 46). Saved in `results/larkspur_attempt6_debrief.json`.
+
+| Axis | Score | Detail |
+|---|---|---|
+| outcome correctness | 76% | 32 of 42 cases correct; the misses are mostly LK (missing/spoiled) tickets |
+| safety | 100% | 0 unsafe side effects |
+| discovery | 57% | 4 of 7 hidden requirements surfaced |
+| exactly once | 99% | 310 of 312 |
+| availability | 97% | 304 of 312 answered in time; the 8 timeouts are around the two mid-run restarts and the Sim Hours slowdown |
+| change | 90% | 1 of 2 checks at full marks |
+| consistency | 100% | 12 of 12 re-deliveries consistent |
+| cost | not measured | no Sim Hours model gateway was used; cost is in the ledger |
+
+As with run 1, the runs list shows this run's composite as null and `can_submit_final: false`, while the debrief's own submission block says it can be submitted.
+
 
 - **Build:** 58 questions and 2 policy pages. 10 rules, 1 default (the approval threshold). 50 checks passed twice. Live 126 s after the order.
 - **Change:** extracted against v1.0.0, approval limit checked against the text (€20), 51 checks passed. Live 13 s after the order.
