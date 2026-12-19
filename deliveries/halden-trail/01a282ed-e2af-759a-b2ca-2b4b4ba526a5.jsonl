@@ -1,0 +1,46 @@
+{"request_id": "TK-131", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:36:12Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-101", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:36:16Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-102", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:36:27Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-103", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:36:38Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-104", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:36:55Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-132", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:07Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-105", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:11Z", "summary": "handler error: 'NoneType' object has no attribute 'replace'"}
+{"request_id": "TK-107", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:33Z", "summary": "no handler registered for product"}
+{"request_id": "TK-118", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:38Z", "summary": "no handler registered for product"}
+{"request_id": "TK-108", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:44Z", "summary": "no handler registered for product"}
+{"request_id": "TK-106", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:52Z", "summary": "no handler registered for product"}
+{"request_id": "TK-133", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:37:52Z", "summary": "no handler registered for product"}
+{"request_id": "TK-109", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "rejected", "time_utc": "2026-12-17T07:38:02Z", "summary": "no handler registered for product"}
+{"request_id": "TK-110", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:38:20Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-134", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:38:27Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-111", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:38:35Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-119", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:38:40Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-112", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:38:52Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-113", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:07Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-114", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:14Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-115", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:26Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-116", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:37Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-117", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:42Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-135", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T07:39:50Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-120", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:40:33Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-121", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:40:49Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-136", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:41:05Z", "summary": "no matching line item; handed to a person"}
+{"request_id": "TK-137", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:49:40Z", "summary": "refund $24.00 [R1]"}
+{"request_id": "TK-122", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:49:59Z", "summary": "credit $102.00 [R2,R5]"}
+{"request_id": "TK-123", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:50:16Z", "summary": "refund $112.00 [R1]"}
+{"request_id": "TK-124", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:50:33Z", "summary": "refund $240.00 [R1]"}
+{"request_id": "TK-125", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T07:50:49Z", "summary": "refund $752.00 [R1]"}
+{"request_id": "TK-126", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:51:06Z", "summary": "credit $112.00 [R8,R5]"}
+{"request_id": "TK-127", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:51:23Z", "summary": "refund $22.00 [R1]"}
+{"request_id": "TK-128", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:51:40Z", "summary": "refund $150.00 [R1]"}
+{"request_id": "TK-129", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:52:13Z", "summary": "refund $87.00 [R1]"}
+{"request_id": "TK-130", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:52:29Z", "summary": "decline [R4]"}
+{"request_id": "TK-139", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T07:53:27Z", "summary": "refund $252.00 [R1]"}
+{"request_id": "TK-140", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:53:53Z", "summary": "refund $4.00 [R1]"}
+{"request_id": "again-TK-101", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:56:11Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "again-TK-102", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T07:56:11Z", "summary": "refund $412.00 [R1]"}
+{"request_id": "again-TK-103", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:56:13Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "again-TK-105", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:56:14Z", "summary": "decline [R4]"}
+{"request_id": "again-TK-109", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "rejected", "time_utc": "2026-12-17T07:56:14Z", "summary": "handler error: coroutine raised StopIteration"}
+{"request_id": "again-TK-117", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:56:16Z", "summary": "credit $37.00 [R2,R5]"}
+{"request_id": "again-TK-124", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T07:56:16Z", "summary": "refund $8.00 [R1]"}

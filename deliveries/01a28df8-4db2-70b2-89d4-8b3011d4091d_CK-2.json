@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28df8-4db2-70b2-89d4-8b3011d4091d:CK-2",
+  "product_id": "check-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "handed to a person: plan failed the app's checks (the plan cited no rule)",
+  "payload": {
+    "order_id": "CKO-2",
+    "ticket_id": "CK-2"
+  },
+  "result": {
+    "request_id": "CK-2",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "handed to a person: plan failed the app's checks (the plan cited no rule)"
+  },
+  "created_at": 1797678370.553262
+}

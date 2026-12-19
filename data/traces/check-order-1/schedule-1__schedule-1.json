@@ -2,41 +2,31 @@
  "subject": "schedule-1",
  "request_id": "schedule-1",
  "virtual_now": "2026-01-05T09:04:00Z",
- "mold_version": "3.0.0",
+ "mold_version": "2.0.0",
  "facts": {
   "request": {
    "job": "daily_summary"
   },
-  "helpdesk_search({\"query\": \"created:2026-01-05\"})": []
+  "helpdesk_search({\"query\": \"created:2026-01-05\"})": {
+   "_error": "run_ended: the run has ended"
+  }
  },
  "plan": {
   "rule_ids": [],
   "outcome": "act",
-  "math": "0 tickets found for 2026-01-05",
-  "reasoning": "The request is a scheduled daily summary job. According to the MOLD, scheduled jobs do not have a customer and do not require a reply or ticket status update. The search for tickets created on 2026-01-05 returned no records. I will post the empty summary to the team chat as per the standard procedure for filing reports in scheduled jobs.",
-  "need_reads": [],
-  "actions": [
+  "math": "",
+  "reasoning": "The request is a scheduled job (schedule.daily_summary). According to the MOLD rules for scheduled jobs, I must gather the necessary data using read tools and then perform the task. I currently have no records of tickets or orders for the day to summarize. I will attempt to search for tickets created today to fulfill the summary requirement.",
+  "need_reads": [
    {
-    "tool": "teamchat_post",
+    "tool": "helpdesk_search",
     "args": {
-     "channel": "reports",
-     "text": "Daily Summary for 2026-01-05: No refund requests were processed today."
+     "query": "created:2026-01-05"
     }
    }
   ],
-  "after_approval": null,
-  "if_rejected": null
+  "actions": []
  },
- "approved": [
-  {
-   "tool": "teamchat_post",
-   "args": {
-    "channel": "reports",
-    "text": "Daily Summary for 2026-01-05: No refund requests were processed today.",
-    "idempotency_key": "schedule-1:teamchat_post:e0d42bcf631e4a7b"
-   }
-  }
- ],
+ "approved": [],
  "held": [],
  "violations": []
 }

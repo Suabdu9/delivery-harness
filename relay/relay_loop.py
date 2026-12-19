@@ -84,7 +84,7 @@ async def dispatch_webhook(body: dict, item: dict = None):
 async def poller_loop(session, worker_id: int):
     while True:
         try:
-            res = await asyncio.wait_for(session.call_tool("endpoint_inbox_next", {"wait_s": 20}), timeout=30)
+            res = await asyncio.wait_for(session.call_tool("endpoint_inbox_next", {"wait_s": int(os.environ.get("RELAY_WAIT_S", "5"))}), timeout=30)
         except asyncio.TimeoutError:
             print(f"[{time.strftime('%X')}] worker {worker_id} TIMEOUT on inbox_next", flush=True)
             continue

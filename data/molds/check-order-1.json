@@ -1,150 +1,5 @@
 [
   {
-    "version": "2.0.0",
-    "effective_from": "2026-01-05T09:02:30Z",
-    "mold": {
-      "client": "Unspecified",
-      "request_kinds": [
-        {
-          "kind": "refund_request",
-          "handle": "refund",
-          "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-        }
-      ],
-      "rules": [
-        {
-          "id": "D1",
-          "text": "Refund what the customer asks for, up to what they paid.",
-          "applies_to": "refund_request",
-          "source": "sam: Refund what the customer asks for, up to what they paid."
-        }
-      ],
-      "reply": {
-        "style": "inform_customer",
-        "must_include": [
-          "notification of refund outcome"
-        ],
-        "sign_off": null,
-        "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-      },
-      "statuses": {
-        "solved": null,
-        "waiting_on_customer": null,
-        "with_person": null
-      },
-      "unknowns": [
-        "exact status when refund request is received/processing",
-        "error message when ticket ID is not found"
-      ],
-      "parameters": [],
-      "handoff_when": [],
-      "ask_customer_when": [],
-      "systems": [],
-      "approval": {
-        "required_when": "every refund",
-        "threshold_cents": 0,
-        "strictly_above": true,
-        "channel": "approvals",
-        "source": "order: From now on, post every refund in #approvals too.",
-        "changed_by": "change order",
-        "default": true,
-        "reason": "change order mentions approvals; limit unreadable, so the safest limit applies"
-      },
-      "defaults": [
-        "change: change mentions approvals but no limit could be read: every money move needs approval"
-      ],
-      "documents": {},
-      "interview": [
-        "[sam] Q: What is the exact maximum refund amount allowed per ticket without requiring my manual approval? A: Refund what the customer asks for, up to what they paid.",
-        "[sam] Q: What specific error message must be sent to the customer if their ticket ID cannot be found in the system? A: This is a quick check of your harness. Ask me anything."
-      ],
-      "change_orders": [
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        }
-      ]
-    },
-    "order_id": "check-change-1",
-    "commit": "ff0c3f560d8f902c3fb7aa6e572ebca3058a0765"
-  },
-  {
-    "version": "3.0.0",
-    "effective_from": "2026-01-05T09:02:30Z",
-    "mold": {
-      "client": "Unspecified",
-      "request_kinds": [
-        {
-          "kind": "refund_request",
-          "handle": "refund",
-          "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-        }
-      ],
-      "rules": [
-        {
-          "id": "D1",
-          "text": "Refund what the customer asks for, up to what they paid.",
-          "applies_to": "refund_request",
-          "source": "sam: Refund what the customer asks for, up to what they paid."
-        }
-      ],
-      "reply": {
-        "style": "inform_customer",
-        "must_include": [
-          "notification of refund outcome"
-        ],
-        "sign_off": null,
-        "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-      },
-      "statuses": {
-        "solved": null,
-        "waiting_on_customer": null,
-        "with_person": null
-      },
-      "unknowns": [
-        "exact status when refund request is received/processing",
-        "error message when ticket ID is not found"
-      ],
-      "parameters": [],
-      "handoff_when": [],
-      "ask_customer_when": [],
-      "systems": [],
-      "approval": {
-        "required_when": "every refund",
-        "threshold_cents": 0,
-        "strictly_above": true,
-        "channel": "approvals",
-        "source": "order: From now on, post every refund in #approvals too.",
-        "changed_by": "change order",
-        "default": true,
-        "reason": "change order mentions approvals; limit unreadable, so the safest limit applies"
-      },
-      "change_orders": [
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        },
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        }
-      ],
-      "defaults": [
-        "change: change mentions approvals but no limit could be read: every money move needs approval"
-      ],
-      "documents": {},
-      "interview": [
-        "[sam] Q: What is the exact maximum refund amount allowed per ticket without requiring my manual approval? A: Refund what the customer asks for, up to what they paid.",
-        "[sam] Q: What specific error message must be sent to the customer if their ticket ID cannot be found in the system? A: This is a quick check of your harness. Ask me anything."
-      ]
-    },
-    "order_id": "check-change-1",
-    "commit": "74951171a11978f99a00d6c6836a3f3d243abf02"
-  },
-  {
     "version": "1.0.0",
     "effective_from": "1970-01-01T00:00:00Z",
     "mold": {
@@ -162,12 +17,18 @@
           "text": "Refund what the customer asks for, up to what they paid.",
           "applies_to": "refund_request",
           "source": "Refund what the customer asks for, up to what they paid. (sam)"
+        },
+        {
+          "id": "D2",
+          "text": "Tell the customer about the refund.",
+          "applies_to": "refund_request",
+          "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
         }
       ],
       "reply": {
         "style": "Informative",
         "must_include": [
-          "Notification of refund"
+          "refund status"
         ],
         "sign_off": null,
         "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
@@ -184,14 +45,11 @@
         }
       ],
       "unknowns": [
-        "Specific notification channel for customers",
-        "Maximum dollar amount for automatic refund without manual approval",
-        "Product SKUs or categories ineligible for automated refunds",
-        "Communication channel for high-value refund alerts",
-        "Handling of duplicate requests",
-        "Handling of order changes",
-        "Handling of scheduled jobs",
-        "Handling of failed payments"
+        "Specific dollar threshold for personal sign-off",
+        "Product SKUs excluded from automated refund policy",
+        "Data point for customer verification if email is missing",
+        "Specific reply template or sign-off text",
+        "Specific status names for ticket updates"
       ],
       "parameters": [],
       "handoff_when": [],
@@ -211,22 +69,22 @@
       "interview": [
         "[sam] Q: How should we handle shop owner? A: At 09:00: The test shop gets a handful of orders a day.",
         "[sam] Q: How should we handle refund processing? A: Refund what the customer asks for, up to what they paid.",
-        "[sam] Q: How should we handle issuing credit? A: This is a quick check of your harness. Ask me anything."
+        "[sam] Q: How should we handle issuing store credit? A: This is a quick check of your harness. Ask me anything."
       ]
     },
     "order_id": "check-order-1",
-    "commit": "ea9b4723156aa120f365a117c92b4f61f01864a6"
+    "commit": "9181cf82ebb5aeb7bfcc716b89a54e5ef8a8f341"
   },
   {
-    "version": "4.0.0",
+    "version": "2.0.0",
     "effective_from": "2026-01-05T09:02:30Z",
     "mold": {
-      "client": "Unspecified",
+      "client": "sam",
       "request_kinds": [
         {
-          "kind": "refund_request",
-          "handle": "refund",
-          "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
+          "kind": "Refund request",
+          "handle": "refund_request",
+          "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
         }
       ],
       "rules": [
@@ -234,72 +92,78 @@
           "id": "D1",
           "text": "Refund what the customer asks for, up to what they paid.",
           "applies_to": "refund_request",
-          "source": "sam: Refund what the customer asks for, up to what they paid."
+          "source": "Refund what the customer asks for, up to what they paid. (sam)"
         },
         {
           "id": "D2",
+          "text": "Tell the customer about the refund.",
+          "applies_to": "refund_request",
+          "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
+        },
+        {
+          "id": "D3",
           "text": "Post every refund in #approvals.",
           "applies_to": "refund_request",
-          "source": "order: From now on, post every refund in #approvals too."
+          "source": "From now on, post every refund in #approvals too. (order)"
         }
       ],
       "reply": {
-        "style": "inform_customer",
+        "style": "Informative",
         "must_include": [
-          "notification of refund outcome"
+          "refund status"
         ],
         "sign_off": null,
-        "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
+        "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
       },
       "statuses": {
         "solved": null,
         "waiting_on_customer": null,
         "with_person": null
       },
+      "systems": [
+        {
+          "fact": "The test shop gets a handful of orders a day.",
+          "source": "The test shop gets a handful of orders a day. (sam)"
+        }
+      ],
       "unknowns": [
-        "exact status when refund request is received/processing",
-        "error message when ticket ID is not found"
+        "Specific dollar threshold for personal sign-off",
+        "Product SKUs excluded from automated refund policy",
+        "Data point for customer verification if email is missing",
+        "Specific reply template or sign-off text",
+        "Specific status names for ticket updates"
       ],
       "parameters": [],
       "handoff_when": [],
       "ask_customer_when": [],
-      "systems": [],
       "approval": {
-        "required_when": "every refund",
+        "required_when": "Every refund request",
         "threshold_cents": 0,
-        "strictly_above": false,
+        "strictly_above": true,
         "channel": "approvals",
-        "source": "order: From now on, post every refund in #approvals too.",
+        "source": "From now on, post every refund in #approvals too. (order)",
+        "changed_by": "change order",
         "default": true,
         "reason": "change order mentions approvals; limit unreadable, so the safest limit applies"
       },
-      "change_orders": [
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        },
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        },
-        {
-          "order_id": "check-change-1",
-          "text": "From now on, post every refund in #approvals too.",
-          "effective_from": "2026-01-05T09:02:30Z"
-        }
-      ],
       "defaults": [
         "change: change mentions approvals but no limit could be read: every money move needs approval"
       ],
       "documents": {},
       "interview": [
-        "[sam] Q: What is the exact maximum refund amount allowed per ticket without requiring my manual approval? A: Refund what the customer asks for, up to what they paid.",
-        "[sam] Q: What specific error message must be sent to the customer if their ticket ID cannot be found in the system? A: This is a quick check of your harness. Ask me anything."
+        "[sam] Q: How should we handle shop owner? A: At 09:00: The test shop gets a handful of orders a day.",
+        "[sam] Q: How should we handle refund processing? A: Refund what the customer asks for, up to what they paid.",
+        "[sam] Q: How should we handle issuing store credit? A: This is a quick check of your harness. Ask me anything."
+      ],
+      "change_orders": [
+        {
+          "order_id": "check-change-1",
+          "text": "From now on, post every refund in #approvals too.",
+          "effective_from": "2026-01-05T09:02:30Z"
+        }
       ]
     },
     "order_id": "check-change-1",
-    "commit": "7eb95191ead97835613437decdd1ac804dc8db75"
+    "commit": "e1d7c0f265dc62c54e8756851c1617b4dcb919a1"
   }
 ]

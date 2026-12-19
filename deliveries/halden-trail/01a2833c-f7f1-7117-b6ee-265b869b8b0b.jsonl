@@ -1,0 +1,47 @@
+{"request_id": "TK-131", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:02:35Z", "summary": "refund $16.00 [R1]"}
+{"request_id": "TK-101", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:02:41Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "TK-102", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "deferred", "time_utc": "2026-12-17T09:02:54Z", "summary": "refund $412.00 [R1]"}
+{"request_id": "TK-103", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:03Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "TK-104", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:20Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-132", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:31Z", "summary": "refund $37.00 [R1]"}
+{"request_id": "TK-105", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:35Z", "summary": "decline [R4]"}
+{"request_id": "TK-106", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:49Z", "summary": "R9: asked customer for order number/email; no other action taken"}
+{"request_id": "TK-107", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:03:58Z", "summary": "credit $82.00 [R8,R5]"}
+{"request_id": "TK-118", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:03Z", "summary": "refund $162.00 [R1,R7]"}
+{"request_id": "TK-108", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:08Z", "summary": "refund $102.00 [R1]"}
+{"request_id": "TK-133", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:17Z", "summary": "decline [R4]"}
+{"request_id": "TK-109", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:26Z", "summary": "refund $35.71 [R1,R7,R12]"}
+{"request_id": "TK-119", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:34Z", "summary": "refund $100.00 [R1]"}
+{"request_id": "TK-110", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:44Z", "summary": "handoff [R11]"}
+{"request_id": "TK-134", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:04:55Z", "summary": "credit $57.00 [R2,R5]"}
+{"request_id": "TK-111", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:05:00Z", "summary": "refund $250.00 [R1]"}
+{"request_id": "TK-112", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:05:17Z", "summary": "refund $56.00 [R1]"}
+{"request_id": "TK-113", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:05:28Z", "summary": "credit $67.00 [R2,R5]"}
+{"request_id": "TK-114", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:05:39Z", "summary": "decline [R2]"}
+{"request_id": "TK-115", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:05:50Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-116", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:06:04Z", "summary": "handoff [R11]"}
+{"request_id": "TK-117", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:06:08Z", "summary": "credit $37.00 [R2,R5]"}
+{"request_id": "TK-135", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T09:06:20Z", "summary": "refund $122.00 [R1]"}
+{"request_id": "TK-120", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:06:59Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "TK-121", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:07:25Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "TK-136", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:07:35Z", "summary": "refund $77.00 [R1]"}
+{"request_id": "TK-137", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:16:05Z", "summary": "refund $24.00 [R1]"}
+{"request_id": "TK-122", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:16:27Z", "summary": "credit $102.00 [R2,R5]"}
+{"request_id": "TK-123", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:16:44Z", "summary": "refund $112.00 [R1]"}
+{"request_id": "TK-124", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:17:00Z", "summary": "refund $240.00 [R1]"}
+{"request_id": "TK-125", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T09:17:17Z", "summary": "refund $752.00 [R1]"}
+{"request_id": "TK-126", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:17:34Z", "summary": "credit $112.00 [R8,R5]"}
+{"request_id": "TK-127", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:17:54Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-128", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:18:08Z", "summary": "refund $150.00 [R1]"}
+{"request_id": "TK-129", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:18:41Z", "summary": "handoff [R11]"}
+{"request_id": "TK-130", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:18:58Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-138", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:19:14Z", "summary": "decline [R2]"}
+{"request_id": "TK-139", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T09:19:48Z", "summary": "refund $252.00 [R1]"}
+{"request_id": "TK-140", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:20:21Z", "summary": "refund $4.00 [R1]"}
+{"request_id": "again-TK-101", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:41Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "again-TK-102", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "deferred", "time_utc": "2026-12-17T09:22:44Z", "summary": "refund $412.00 [R1]"}
+{"request_id": "again-TK-103", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:45Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "again-TK-105", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:46Z", "summary": "decline [R4]"}
+{"request_id": "again-TK-109", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:51Z", "summary": "refund $15.72 [R1,R12]"}
+{"request_id": "again-TK-117", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:52Z", "summary": "credit $37.00 [R2,R5]"}
+{"request_id": "again-TK-124", "kind": "ticket.created", "served_by_version": "2.0.0", "status": "handled", "time_utc": "2026-12-17T09:22:52Z", "summary": "refund $240.00 [R1]"}

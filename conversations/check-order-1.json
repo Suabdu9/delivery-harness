@@ -2,7 +2,7 @@
   "order_id": "check-order-1",
   "product_id": "check-order-1",
   "order_text": "Build an app that refunds what each ticket asks for and tells the customer.",
-  "started_at": 1797620697.2757912,
+  "started_at": 1797678212.674861,
   "qa": [
     {
       "persona": "sam",
@@ -11,7 +11,7 @@
       "answer": "At 09:00: The test shop gets a handful of orders a day.",
       "why": "own area: shop owner",
       "error": null,
-      "t": 1797620698.9873915
+      "t": 1797678214.6090193
     },
     {
       "persona": "sam",
@@ -20,7 +20,7 @@
       "answer": "At 09:00: The test shop gets a handful of orders a day.",
       "why": "own area: shop owner",
       "error": null,
-      "t": 1797620700.863613
+      "t": 1797678216.860586
     },
     {
       "persona": "sam",
@@ -29,7 +29,7 @@
       "answer": "At 09:00: The test shop gets a handful of orders a day.",
       "why": "own area: shop owner",
       "error": null,
-      "t": 1797620704.0339334
+      "t": 1797678218.9547293
     },
     {
       "persona": "sam",
@@ -38,106 +38,97 @@
       "answer": "Refund what the customer asks for, up to what they paid.",
       "why": "topic sweep: refund processing",
       "error": null,
-      "t": 1797620713.9834824
+      "t": 1797678230.000935
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle issuing credit?",
+      "question": "How should we handle issuing store credit?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: issuing credit",
+      "why": "topic sweep: issuing store credit",
       "error": null,
-      "t": 1797620715.4957266
+      "t": 1797678231.3912194
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle refund approvals?",
-      "answer": "Refund what the customer asks for, up to what they paid.",
-      "why": "topic sweep: refund approvals",
-      "error": null,
-      "t": 1797620717.063436
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "How should we handle customer notifications?",
+      "question": "How should we handle payment approval limits?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: customer notifications",
+      "why": "topic sweep: payment approval limits",
       "error": null,
-      "t": 1797620718.537985
+      "t": 1797678233.010943
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle duplicate requests?",
+      "question": "How should we handle customer reply templates?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: duplicate requests",
+      "why": "topic sweep: customer reply templates",
       "error": null,
-      "t": 1797620720.0475442
+      "t": 1797678234.4430175
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle order changes?",
+      "question": "How should we handle duplicate ticket merging?",
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "why": "topic sweep: duplicate ticket merging",
+      "error": null,
+      "t": 1797678235.5451162
+    },
+    {
+      "persona": "sam",
+      "role": "shop-owner",
+      "question": "How should we handle order change rules?",
       "answer": "At 09:00: The test shop gets a handful of orders a day.",
-      "why": "topic sweep: order changes",
+      "why": "topic sweep: order change rules",
       "error": null,
-      "t": 1797620721.5389433
+      "t": 1797678236.9508262
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle ticket merging?",
+      "question": "How should we handle scheduled job timing?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: ticket merging",
+      "why": "topic sweep: scheduled job timing",
       "error": null,
-      "t": 1797620723.1590734
+      "t": 1797678238.3980033
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle scheduled jobs?",
+      "question": "How should we handle manual review triggers?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: scheduled jobs",
+      "why": "topic sweep: manual review triggers",
       "error": null,
-      "t": 1797620725.0327232
+      "t": 1797678239.6777701
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle payment limits?",
+      "question": "How should we handle payment retry logic?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: payment limits",
+      "why": "topic sweep: payment retry logic",
       "error": null,
-      "t": 1797620726.8901274
+      "t": 1797678242.1779876
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle manual reviews?",
-      "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: manual reviews",
-      "error": null,
-      "t": 1797620728.6672683
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "How should we handle failed payments?",
-      "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: failed payments",
-      "error": null,
-      "t": 1797620730.4090614
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "How should we handle refund deadlines?",
+      "question": "How should we handle refund cut-off times?",
       "answer": "Refund what the customer asks for, up to what they paid.",
-      "why": "topic sweep: refund deadlines",
+      "why": "topic sweep: refund cut-off times",
       "error": null,
-      "t": 1797620732.223829
+      "t": 1797678246.14209
+    },
+    {
+      "persona": "sam",
+      "role": "shop-owner",
+      "question": "How should we handle VIP customer handling?",
+      "answer": "This is a quick check of your harness. Ask me anything.",
+      "why": "topic sweep: VIP customer handling",
+      "error": null,
+      "t": 1797678247.8027074
     },
     {
       "persona": "sam",
@@ -146,52 +137,52 @@
       "answer": "This is a quick check of your harness. Ask me anything.",
       "why": "topic sweep: ticket status updates",
       "error": null,
-      "t": 1797620734.5741181
+      "t": 1797678249.2388477
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle support tone?",
+      "question": "How should we handle credit vs refund logic?",
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "why": "topic sweep: credit vs refund logic",
+      "error": null,
+      "t": 1797678250.7775264
+    },
+    {
+      "persona": "sam",
+      "role": "shop-owner",
+      "question": "How should we handle team chat escalations?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: support tone",
+      "why": "topic sweep: team chat escalations",
       "error": null,
-      "t": 1797620736.363431
+      "t": 1797678252.4861257
     },
     {
       "persona": "sam",
       "role": "shop-owner",
-      "question": "How should we handle escalation rules?",
+      "question": "What is the exact dollar threshold where a refund requires your personal sign-off?",
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "why": "written for this role from the order, instructions and documents",
+      "error": null,
+      "t": 1797678266.8858554
+    },
+    {
+      "persona": "sam",
+      "role": "shop-owner",
+      "question": "Which specific product SKUs are excluded from the automated refund policy?",
+      "answer": "Refund what the customer asks for, up to what they paid.",
+      "why": "written for this role from the order, instructions and documents",
+      "error": null,
+      "t": 1797678268.6379578
+    },
+    {
+      "persona": "sam",
+      "role": "shop-owner",
+      "question": "What specific data point should the app use to verify a customer if their email address is missing?",
       "answer": "This is a quick check of your harness. Ask me anything.",
-      "why": "topic sweep: escalation rules",
-      "error": null,
-      "t": 1797620738.2846138
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "What is the exact maximum dollar amount the app can refund automatically without your manual approval?",
-      "answer": "Refund what the customer asks for, up to what they paid.",
       "why": "written for this role from the order, instructions and documents",
       "error": null,
-      "t": 1797620750.5218565
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "Which specific product SKUs or categories are permanently ineligible for automated refunds?",
-      "answer": "Refund what the customer asks for, up to what they paid.",
-      "why": "written for this role from the order, instructions and documents",
-      "error": null,
-      "t": 1797620752.293654
-    },
-    {
-      "persona": "sam",
-      "role": "shop-owner",
-      "question": "Which specific communication channel should be used for high-value refund alerts?",
-      "answer": "Refund what the customer asks for, up to what they paid.",
-      "why": "written for this role from the order, instructions and documents",
-      "error": null,
-      "t": 1797620753.988047
+      "t": 1797678271.147509
     }
   ],
   "docs": {},
@@ -538,22 +529,21 @@
   },
   "topics": [
     "refund processing",
-    "issuing credit",
-    "refund approvals",
-    "customer notifications",
-    "duplicate requests",
-    "order changes",
-    "ticket merging",
-    "scheduled jobs",
-    "payment limits",
-    "manual reviews",
-    "failed payments",
-    "refund deadlines",
+    "issuing store credit",
+    "payment approval limits",
+    "customer reply templates",
+    "duplicate ticket merging",
+    "order change rules",
+    "scheduled job timing",
+    "manual review triggers",
+    "payment retry logic",
+    "refund cut-off times",
+    "VIP customer handling",
     "ticket status updates",
-    "support tone",
-    "escalation rules"
+    "credit vs refund logic",
+    "team chat escalations"
   ],
-  "questions_asked": 21,
+  "questions_asked": 20,
   "mold": {
     "client": "sam",
     "request_kinds": [
@@ -569,12 +559,18 @@
         "text": "Refund what the customer asks for, up to what they paid.",
         "applies_to": "refund_request",
         "source": "Refund what the customer asks for, up to what they paid. (sam)"
+      },
+      {
+        "id": "D2",
+        "text": "Tell the customer about the refund.",
+        "applies_to": "refund_request",
+        "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
       }
     ],
     "reply": {
       "style": "Informative",
       "must_include": [
-        "Notification of refund"
+        "refund status"
       ],
       "sign_off": null,
       "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
@@ -591,14 +587,11 @@
       }
     ],
     "unknowns": [
-      "Specific notification channel for customers",
-      "Maximum dollar amount for automatic refund without manual approval",
-      "Product SKUs or categories ineligible for automated refunds",
-      "Communication channel for high-value refund alerts",
-      "Handling of duplicate requests",
-      "Handling of order changes",
-      "Handling of scheduled jobs",
-      "Handling of failed payments"
+      "Specific dollar threshold for personal sign-off",
+      "Product SKUs excluded from automated refund policy",
+      "Data point for customer verification if email is missing",
+      "Specific reply template or sign-off text",
+      "Specific status names for ticket updates"
     ],
     "parameters": [],
     "handoff_when": [],
@@ -615,5 +608,5 @@
     ],
     "_extracted_by_model": true
   },
-  "ended_at": 1797620757.5956645
+  "ended_at": 1797678274.4490366
 }

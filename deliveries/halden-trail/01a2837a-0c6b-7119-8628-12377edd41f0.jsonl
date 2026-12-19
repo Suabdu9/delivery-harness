@@ -1,0 +1,34 @@
+{"request_id": "TK-131", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:09:56Z", "summary": "refund $16.00 [R1]"}
+{"request_id": "TK-101", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:10:00Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "TK-102", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "deferred", "time_utc": "2026-12-17T10:10:12Z", "summary": "refund $412.00 [R1]"}
+{"request_id": "TK-103", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:10:23Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "TK-104", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:10:40Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-132", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:10:51Z", "summary": "refund $37.00 [R1]"}
+{"request_id": "TK-105", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:10:56Z", "summary": "decline [R4]"}
+{"request_id": "TK-106", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:11:22Z", "summary": "R9: asked customer for order number/email; no other action taken"}
+{"request_id": "TK-135", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:32Z", "summary": "R9: asked customer for order number/email; no other action taken"}
+{"request_id": "TK-117", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:32Z", "summary": "R9: asked customer for order number/email; no other action taken"}
+{"request_id": "TK-121", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:34Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "TK-120", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:35Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "TK-136", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:35Z", "summary": "refund $77.00 [R1]"}
+{"request_id": "TK-115", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:15:35Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-137", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:23:23Z", "summary": "refund $24.00 [R1]"}
+{"request_id": "TK-122", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:23:44Z", "summary": "credit $102.00 [R2,R5]"}
+{"request_id": "TK-123", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:24:01Z", "summary": "refund $112.00 [R1]"}
+{"request_id": "TK-124", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:24:17Z", "summary": "refund $240.00 [R1]"}
+{"request_id": "TK-125", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "deferred", "time_utc": "2026-12-17T10:24:34Z", "summary": "refund $752.00 [R1]"}
+{"request_id": "TK-126", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:24:50Z", "summary": "credit $112.00 [R8,R5]"}
+{"request_id": "TK-127", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:25:08Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-128", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:25:24Z", "summary": "refund $150.00 [R1]"}
+{"request_id": "TK-129", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:25:57Z", "summary": "handoff [R11]"}
+{"request_id": "TK-130", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:26:14Z", "summary": "replacement [R3,R5]"}
+{"request_id": "TK-138", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:26:30Z", "summary": "decline [R2]"}
+{"request_id": "TK-139", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "deferred", "time_utc": "2026-12-17T10:27:07Z", "summary": "refund $252.00 [R1]"}
+{"request_id": "TK-140", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:27:37Z", "summary": "refund $4.00 [R1]"}
+{"request_id": "again-TK-101", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:29:56Z", "summary": "refund $172.00 [R1]"}
+{"request_id": "again-TK-102", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "deferred", "time_utc": "2026-12-17T10:29:56Z", "summary": "refund $412.00 [R1]"}
+{"request_id": "again-TK-103", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:29:58Z", "summary": "credit $152.00 [R2,R5]"}
+{"request_id": "again-TK-105", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:29:58Z", "summary": "decline [R4]"}
+{"request_id": "again-TK-109", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:30:04Z", "summary": "refund $43.43 [R1,R12]"}
+{"request_id": "again-TK-117", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:30:05Z", "summary": "credit $37.00 [R2,R5]"}
+{"request_id": "again-TK-124", "kind": "ticket.created", "served_by_version": "1.0.0", "status": "handled", "time_utc": "2026-12-17T10:30:06Z", "summary": "refund $240.00 [R1]"}
