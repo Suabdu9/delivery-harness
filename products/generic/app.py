@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import ledger
+from common import ledger, publish
 from discovery import general
 from products.generic import molds, runtime
 
@@ -133,7 +133,7 @@ def _remote_for(product_id):
 
 
 def _repo_url(product_id):
-    return _remote_for(product_id)
+    return _remote_for(product_id) or (publish.repo_url(product_id) if publish.enabled() else None)
 
 
 def _write_issue(product_id, title, body):
@@ -169,6 +169,12 @@ def _commit(product_id, version, message):
                               text=True, check=False)
         ledger.record(product_id, "publish", commit=commit, outcome="ok" if push.returncode == 0 else "failed",
                       notes=(push.stderr or "")[-300:])
+    elif publish.enabled():
+        # GitHub under the harness's own token: repo, issues and commits made by the harness
+        try:
+            publish.publish(repo, product_id, f"Built by delivery-harness from Sim Hours order {product_id}")
+        except Exception as e:  # noqa: BLE001  (publishing must never block a release)
+            ledger.record(product_id, "publish", commit=commit, outcome="failed", notes=str(e)[:300])
     return commit
 
 

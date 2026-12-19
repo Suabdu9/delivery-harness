@@ -106,13 +106,20 @@ async def poller_loop(session, worker_id: int):
             continue
         log_raw({"worker": worker_id, "item": item})
         message_id = item.get("message_id") or item.get("id")
-        try:
-            await asyncio.wait_for(session.call_tool("endpoint_inbox_ack", {"message_id": message_id}), timeout=15)
-        except asyncio.TimeoutError:
-            print(f"[{time.strftime('%X')}] worker {worker_id} TIMEOUT on inbox_ack {message_id}", flush=True)
-        except Exception:  # noqa: BLE001
-            traceback.print_exc()
+        # Process first, acknowledge alongside: the ack is a full round trip
+        # through the relay (~1.5s when it is slow), and a health check must be
+        # answered within 5s.
         asyncio.create_task(process_and_reply(session, item))
+        asyncio.create_task(_ack(session, worker_id, message_id))
+
+
+async def _ack(session, worker_id, message_id):
+    try:
+        await asyncio.wait_for(session.call_tool("endpoint_inbox_ack", {"message_id": message_id}), timeout=15)
+    except asyncio.TimeoutError:
+        print(f"[{time.strftime('%X')}] worker {worker_id} TIMEOUT on inbox_ack {message_id}", flush=True)
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
 
 
 async def process_and_reply(session, item: dict):
