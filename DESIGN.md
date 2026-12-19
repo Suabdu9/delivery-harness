@@ -24,7 +24,7 @@ This sandbox has no public HTTPS address, so the harness connects out.
 Processing and acknowledging used to happen one after the other. During the
 Sim Hours slowdown on 19 December, each acknowledgement took about 1.5 s. That
 was enough to push `describe` past the 5-second health limit, and a run could
-not start. Running them in parallel brought the health check down to 0.73 s.
+not start. Running them in parallel brought the next health check down to 730 ms (`results/health_check_2026-12-19.json`).
 
 Every handler has a deadline below the platform's:
 

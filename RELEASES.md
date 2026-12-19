@@ -17,7 +17,7 @@ per attempt. Issue numbers on GitHub match the local `issues/NNNN-*.md` files.
 | 1 `01a28850` | 2.0.0 | #2 | `98dc7bd` | Change order `larkspur-change-1` |
 | 2 `01a289fa` | 1.0.0 | #3 | `0de96d1` | Build (the relay died mid-run; no change arrived in time) |
 | 6 `01a28ee1` | 1.0.0 | #4 | `567e428` | Build: 58 questions, 10 rules, 1 default |
-| 6 `01a28ee1` | 2.0.0 | #5 | `26e03ad` | Change order `larkspur-change-1`, live 13 s after it arrived |
+| 6 `01a28ee1` | 2.0.0 | #5 | `26e03ad` | Change order `larkspur-change-1`, change build stage 13.3 s |
 
 Attempts 3–5 never reached a build: Sim Hours failed on its side (see RESULTS.md).
 
@@ -43,7 +43,7 @@ Attempts 3–5 never reached a build: Sim Hours failed on its side (see RESULTS.
   - The approval limit became 2000 cents. `secure_change` checked it against the text, where the lowest amount in an approval sentence is €20.
   - The approval rule now covers both cases: office customers, and missing items over €20.
 - **Effective** from the change's virtual time, 2026-03-10T13:00Z. Deliveries dated earlier keep v1.0.0.
-- **Checks:** 51 passed, twice. Then `report_change_live`. The change was live 13 seconds after it arrived.
+- **Checks:** 51 passed, twice. Then `report_change_live`. The change build stage took 13.3 s (`results/ledger_summary.json`).
 
 ## Harness fixes during attempt 6
 

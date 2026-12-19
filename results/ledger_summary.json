@@ -1,0 +1,208 @@
+{
+ "ledger_lines": 2283,
+ "total_cost_usd": 2.5018,
+ "by_product_stage": {
+  "check-order-1 | build": {
+   "lines": 18,
+   "cost_usd": 0.0,
+   "seconds": 683.9
+  },
+  "check-order-1 | deliver": {
+   "lines": 25,
+   "cost_usd": 0.0245,
+   "seconds": 197.7
+  },
+  "check-order-1 | deploy": {
+   "lines": 9,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order-1 | discovery": {
+   "lines": 22,
+   "cost_usd": 0.0539,
+   "seconds": 447.9
+  },
+  "check-order-1 | evaluate": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order-1 | pipeline": {
+   "lines": 1,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order-1 | publish": {
+   "lines": 1,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order-1 | route": {
+   "lines": 4,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order-1 | submit_order": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order_id | build": {
+   "lines": 4,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order_id | evaluate": {
+   "lines": 4,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order_id | pipeline": {
+   "lines": 4,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "check-order_id | submit_order": {
+   "lines": 4,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "halden-order-1 | build": {
+   "lines": 7,
+   "cost_usd": 0.0,
+   "seconds": 47.4
+  },
+  "halden-order-1 | deploy": {
+   "lines": 7,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "halden-order-1 | discovery": {
+   "lines": 8,
+   "cost_usd": 0.0,
+   "seconds": 46.1
+  },
+  "halden-order-1 | evaluate": {
+   "lines": 7,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "halden-order-1 | publish": {
+   "lines": 1,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "halden-order-1 | submit_order": {
+   "lines": 7,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "halden-order-1-hotfix | discovery": {
+   "lines": 1,
+   "cost_usd": 0.0003,
+   "seconds": 1.3
+  },
+  "halden-trail | deliver": {
+   "lines": 153,
+   "cost_usd": 0.0068,
+   "seconds": 89.0
+  },
+  "harness | selftest": {
+   "lines": 7,
+   "cost_usd": 0.0014,
+   "seconds": 259.9
+  },
+  "larkspur-order-1 | build": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 705.8
+  },
+  "larkspur-order-1 | deliver": {
+   "lines": 1651,
+   "cost_usd": 2.0094,
+   "seconds": 10709.1
+  },
+  "larkspur-order-1 | deploy": {
+   "lines": 6,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "larkspur-order-1 | discovery": {
+   "lines": 34,
+   "cost_usd": 0.1045,
+   "seconds": 576.2
+  },
+  "larkspur-order-1 | evaluate": {
+   "lines": 5,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "larkspur-order-1 | pipeline": {
+   "lines": 2,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "larkspur-order-1 | publish": {
+   "lines": 3,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "larkspur-order-1 | route": {
+   "lines": 5,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "larkspur-order-1 | submit_order": {
+   "lines": 6,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "offline evaluations (fake-*, fd-*) | build": {
+   "lines": 21,
+   "cost_usd": 0.0,
+   "seconds": 1301.7
+  },
+  "offline evaluations (fake-*, fd-*) | deliver": {
+   "lines": 104,
+   "cost_usd": 0.1087,
+   "seconds": 359.0
+  },
+  "offline evaluations (fake-*, fd-*) | deploy": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "offline evaluations (fake-*, fd-*) | discovery": {
+   "lines": 87,
+   "cost_usd": 0.1924,
+   "seconds": 1679.5
+  },
+  "offline evaluations (fake-*, fd-*) | evaluate": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "offline evaluations (fake-*, fd-*) | route": {
+   "lines": 5,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  },
+  "offline evaluations (fake-*, fd-*) | submit_order": {
+   "lines": 10,
+   "cost_usd": 0.0,
+   "seconds": 0.0
+  }
+ },
+ "larkspur_attempt6": {
+  "deliveries_decided": 301,
+  "replays": 140,
+  "distinct_tickets_replayed": 86,
+  "decide_calls": 507,
+  "decide_cost_usd": 1.6353,
+  "cost_per_decided_delivery_usd": 0.00543,
+  "median_delivery_seconds": 9.533665895462036,
+  "discovery_cost_usd": 0.0609,
+  "build_seconds": 124.4,
+  "change_build_seconds": 13.3
+ }
+}

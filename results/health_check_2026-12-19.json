@@ -1,0 +1,2 @@
+{"note": "Sim Hours endpoint_check response for endpoint 8be09d29-c2ba-4daf-81f0-eafab8b7dc90 after acknowledgements were moved in parallel with processing (relay/relay_loop.py), copied from the tool result. The checks just before it returned endpoint_timeout at about 5003 ms.",
+ "response": {"health": {"at": "2026-12-19T15:16:39.101353+00:00", "code": null, "http_status": null, "latency_ms": 730, "ok": true}, "id": "8be09d29-c2ba-4daf-81f0-eafab8b7dc90"}}

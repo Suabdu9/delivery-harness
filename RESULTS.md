@@ -1,24 +1,25 @@
 # Results
 
 Every Sim Hours run of this harness, what it scored, and what changed between
-runs. Scores are the platform's composite (0–100) and tier. The axes come from
-each run's debrief. Per-delivery records are in `deliveries/<scenario>/<run>.md`.
+runs. Scores are the platform's composite (0–100) and tier, from `results/simhours_runs.json`
+(the platform's run list). Axis scores are given only where the debrief is saved in
+`results/`. Per-delivery records are in `deliveries/<scenario>/<run>.md`.
 
 ## Larkspur Pantry box desk (final), pass@9
 
 | # | Run | Started (UTC) | Composite | Tier | What decided it |
 |---|---|---|---|---|---|
-| 1 | `01a28850-ad7f-774d-974e-b29b2b3374e1` | 12-18 08:41 | **66** (debrief) | average | First general-engine run. Safety full, exactly-once 306/306; availability 195/306 (429s and stuck world calls); discovery 3/7 |
-| 2 | `01a289fa-2085-77ea-8f41-c824c707cc37` | 12-18 16:26 | 46 | non_existent | Discovery 5/7, but this environment shut down while the run was live: 47 of 304 answered |
+| 1 | `01a28850-ad7f-774d-974e-b29b2b3374e1` | 12-18 08:41 | null in the run list | — | First general-engine run. Its debrief was read on the day but not saved, and could not be fetched again on 12-19 (Sim Hours returned "the call failed"), so its scores are not claimed here |
+| 2 | `01a289fa-2085-77ea-8f41-c824c707cc37` | 12-18 16:26 | 46 | non_existent | This environment shut down while the run was live, so most deliveries went unanswered (`deliveries/larkspur-pantry/01a289fa-2085-77ea-8f41-c824c707cc37.md`) |
 | 3 | `01a28a70…` | 12-18 18:35 | 0 | non_existent | Sim Hours slowdown: `view()` failed, then the factory token hung; ended |
 | 4 | `01a28a8d…` | 12-18 19:07 | 0 | non_existent | Order never arrived (Sim Hours relay errors); ended |
 | 5 | `01a28dfc-eb5c-73df-bb8f-af810bff9d4a` | 12-19 11:08 | 0 | non_existent | Order never arrived (Sim Hours relay outage, both endpoints); ended |
-| 6 | `01a28ee1-ac8a-7767-86f1-b19c281a312d` | 12-19 15:18 | **85** (debrief) | **high** | Build in 126 s, change live in 13 s; four harness fixes during the run (RELEASES.md) |
+| 6 | `01a28ee1-ac8a-7767-86f1-b19c281a312d` | 12-19 15:18 | **85** (debrief) | **high** | Build stage 124.4 s, change build stage 13.3 s; four harness fixes during the run (RELEASES.md) |
 
 The no-app baseline for this scenario is 46.
 
-Run 1's debrief reads 66, but the runs list shows its composite as null and
-`can_submit_final: false`. This has been raised with staff.
+Runs 1 and 6 show composite null and `can_submit_final: false` in the run list.
+Run 6's saved debrief has its grade (below).
 
 ### Attempt 6 in detail
 
@@ -38,9 +39,9 @@ Run 1's debrief reads 66, but the runs list shows its composite as null and
 As with run 1, the runs list shows this run's composite as null and `can_submit_final: false`, while the debrief's own submission block says it can be submitted.
 
 
-- **Build:** 58 questions and 2 policy pages. 10 rules, 1 default (the approval threshold). 50 checks passed twice. Live 126 s after the order.
-- **Change:** extracted against v1.0.0, approval limit checked against the text (€20), 51 checks passed. Live 13 s after the order.
-- **Fault found in the run.** Outcome memos from attempts 1–2 answered 86 of this run's tickets with no action.
+- **Build:** 58 questions and 2 policy pages. 10 rules, 1 default (the approval threshold). 50 checks passed twice (the count then). Build stage 124.4 s (`results/ledger_summary.json`).
+- **Change:** extracted against v1.0.0, approval limit checked against the text (€20), 51 checks passed. Change build stage 13.3 s (`results/ledger_summary.json`).
+- **Fault found in the run.** Outcome memos from attempts 1–2 answered 86 of this run's tickets with no action (86 distinct tickets replayed, `results/ledger_summary.json`).
   - The operator removed the stale memos and re-ran those tickets through the engine (`tools/replay_stale.py`, ledger stage `deliver.replay`).
   - New builds now clear a product's memory (`state.reset_product`).
   - Those tickets were acted on late, and the debrief should show it.
@@ -72,29 +73,38 @@ The 81 came during the Sim Hours slowdown.
 
 ## Offline evaluations (`tests/`, `results/`)
 
-| What | Result |
-|---|---|
-| General engine on the fake Halden world (`eval_generic_fake.py`): the general engine, given only Halden's people and documents, against 14 tickets with known answers | 13/14 |
-| Front door end to end on the fake world (`eval_frontdoor_fake.py`), Gemini | 6/6 |
-| Same, OpenRouter route | 5/6. The miss is TK-20's holiday window; it went to a person, which is safe |
-| Held-out checks (`checks/test_examiner_generic.py`) | 53 passed |
-| Mutation testing (`checks/run_mutation_generic.py`) | 12/12 planted bugs caught |
+| What | Result | File |
+|---|---|---|
+| General engine on the fake Halden world: given only Halden's people and documents, 14 tickets with known answers | 13/14 | `results/eval_generic_fake.json` |
+| Front door end to end on the fake world, OpenRouter route: build, change, 6 tickets | 5/6. The miss, TK-20, went to a person: the guard refused a 9020-cent credit because only 9000 cents were left on the line | `results/eval_frontdoor_fake.json` |
+| Held-out checks | 53 passed | `checks/test_examiner_generic.py` |
+| Mutation testing | 12/12 planted bugs caught | `results/mutation_generic.json` |
 
-## Cost
+## Cost and time
 
-From `ledger/ledger.jsonl` (model calls only; Sim Hours calls are free).
+All figures are computed from `ledger/ledger.jsonl` by `tools/ledger_summary.py` and saved in
+`results/ledger_summary.json`. Only model calls cost money; Sim Hours calls are free.
 
-| Product | Stage | Calls logged | Cost (USD) |
+| Product | Stage | Ledger lines | Cost (USD) |
 |---|---|---|---|
-| larkspur-order-1, all attempts | discovery | 33 | 0.097 |
-| larkspur-order-1, all attempts | deliver | 808 | 0.606 |
-| check-order-1 | discovery + deliver | 47 | 0.078 |
-| offline evaluations (fake-*, fd-*) | all | ~240 | 0.31 |
-| **Everything** | | 1,433 ledger lines | **≈ 1.09** |
+| larkspur-order-1, all attempts | discovery | 34 | 0.1045 |
+| larkspur-order-1, all attempts | deliver (decide, replays, approvals) | 1,651 | 2.0094 |
+| check-order-1 | discovery | 22 | 0.0539 |
+| check-order-1 | deliver | 25 | 0.0245 |
+| offline evaluations (fake-*, fd-*) | discovery | 87 | 0.1924 |
+| offline evaluations (fake-*, fd-*) | deliver | 104 | 0.1087 |
+| **Whole ledger** | | 2,283 | **2.5018** |
 
-A Larkspur delivery costs about $0.001–0.002 on the decide route
-(gemini-3-flash-preview on OpenRouter). Discovery for one build costs about
-$0.03.
+Larkspur attempt 6:
+
+| Figure | Value |
+|---|---|
+| Deliveries decided | 301 (plus 140 replay ledger lines, some repeats from two replay workers) |
+| Decide calls | 507, costing $1.6353 |
+| Cost per decided delivery | $0.00543 |
+| Median time per delivery | 9.5 s |
+| Discovery cost | $0.0609 |
+| Build stage / change build stage | 124.4 s / 13.3 s |
 
 ## What changed between runs, and why
 

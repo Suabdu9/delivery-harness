@@ -55,7 +55,7 @@ products/generic/
   guards.py             The checks every proposed action must pass
   molds.py              Versioned molds, chosen by effective date (blue-green)
 products/halden_trail/  The interim's Halden-specific engine (kept so its runs can be reproduced)
-checks/                 Held-out checks (50 for the general engine) and mutation testing (12/12 planted bugs caught)
+checks/                 Held-out checks (53 for the general engine) and mutation testing (12/12 planted bugs caught)
 tests/                  Fake worlds and offline evaluations
 tools/                  Exports per-run delivery records; republishes product repos
 repos/<product>/        Each product's own repository (also pushed to GitHub, see below)
@@ -72,7 +72,7 @@ repos/<product>/        Each product's own repository (also pushed to GitHub, se
    - questions written for each person's role.
 3. **Mold.** One model call turns the conversation into rules. Each rule cites the person and answer it came from. Code then marks anything without a source as a default, and fills missing approval rules with the safe value: approval for any amount.
 4. **Issue and commit.** The harness writes the build as an issue in the product repo and commits the mold, its readable form (`MOLD.md`), the engine code and the conversation. The commit message names the issue and the run.
-5. **Checks gate.** The 50 held-out checks run twice. A failure blocks going live.
+5. **Checks gate.** The held-out checks (53 now; 50 at attempt 6's build) run twice. A failure blocks going live.
 6. **Live.** `mark_build_complete`. Each delivery then runs through `runtime.py` under the mold version in force at that delivery's time.
 7. **Change orders.** These go through the same path: re-extract the affected rules, cross-check the approval limit against the change text (the lower limit wins), open an issue, commit, run the checks, then `report_change_live`. The new mold version takes effect at the change's time, and older deliveries keep their version.
 

@@ -28,11 +28,11 @@ can't be checked is listed as a gap, not asserted.
 - Writes carry keys built from the product, subject, tool and arguments.
 - Re-deliveries get the remembered answer.
 - An approval runs its held actions once.
-- Larkspur attempt 1: exactly-once 306/306, safety full marks (debrief).
+- Larkspur attempt 6: exactly-once 310 of 312, 0 unsafe side effects, 12 of 12 re-deliveries consistent (`results/larkspur_attempt6_debrief.json`).
 
 **Change-over without downtime.**
 - Versions are chosen by effective date.
-- The attempt 6 change was live 13 s after it arrived, through the same issue → commit → checks → report path as the build (issue #5, commit `26e03ad`).
+- The attempt 6 change build took 13.3 s, through the same issue → commit → checks → report path as the build (issue #5, commit `26e03ad`; change build stage 13.3 s in `results/ledger_summary.json`).
 - `secure_change` makes the stricter limit win when the model and the change text disagree, and keeps the old rules plus the change text when the model fails.
 
 **Everything is recorded.**
