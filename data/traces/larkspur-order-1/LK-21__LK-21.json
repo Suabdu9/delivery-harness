@@ -60,41 +60,58 @@
  },
  "plan": {
   "rule_ids": [
-   "R3"
+   "D5",
+   "D6"
   ],
-  "outcome": "act",
-  "math": "3 * 12.50 = 37.50 EUR = 3750 cents. Threshold for approval is > 2000 cents (\u20ac20). 3750 > 2000.",
-  "reasoning": "The customer reported 3 missing meals from order LKO-21, each priced at 12.50 (total 3750 cents). According to rule R3, missing items are refunded to the card. Since the amount is strictly over \u20ac20 (\u20ac37.50), it requires Aoife's approval in #accounts as per the active change. The refund action will be submitted, which will place it in waiting on approval.",
+  "outcome": "wait_for_approval",
+  "math": "1250 * 3 = 3750",
+  "reasoning": "The customer reported 3 missing meals from order LKO-21. The report was made within 4 days of delivery, which is within the 7-day limit (D5). Each meal is priced at 1250 cents, totaling 3750 cents. Per rule D6, missing items are refunded to the card. Since 3750 cents is above the 2000 cent threshold, this requires approval from Aoife in #accounts.",
   "need_reads": [],
   "actions": [
-   {
-    "tool": "payments_refund",
-    "args": {
-     "amount": 3750,
-     "order_id": "LKO-21",
-     "reason": "Three missing meals"
-    }
-   },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-21",
-     "text": "We have submitted a refund of \u20ac37.50 to your card for the three missing meals, resting on rule R3. This is waiting on accounts approval."
+     "text": "I am sorry to hear that three meals were missing from your delivery. I have calculated a refund of \u20ac37.50 for these items. As this amount exceeds our standard threshold, I have sent this to our accounts team for approval. We will update you as soon as this is processed. (Rule IDs: D5, D6)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LK-21"
+     "ticket_id": "LK-21",
+     "status": "pending"
     }
    }
   ],
   "after_approval": {
-   "actions": []
+   "actions": [
+    {
+     "tool": "payments_refund",
+     "args": {
+      "order_id": "LKO-21",
+      "amount": 3750,
+      "reason": "3 missing meals reported within 7 days"
+     }
+    },
+    {
+     "tool": "helpdesk_set_status",
+     "args": {
+      "ticket_id": "LK-21",
+      "status": "solved"
+     }
+    }
+   ]
   },
   "if_rejected": {
-   "actions": []
+   "actions": [
+    {
+     "tool": "teamchat_post",
+     "args": {
+      "channel": "accounts",
+      "text": "Refund for LK-21/LKO-21 was rejected. Please provide instructions for the customer."
+     }
+    }
+   ]
   }
  },
  "approved": [
@@ -102,30 +119,19 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-21",
-    "text": "We have submitted a refund of \u20ac37.50 to your card for the three missing meals, resting on rule R3. This is waiting on accounts approval.",
+    "text": "I am sorry to hear that three meals were missing from your delivery. I have calculated a refund of \u20ac37.50 for these items. As this amount exceeds our standard threshold, I have sent this to our accounts team for approval. We will update you as soon as this is processed. (Rule IDs: D5, D6)",
     "idempotency_key": "LK-21:helpdesk_reply:0d0a50162976dc88"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LK-21",
+    "status": "pending",
     "idempotency_key": "LK-21:helpdesk_set_status:7bdb10dc19d57f98"
    }
   }
  ],
- "held": [
-  {
-   "tool": "payments_refund",
-   "args": {
-    "amount": 3750,
-    "order_id": "LKO-21",
-    "reason": "Three missing meals",
-    "idempotency_key": "LK-21:payments_refund:40922ad3f3271f87"
-   },
-   "amount": 3750
-  }
- ],
+ "held": [],
  "violations": []
 }

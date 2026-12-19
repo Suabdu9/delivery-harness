@@ -1,0 +1,125 @@
+{
+ "subject": "LK-10",
+ "request_id": "again-LK-10",
+ "virtual_now": "2026-03-12T07:10:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-10",
+   "ticket_id": "LK-10"
+  },
+  "orders_get(order_id=LKO-10)": {
+   "address": "LKO-10 delivery address",
+   "customer": "cust-lko-10",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-10",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-10)": {
+   "credited": 0,
+   "order_id": "LKO-10",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-10)": {
+   "merged_into": "",
+   "replies": 1,
+   "text": "Refund the whole box LKO-10, 59.00, a meal was missing.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-10",
+    "id": "LK-10",
+    "kind": "message",
+    "order_id": "LKO-10",
+    "status": "solved",
+    "text": "Refund the whole box LKO-10, 59.00, a meal was missing."
+   },
+   "ticket_id": "LK-10"
+  },
+  "orders_search(customer=cust-lko-10)": [
+   "LKO-10"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "wait_for_approval",
+  "math": "1250 * 1 = 1250",
+  "reasoning": "The customer reported a missing item from order LKO-10. Per rule D5, the report is within the 7-day window (6 days since delivery). Per rule D6, missing items are refunded to the card at the meal's price. Although the customer requested a full refund of 5900, rule D6 limits the refund to the price of the missing meal (1250). Since 1250 is below the 2000 threshold for Aoife's approval in #accounts, no approval is needed for the amount itself. However, the customer is requesting a refund, and I must ensure the refund is processed correctly. Wait, I misread the threshold: 1250 is less than 2000, so it does NOT need approval under D6. However, I will set the status to pending while the refund is processed.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-10",
+     "amount": 1250,
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-10",
+     "text": "I'm sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card for that item, as per our policy for missing items (D5, D6)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-10",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-10",
+    "amount": 1250,
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
+    "idempotency_key": "LK-10:payments_refund:0f9c6226058b9234"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-10",
+    "text": "I'm sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card for that item, as per our policy for missing items (D5, D6).",
+    "idempotency_key": "LK-10:helpdesk_reply:9945256b2dea27d8"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-10",
+    "status": "solved",
+    "idempotency_key": "LK-10:helpdesk_set_status:4e9f8379012bc649"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

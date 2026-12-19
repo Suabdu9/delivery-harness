@@ -35,69 +35,62 @@
     "text": ""
    },
    "ticket_id": "LR-25"
+  },
+  "orders_search(customer=cust-LR25)": [
+   "LRO-25"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-25\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-25",
+   "status": "active"
   }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
-  "outcome": "act",
-  "math": "Delivery day for LRO-25 is 2026-03-26. Today is 2026-03-09, which is well before any packing cutoff.",
-  "reasoning": "The customer wants to update their delivery address for order LRO-25. Since the delivery is far in advance and before the packing cutoff, we can update the address on the order.",
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer is requesting an address change. According to rule D2, Thursday boxes close on Tuesday at 18:00 Irish time. The current request time is Monday, March 9th, 2026, at 15:34:00Z, which is before the cutoff for the upcoming Thursday (March 12th). However, the customer's text does not provide the new address. Per the MOLD instructions, if information needed for a rule is missing, I must ask the customer for it before taking action.",
   "need_reads": [],
   "actions": [
    {
-    "tool": "orders_update_address",
-    "args": {
-     "address": "New Address",
-     "order_id": "LRO-25"
-    }
-   },
-   {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have updated the delivery address for your upcoming box as requested. This rests on rule R2.",
-     "ticket_id": "LR-25"
+     "ticket_id": "LR-25",
+     "text": "Thank you for reaching out. I can certainly update your delivery address for your upcoming Thursday box. Could you please provide the new address? (Rules: D2, D4)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-25"
+     "ticket_id": "LR-25",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "after_approval": null,
+  "if_rejected": null,
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
-   "tool": "orders_update_address",
-   "args": {
-    "address": "New Address",
-    "order_id": "LRO-25",
-    "idempotency_key": "LR-25:orders_update_address:4ad84f11883c3ef8"
-   }
-  },
-  {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have updated the delivery address for your upcoming box as requested. This rests on rule R2.",
     "ticket_id": "LR-25",
+    "text": "Thank you for reaching out. I can certainly update your delivery address for your upcoming Thursday box. Could you please provide the new address? (Rules: D2, D4)",
     "idempotency_key": "LR-25:helpdesk_reply:32a6e3193128e76a"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-25",
-    "idempotency_key": "LR-25:helpdesk_set_status:fe34cf4e320e8d3f"
+    "status": "pending",
+    "idempotency_key": "LR-25:helpdesk_set_status:6120b884bb81997b"
    }
   }
  ],

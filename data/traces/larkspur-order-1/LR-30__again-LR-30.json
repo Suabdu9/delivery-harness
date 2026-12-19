@@ -1,0 +1,115 @@
+{
+ "subject": "LR-30",
+ "request_id": "again-LR-30",
+ "virtual_now": "2026-03-12T07:55:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-30",
+   "ticket_id": "LR-30"
+  },
+  "orders_get(order_id=LRO-30)": {
+   "customer": "cust-LR30",
+   "delivered_at": "2026-03-03T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5610,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-30)": {
+   "credited": 0,
+   "order_id": "LRO-30",
+   "paid": 5610,
+   "refunded": 0,
+   "remaining": 5610
+  },
+  "helpdesk_get_ticket(ticket_id=LR-30)": {
+   "merged_into": "",
+   "replies": 1,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR30",
+    "kind": "skip",
+    "order_id": "LRO-30",
+    "status": "solved",
+    "text": ""
+   },
+   "ticket_id": "LR-30"
+  },
+  "orders_search(customer=cust-LR30)": [
+   "LRO-30"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-30\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-30",
+   "skipped_week": "2026-W11",
+   "status": "active"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "2026-03-12T07:55:00Z is after the Thursday cutoff of 2026-03-10T12:00:00Z (Tuesday 12:00).",
+  "reasoning": "The customer requested to skip next week's box. The current time is Thursday, March 12th. For Thursday deliveries, the cutoff is Tuesday at 12:00 (Rule D2). Since the request is after the cutoff for the current week's delivery (March 12th), the skip applies to the following week (Rule D4). The next available week to skip for this Thursday subscription is 2026-W12.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-30",
+     "week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-30",
+     "text": "I have processed a skip for your box for the week of March 16th (2026-W12). As your request was received after the Tuesday 12:00 cutoff for this week's Thursday delivery, this change applies to the following week per rules D2 and D4."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-30",
+     "status": "solved"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null,
+  "needs_approval": false,
+  "approval_channel": null
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-30",
+    "week": "2026-W12",
+    "idempotency_key": "LR-30:subscription_skip:634eeefcca3a0d64"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-30",
+    "text": "I have processed a skip for your box for the week of March 16th (2026-W12). As your request was received after the Tuesday 12:00 cutoff for this week's Thursday delivery, this change applies to the following week per rules D2 and D4.",
+    "idempotency_key": "LR-30:helpdesk_reply:0335178253c2020f"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-30",
+    "status": "solved",
+    "idempotency_key": "LR-30:helpdesk_set_status:6b0cede46dd577a0"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

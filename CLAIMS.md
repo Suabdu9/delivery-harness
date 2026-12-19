@@ -1,5 +1,81 @@
 # Claims, evidence, and known gaps
 
+What is verified, how it was checked, and what is a known gap. A claim that
+can't be checked is listed as a gap, not asserted.
+
+# Final: the general engine (Larkspur Pantry)
+
+## Verified
+
+**No client knowledge in the engine.**
+- `products/generic/` and `discovery/general.py` name no client, channel, amount or rule.
+- The same code built Larkspur from conversation, and built Halden from the fake Halden world, where it got 13/14 tickets with known answers (`results/eval_generic_fake.json`).
+
+**Discovery finds rules nobody wrote down.**
+- In attempt 6, the questions about each person's own area found Tomás's office-customer rule: approval in #office-orders for any refund or change. It is in no document.
+- Each rule in the mold quotes its source (`repos/larkspur-order-1/MOLD.md`, issue #4).
+- Rules with no source are marked as defaults by code, not by the model.
+
+**The model cannot move money the records don't support.** `guards.check_plan` is covered by held-out checks and by mutation testing:
+- 53 checks in `checks/test_examiner_generic.py`, named by the rule they cover. Examples:
+  - `test_days_are_counted_with_the_event_day_as_day_zero`;
+  - `test_new_build_forgets_earlier_runs_outcomes`;
+  - `test_rule_with_approval_and_no_amount_holds_everything`.
+- 12 planted bugs, each caught: an approval boundary off by one, the line cap removed, the id trust check removed, and others (`results/mutation_generic.json`).
+- In live runs, the guard sent tickets to a person when the model asked for more than was left. Example from attempt 6, LK-12: "payments_refund 600 exceeds the 400 cents left on LKO-12".
+
+**Exactly once.**
+- Writes carry keys built from the product, subject, tool and arguments.
+- Re-deliveries get the remembered answer.
+- An approval runs its held actions once.
+- Larkspur attempt 1: exactly-once 306/306, safety full marks (debrief).
+
+**Change-over without downtime.**
+- Versions are chosen by effective date.
+- The attempt 6 change was live 13 s after it arrived, through the same issue → commit → checks → report path as the build (issue #5, commit `26e03ad`).
+- `secure_change` makes the stricter limit win when the model and the change text disagree, and keeps the old rules plus the change text when the model fails.
+
+**Everything is recorded.**
+- Each stage is in the ledger, with model, cost and outcome.
+- Each question is in `conversations/`.
+- Each decision is in `data/traces/` (records, plan, what the guard approved, held or refused).
+- Each delivery is in `deliveries/`.
+
+## Known gaps
+
+- **Memory crossed runs (attempt 6).**
+  - Ticket ids repeat on every attempt, and outcome memos were keyed by product and ticket only. So 86 tickets in attempt 6 were first answered from attempts 1–2, with no action.
+  - The operator cleared the stale entries and re-ran those tickets through the unchanged engine path. The ledger has each one as `deliver.replay`.
+  - They were acted on late, not on time.
+  - Fixed for future builds (`reset_product`), with a check.
+- **The general refund limit was never learned.**
+  - No one in discovery said "no approval below €300". Code therefore defaulted to approval for any money, and every refund before the change waited for approval.
+  - That was safe, but slower, and it asked Tomás about non-office customers.
+  - A better discovery question ("Up to what amount can we refund without anyone's approval?") would likely have found it.
+- **Approvals with two channels arrived mid-run.**
+  - Before attempt 6's restart, the change's approval channel was a sentence, not a name.
+  - Fixed during the run; one approval (LR-86) was requested under the old code.
+- **The office rule relied on the model before the fix.**
+  - LK-22 (€18, office customer, after the change) was refunded without Tomás's approval. The model cited D10 but did not hold the refund.
+  - Code now holds every change when a cited rule asks for approval with no amount.
+- **Scheduled jobs.** The week's packing report filed nothing in attempt 6, because the model kept asking for reads. A final-round rule was added mid-run, and has not been verified against a second report yet.
+- **Manual recoveries, all in the ledger:**
+  - Larkspur attempt 1: the change was reported live by hand after `report_change_live` hung.
+  - Larkspur attempt 3: the pipeline was re-run by hand after `view()` failed.
+  - Larkspur attempt 6: the stale-memo replay.
+- **Repositories.**
+  - This sandbox can create only private repositories. The harness creates them with its token; the owner switches them to public.
+  - `halden-order-1` has commits but no issues, because the interim engine didn't write issues.
+
+## Deliberately not claimed
+
+- That the model's replies are always well worded. They are checked for rule ids, not prose.
+- That the harness would handle a world whose approvals are not a single tool call.
+- That the offline fake worlds match the real scenarios beyond the tool shapes observed in live runs.
+
+# Interim: the Halden Trail engine
+
+
 This file says what's actually verified, how, and what is a known gap rather
 than a hidden one. Where a claim can't be backed by something checkable, it's
 listed as a gap instead of asserted.

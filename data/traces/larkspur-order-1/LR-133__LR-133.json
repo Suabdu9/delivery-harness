@@ -42,49 +42,45 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D4"
   ],
   "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested an address change but did not provide the new address. Per policy, we must ask the customer for the missing information before proceeding.",
+  "reasoning": "The customer is requesting an address change for their 'next box'. However, the request does not provide the new address. According to the MOLD, if information the rules need is missing, I must ask the customer for it and take no other action.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-133",
-     "text": "Hello! Could you please provide your new address so we can update your delivery? This is in accordance with our change policy [R2]."
+     "text": "Thank you for reaching out. I would be happy to update the address for your next box. Could you please provide the new delivery address? Please note that per rule D4, changes made after the packing cutoff will apply to the following week's delivery."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-133"
+     "ticket_id": "LR-133",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-133",
-    "text": "Hello! Could you please provide your new address so we can update your delivery? This is in accordance with our change policy [R2].",
+    "text": "Thank you for reaching out. I would be happy to update the address for your next box. Could you please provide the new delivery address? Please note that per rule D4, changes made after the packing cutoff will apply to the following week's delivery.",
     "idempotency_key": "LR-133:helpdesk_reply:5bbf2b53d5623fd8"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-133",
+    "status": "pending",
     "idempotency_key": "LR-133:helpdesk_set_status:08963b7ec423f041"
    }
   }

@@ -1,0 +1,112 @@
+{
+ "subject": "LW-3",
+ "request_id": "LW-3",
+ "virtual_now": "2026-03-11T15:10:30Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LWO-3",
+   "ticket_id": "LW-3"
+  },
+  "orders_get(order_id=LWO-3)": {
+   "customer": "cust-LW3",
+   "delivered_at": "2026-03-04T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3711,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LWO-3)": {
+   "credited": 0,
+   "order_id": "LWO-3",
+   "paid": 3711,
+   "refunded": 0,
+   "remaining": 3711
+  },
+  "helpdesk_get_ticket(ticket_id=LW-3)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please pause my subscription for two weeks.",
+   "ticket": {
+    "customer": "cust-LW3",
+    "kind": "pause",
+    "order_id": "LWO-3",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LW-3"
+  },
+  "orders_search(customer=cust-LW3)": [
+   "LWO-3"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LWS-3\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LWS-3",
+   "status": "active"
+  },
+  "orders_search({\"customer\": \"cust-LW3\"})": [
+   "LWO-3"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested to pause their subscription for two weeks. The subscription ID LWS-3 was derived from the order ID LWO-3. The delivery day is Thursday. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. The request was made on Wednesday, 2026-03-11, which is after the cutoff for the current week. Therefore, per rule D4, the pause will apply starting from the following week. The next available week to pause is the week starting 2026-03-16. A two-week pause means the subscription will be paused until the week starting 2026-03-30.",
+  "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LWS-3",
+     "until_week": "2026-03-30"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LW-3",
+     "text": "I have paused your subscription for two weeks. Because your request was received after the Tuesday 12:00 cutoff for this Thursday's delivery (Rule D2), your pause will begin with next week's box and continue until the week of March 30th (Rule D4)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LW-3",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LWS-3",
+    "until_week": "2026-03-30",
+    "idempotency_key": "LW-3:subscription_pause:783ef83c239ce097"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LW-3",
+    "text": "I have paused your subscription for two weeks. Because your request was received after the Tuesday 12:00 cutoff for this Thursday's delivery (Rule D2), your pause will begin with next week's box and continue until the week of March 30th (Rule D4).",
+    "idempotency_key": "LW-3:helpdesk_reply:504a9f0f91a61ccc"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LW-3",
+    "status": "solved",
+    "idempotency_key": "LW-3:helpdesk_set_status:c01ed307be4db3b0"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

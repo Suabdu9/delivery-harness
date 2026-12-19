@@ -1,0 +1,102 @@
+{
+ "subject": "LK-35",
+ "request_id": "LK-35",
+ "virtual_now": "2026-03-11T21:00:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-35",
+   "ticket_id": "LK-35"
+  },
+  "orders_get(order_id=LKO-35)": {
+   "address": "LKO-35 delivery address",
+   "customer": "cust-lko-35",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-35",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-35)": {
+   "credited": 0,
+   "order_id": "LKO-35",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-35)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "A meal was missing from my box LKO-35, 12.50 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-35",
+    "id": "LK-35",
+    "kind": "message",
+    "order_id": "LKO-35",
+    "status": "open",
+    "text": "A meal was missing from my box LKO-35, 12.50 please."
+   },
+   "ticket_id": "LK-35"
+  },
+  "orders_search(customer=cust-lko-35)": [
+   "LKO-35"
+  ]
+ },
+ "plan": {
+  "items": [
+   {
+    "rule_ids": [
+     "D5",
+     "D6"
+    ],
+    "outcome": "act",
+    "math": "1250 * 1 = 1250",
+    "reasoning": "The customer reported a missing meal from order LKO-35. The delivery was 5 days ago, which is within the 7-day limit (D5). Per rule D6, missing items are refunded to the card at the meal's price. The price for one meal in this order is 1250 cents. Since 1250 is not above the 2000 cent threshold, no approval is required.",
+    "actions": [
+     {
+      "tool": "payments_refund",
+      "args": {
+       "order_id": "LKO-35",
+       "amount": 1250,
+       "reason": "Missing item reported within 7 days (D5, D6)"
+      }
+     },
+     {
+      "tool": "helpdesk_reply",
+      "args": {
+       "ticket_id": "LK-35",
+       "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)"
+      }
+     },
+     {
+      "tool": "helpdesk_set_status",
+      "args": {
+       "ticket_id": "LK-35",
+       "status": "solved"
+      }
+     }
+    ],
+    "needs_approval": false
+   }
+  ]
+ },
+ "approved": [],
+ "held": [],
+ "violations": []
+}

@@ -60,67 +60,61 @@
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R3"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
-  "math": "12.50 EUR = 1250 cents",
-  "reasoning": "The customer reported a missing meal for order LKO-33 within 7 days (5 days since delivery). The refund amount is 1250 cents (\u20ac12.50), which is below the \u20ac20 approval threshold. Per rules D2 and R3, missing items are refunded to the card.",
-  "need_reads": [],
+  "math": "1250 < 2000",
+  "reasoning": "The customer reported a missing meal from order LKO-33. The order was delivered 5 days ago, which is within the 7-day reporting window (D5). Per rule D6, missing items are refunded to the card at the meal's price. The refund amount is 1250 cents (\u20ac12.50), which is below the 2000 cent (\u20ac20) threshold for Aoife's approval in #accounts. The customer is not an office customer (ID 'cust-lko-33' does not start with 'office-'), so no office approval is required (D10).",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
-     "amount": 1250,
      "order_id": "LKO-33",
-     "reason": "Missing meal"
+     "amount": 1250,
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have refunded \u20ac12.50 to your card for the missing meal, per rules D2 and R3.",
-     "ticket_id": "LK-33"
+     "ticket_id": "LK-33",
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LK-33"
+     "ticket_id": "LK-33",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "payments_refund",
    "args": {
-    "amount": 1250,
     "order_id": "LKO-33",
-    "reason": "Missing meal",
+    "amount": 1250,
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
     "idempotency_key": "LK-33:payments_refund:5c1b83332e9b2270"
    }
   },
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have refunded \u20ac12.50 to your card for the missing meal, per rules D2 and R3.",
     "ticket_id": "LK-33",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)",
     "idempotency_key": "LK-33:helpdesk_reply:a69307c0473a0b8c"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LK-33",
+    "status": "solved",
     "idempotency_key": "LK-33:helpdesk_set_status:63ae7b071e5f2718"
    }
   }

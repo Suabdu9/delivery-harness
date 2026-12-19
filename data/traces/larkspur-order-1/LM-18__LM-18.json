@@ -1,0 +1,119 @@
+{
+ "subject": "LM-18",
+ "request_id": "LM-18",
+ "virtual_now": "2026-03-09T09:29:15Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-18",
+   "ticket_id": "LM-18"
+  },
+  "orders_get(order_id=LMO-18)": {
+   "customer": "cust-LM18",
+   "delivered_at": "2026-03-19T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5766,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-18)": {
+   "credited": 0,
+   "order_id": "LMO-18",
+   "paid": 5766,
+   "refunded": 0,
+   "remaining": 5766
+  },
+  "helpdesk_get_ticket(ticket_id=LM-18)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LM18",
+    "kind": "skip",
+    "order_id": "LMO-18",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-18"
+  },
+  "orders_search(customer=cust-LM18)": [
+   "LMO-18"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-18\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-18",
+   "status": "active"
+  },
+  "orders_get({\"order_id\": \"LMO-18\"})": {
+   "customer": "cust-LM18",
+   "delivered_at": "2026-03-19T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5766,
+   "tz": "Europe/Dublin"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "Request time: 2026-03-09 (Monday). Delivery day: Thursday. Cutoff for Thursday: Tuesday 18:00. Monday is before Tuesday 18:00.",
+  "reasoning": "The customer wants to skip next week's box. The subscription (LMS-18) is for Thursday deliveries. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. Since the request was made on Monday, March 9th, it is before the cutoff for the upcoming Thursday (March 12th). Therefore, the skip can be applied to the current week's upcoming box as requested.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LMS-18",
+     "week": "2026-W11"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-18",
+     "text": "I have skipped your box for this coming Thursday as requested. This change was made before the Tuesday 18:00 cutoff (D2, D4)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-18",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LMS-18",
+    "week": "2026-W11",
+    "idempotency_key": "LM-18:subscription_skip:7778acd9f74fc043"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-18",
+    "text": "I have skipped your box for this coming Thursday as requested. This change was made before the Tuesday 18:00 cutoff (D2, D4).",
+    "idempotency_key": "LM-18:helpdesk_reply:77da4ba7fbf7ff6e"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-18",
+    "status": "solved",
+    "idempotency_key": "LM-18:helpdesk_set_status:5bd02ad64d256b91"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

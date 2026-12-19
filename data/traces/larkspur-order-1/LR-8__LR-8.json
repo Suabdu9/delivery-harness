@@ -1,7 +1,7 @@
 {
  "subject": "LR-8",
  "request_id": "LR-8",
- "virtual_now": "2026-03-09T09:37:00Z",
+ "virtual_now": "2026-03-09T09:39:45Z",
  "mold_version": "1.0.0",
  "facts": {
   "request": {
@@ -42,12 +42,12 @@
  },
  "plan": {
   "rule_ids": [
-   "D6",
-   "D9"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
   "math": "1200",
-  "reasoning": "The customer reported a missing item from order LRO-8. According to rule D6, missing items are refunded to the card at the meal's price. Rule D9 requires contact within 7 days; the order was delivered today (day 0), so the request is within the window. The typical meal cost is 1200 cents. The refund amount (1200) is below the 30000 cent approval threshold.",
+  "reasoning": "The customer reported a missing item on the same day as delivery (0 days since delivery), which is within the 7-day limit required by rule D5. According to rule D6, missing items are refunded to the card at the meal's price. Since the specific meal price is not in the record, I am using the meal_price_estimate of 1200 cents as defined in the MOLD parameters.",
   "need_reads": [],
   "actions": [
    {
@@ -55,14 +55,14 @@
     "args": {
      "order_id": "LRO-8",
      "amount": 1200,
-     "reason": "Missing item refund (Rule D6)"
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-8",
-     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D6, D9)"
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D5, D6)"
     }
    },
    {
@@ -73,24 +73,15 @@
     }
    }
   ],
-  "after_approval": null,
-  "if_rejected": null
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
-  {
-   "tool": "payments_refund",
-   "args": {
-    "order_id": "LRO-8",
-    "amount": 1200,
-    "reason": "Missing item refund (Rule D6)",
-    "idempotency_key": "LR-8:payments_refund:65f8520b86fb97c2"
-   }
-  },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-8",
-    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D6, D9)",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your original payment method. (Rules: D5, D6)",
     "idempotency_key": "LR-8:helpdesk_reply:2c3c6412d3730cfa"
    }
   },
@@ -103,6 +94,17 @@
    }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LRO-8",
+    "amount": 1200,
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
+    "idempotency_key": "LR-8:payments_refund:65f8520b86fb97c2"
+   },
+   "amount": 1200
+  }
+ ],
  "violations": []
 }

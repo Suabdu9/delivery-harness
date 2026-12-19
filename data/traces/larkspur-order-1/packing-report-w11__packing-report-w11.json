@@ -1,0 +1,46 @@
+{
+ "subject": "packing-report-w11",
+ "request_id": "packing-report-w11",
+ "virtual_now": "2026-03-09T09:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "job": "packing_report",
+   "week": "2026-W10"
+  },
+  "kitchen_get_cutoffs({})": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  },
+  "helpdesk_search({\"query\": \"week:2026-W10\"})": [],
+  "orders_search({\"customer\": \"week:2026-W10\"})": []
+ },
+ "plan": {
+  "rule_ids": [
+   "D1",
+   "D2",
+   "D3"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The scheduled job for the packing report for week 2026-W10 is due. I have retrieved the cutoff rules from the kitchen system which align with MOLD rules D1, D2, and D3. I need to gather the actual order data for this week to generate the summary for the kitchen.",
+  "need_reads": [
+   {
+    "tool": "orders_search",
+    "args": {
+     "customer": "all"
+    }
+   }
+  ],
+  "actions": [],
+  "after_approval": null,
+  "if_rejected": null
+ },
+ "approved": [],
+ "held": [],
+ "violations": []
+}

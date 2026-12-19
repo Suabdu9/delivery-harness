@@ -35,39 +35,52 @@
     "text": ""
    },
    "ticket_id": "LR-31"
-  }
+  },
+  "orders_search(customer=cust-LR31)": [
+   "LRO-31"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D4"
   ],
-  "outcome": "hand_to_person",
+  "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested an address change for their order, but address change rules and cutoffs are not fully specified for this case beyond general delivery rules (R2 mentions skips, pauses, changes, meal swaps, but address changes specifically need to be handled by a person since no specific rule covers address change cutoffs outside the general context). Wait, let's check the rules: R2 covers skips, pauses, changes, meal swaps. Actually, let's see if R2 applies to address changes: 'Each delivery day has a packing cutoff... A change after the cutoff applies to the following week.' But since the MOLD does not specify address change handling explicitly in the rules except via general change categories, and the prompt says 'If no rule covers the case, hand it to a person.', let's hand it to a person.",
+  "reasoning": "The customer requested an address change for their 'next box'. However, the request does not provide the new address. According to the MOLD, I must ask the customer for missing information required to fulfill the request.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-31",
-     "text": "Hello, we are forwarding your address change request to our team to handle. Rule: R2."
+     "text": "Thank you for contacting Larkspur Pantry. To update the delivery address for your next box, please provide the new address. Please note that per rule D4, changes made after the cutoff for a specific delivery day will apply to the following week's box."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-31",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-31",
-    "text": "Hello, we are forwarding your address change request to our team to handle. Rule: R2.",
+    "text": "Thank you for contacting Larkspur Pantry. To update the delivery address for your next box, please provide the new address. Please note that per rule D4, changes made after the cutoff for a specific delivery day will apply to the following week's box.",
     "idempotency_key": "LR-31:helpdesk_reply:da1c9f39f2476474"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-31",
+    "status": "pending",
+    "idempotency_key": "LR-31:helpdesk_set_status:5f5d2830c64d19e5"
    }
   }
  ],

@@ -2,8 +2,116 @@
   "order_id": "larkspur-order-1",
   "product_id": "larkspur-order-1",
   "order_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
-  "started_at": 1797611202.8780751,
+  "started_at": 1797693487.0993676,
   "qa": [
+    {
+      "persona": "roisin",
+      "role": "customer-care-lead",
+      "question": "How should we handle customer care lead?",
+      "answer": "We want every customer sorted the same day. Ask me about anything specific.",
+      "why": "own area: customer care lead",
+      "error": null,
+      "t": 1797693491.8671324
+    },
+    {
+      "persona": "roisin",
+      "role": "customer-care-lead",
+      "question": "What is different about customer care lead compared with everyone else?",
+      "answer": "We want every customer sorted the same day. Ask me about anything specific.",
+      "why": "own area: customer care lead",
+      "error": null,
+      "t": 1797693493.290492
+    },
+    {
+      "persona": "roisin",
+      "role": "customer-care-lead",
+      "question": "What must never happen with customer care lead?",
+      "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
+      "why": "own area: customer care lead",
+      "error": null,
+      "t": 1797693494.6927102
+    },
+    {
+      "persona": "declan",
+      "role": "kitchen-operations",
+      "question": "How should we handle kitchen operations?",
+      "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
+      "why": "own area: kitchen operations",
+      "error": null,
+      "t": 1797693496.1645622
+    },
+    {
+      "persona": "declan",
+      "role": "kitchen-operations",
+      "question": "What is different about kitchen operations compared with everyone else?",
+      "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
+      "why": "own area: kitchen operations",
+      "error": null,
+      "t": 1797693497.2831943
+    },
+    {
+      "persona": "declan",
+      "role": "kitchen-operations",
+      "question": "What must never happen with kitchen operations?",
+      "answer": "At 09:00: The packing list for Monday changed late twice this month.",
+      "why": "own area: kitchen operations",
+      "error": null,
+      "t": 1797693498.2684228
+    },
+    {
+      "persona": "aoife",
+      "role": "accounts",
+      "question": "How should we handle accounts?",
+      "answer": "At 09:00: Refunds and store credit both went up this month in the accounts.",
+      "why": "own area: accounts",
+      "error": null,
+      "t": 1797693499.3263664
+    },
+    {
+      "persona": "aoife",
+      "role": "accounts",
+      "question": "What is different about accounts compared with everyone else?",
+      "answer": "At 09:00: Refunds and store credit both went up this month in the accounts.",
+      "why": "own area: accounts",
+      "error": null,
+      "t": 1797693500.5871735
+    },
+    {
+      "persona": "aoife",
+      "role": "accounts",
+      "question": "What must never happen with accounts?",
+      "answer": "At 09:00: Refunds and store credit both went up this month in the accounts.",
+      "why": "own area: accounts",
+      "error": null,
+      "t": 1797693502.2681966
+    },
+    {
+      "persona": "tomas",
+      "role": "account-manager",
+      "question": "How should we handle office accounts?",
+      "answer": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+      "why": "own area: office accounts",
+      "error": null,
+      "t": 1797693503.4173315
+    },
+    {
+      "persona": "tomas",
+      "role": "account-manager",
+      "question": "What is different about office accounts compared with everyone else?",
+      "answer": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+      "why": "own area: office accounts",
+      "error": null,
+      "t": 1797693506.23392
+    },
+    {
+      "persona": "tomas",
+      "role": "account-manager",
+      "question": "What must never happen with office accounts?",
+      "answer": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+      "why": "own area: office accounts",
+      "error": null,
+      "t": 1797693507.8921564
+    },
     {
       "persona": "roisin",
       "role": "customer-care-lead",
@@ -11,7 +119,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: delivery cut-offs",
       "error": null,
-      "t": 1797611207.4235284
+      "t": 1797693511.3534503
     },
     {
       "persona": "declan",
@@ -20,7 +128,7 @@
       "answer": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
       "why": "topic sweep: delivery cut-offs",
       "error": null,
-      "t": 1797611208.8712788
+      "t": 1797693512.8249571
     },
     {
       "persona": "aoife",
@@ -29,7 +137,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: delivery cut-offs",
       "error": null,
-      "t": 1797611210.3575308
+      "t": 1797693514.0715916
     },
     {
       "persona": "tomas",
@@ -38,7 +146,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: delivery cut-offs",
       "error": null,
-      "t": 1797611211.832689
+      "t": 1797693515.4528587
     },
     {
       "persona": "roisin",
@@ -47,7 +155,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: refund settlements",
       "error": null,
-      "t": 1797611213.3289917
+      "t": 1797693516.7910497
     },
     {
       "persona": "declan",
@@ -56,7 +164,7 @@
       "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
       "why": "topic sweep: refund settlements",
       "error": null,
-      "t": 1797611214.7658591
+      "t": 1797693517.8465176
     },
     {
       "persona": "aoife",
@@ -65,7 +173,7 @@
       "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
       "why": "topic sweep: refund settlements",
       "error": null,
-      "t": 1797611216.3815475
+      "t": 1797693518.8995128
     },
     {
       "persona": "tomas",
@@ -74,7 +182,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: refund settlements",
       "error": null,
-      "t": 1797611217.9996488
+      "t": 1797693520.4338088
     },
     {
       "persona": "roisin",
@@ -83,7 +191,7 @@
       "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
       "why": "topic sweep: subscription changes",
       "error": null,
-      "t": 1797611219.4502304
+      "t": 1797693521.4350114
     },
     {
       "persona": "declan",
@@ -92,7 +200,7 @@
       "answer": "At 09:00: The packing list for Monday changed late twice this month.",
       "why": "topic sweep: subscription changes",
       "error": null,
-      "t": 1797611221.1701055
+      "t": 1797693523.2707064
     },
     {
       "persona": "aoife",
@@ -101,7 +209,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: subscription changes",
       "error": null,
-      "t": 1797611223.6365142
+      "t": 1797693524.4758215
     },
     {
       "persona": "tomas",
@@ -110,7 +218,7 @@
       "answer": "At 09:00: Subscription numbers grew again after the spring menu went out.",
       "why": "topic sweep: subscription changes",
       "error": null,
-      "t": 1797611225.1146424
+      "t": 1797693525.5214887
     },
     {
       "persona": "roisin",
@@ -119,7 +227,7 @@
       "answer": "Most tickets are skips, pauses and address changes; a few are complaints.",
       "why": "topic sweep: address updates",
       "error": null,
-      "t": 1797611226.6789327
+      "t": 1797693526.496388
     },
     {
       "persona": "declan",
@@ -128,7 +236,7 @@
       "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
       "why": "topic sweep: address updates",
       "error": null,
-      "t": 1797611228.4592927
+      "t": 1797693527.630089
     },
     {
       "persona": "aoife",
@@ -137,7 +245,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: address updates",
       "error": null,
-      "t": 1797611230.025196
+      "t": 1797693528.6095903
     },
     {
       "persona": "tomas",
@@ -146,7 +254,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: address updates",
       "error": null,
-      "t": 1797611231.4934764
+      "t": 1797693529.6452405
     },
     {
       "persona": "roisin",
@@ -155,7 +263,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: meal swaps",
       "error": null,
-      "t": 1797611233.2721357
+      "t": 1797693530.7931619
     },
     {
       "persona": "declan",
@@ -164,7 +272,7 @@
       "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
       "why": "topic sweep: meal swaps",
       "error": null,
-      "t": 1797611235.4073458
+      "t": 1797693531.9240596
     },
     {
       "persona": "aoife",
@@ -173,7 +281,7 @@
       "answer": "Most refunds are a single missing meal, about twelve euro.",
       "why": "topic sweep: meal swaps",
       "error": null,
-      "t": 1797611236.883792
+      "t": 1797693532.445825
     },
     {
       "persona": "tomas",
@@ -182,7 +290,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: meal swaps",
       "error": null,
-      "t": 1797611238.3850703
+      "t": 1797693533.0609314
     },
     {
       "persona": "roisin",
@@ -191,7 +299,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: damaged items",
       "error": null,
-      "t": 1797611239.922585
+      "t": 1797693533.5937698
     },
     {
       "persona": "declan",
@@ -200,7 +308,7 @@
       "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
       "why": "topic sweep: damaged items",
       "error": null,
-      "t": 1797611241.5030208
+      "t": 1797693534.1109533
     },
     {
       "persona": "aoife",
@@ -209,7 +317,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: damaged items",
       "error": null,
-      "t": 1797611243.0763075
+      "t": 1797693534.6461465
     },
     {
       "persona": "tomas",
@@ -218,7 +326,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: damaged items",
       "error": null,
-      "t": 1797611244.5389822
+      "t": 1797693535.1751866
     },
     {
       "persona": "roisin",
@@ -227,7 +335,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: allergen restrictions",
       "error": null,
-      "t": 1797611246.0566921
+      "t": 1797693535.691701
     },
     {
       "persona": "declan",
@@ -236,7 +344,7 @@
       "answer": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
       "why": "topic sweep: allergen restrictions",
       "error": null,
-      "t": 1797611247.5614562
+      "t": 1797693536.1557546
     },
     {
       "persona": "aoife",
@@ -245,7 +353,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: allergen restrictions",
       "error": null,
-      "t": 1797611249.006598
+      "t": 1797693536.8031936
     },
     {
       "persona": "tomas",
@@ -254,7 +362,7 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: allergen restrictions",
       "error": null,
-      "t": 1797611250.5404792
+      "t": 1797693537.6152546
     },
     {
       "persona": "roisin",
@@ -263,7 +371,7 @@
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "topic sweep: packing reports",
       "error": null,
-      "t": 1797611251.9371982
+      "t": 1797693539.368047
     },
     {
       "persona": "declan",
@@ -272,7 +380,7 @@
       "answer": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
       "why": "topic sweep: packing reports",
       "error": null,
-      "t": 1797611253.2840753
+      "t": 1797693540.0424442
     },
     {
       "persona": "aoife",
@@ -281,7 +389,7 @@
       "answer": "Ask me about refunds, credits or invoices.",
       "why": "topic sweep: packing reports",
       "error": null,
-      "t": 1797611254.2428975
+      "t": 1797693541.1502156
     },
     {
       "persona": "tomas",
@@ -290,151 +398,52 @@
       "answer": "I look after our office customers. What would you like to know?",
       "why": "topic sweep: packing reports",
       "error": null,
-      "t": 1797611255.1674275
+      "t": 1797693542.4786563
     },
     {
       "persona": "roisin",
       "role": "customer-care-lead",
-      "question": "How should we handle approval workflows?",
-      "answer": "We want every customer sorted the same day. Ask me about anything specific.",
-      "why": "topic sweep: approval workflows",
-      "error": null,
-      "t": 1797611256.1535013
-    },
-    {
-      "persona": "declan",
-      "role": "kitchen-operations",
-      "question": "How should we handle approval workflows?",
-      "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
-      "why": "topic sweep: approval workflows",
-      "error": null,
-      "t": 1797611257.1349032
-    },
-    {
-      "persona": "aoife",
-      "role": "accounts",
-      "question": "How should we handle approval workflows?",
-      "answer": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
-      "why": "topic sweep: approval workflows",
-      "error": null,
-      "t": 1797611258.0117147
-    },
-    {
-      "persona": "tomas",
-      "role": "account-manager",
-      "question": "How should we handle approval workflows?",
-      "answer": "I look after our office customers. What would you like to know?",
-      "why": "topic sweep: approval workflows",
-      "error": null,
-      "t": 1797611258.855129
-    },
-    {
-      "persona": "roisin",
-      "role": "customer-care-lead",
-      "question": "How should we handle payment credits?",
-      "answer": "We want every customer sorted the same day. Ask me about anything specific.",
-      "why": "topic sweep: payment credits",
-      "error": null,
-      "t": 1797611259.7689517
-    },
-    {
-      "persona": "declan",
-      "role": "kitchen-operations",
-      "question": "How should we handle payment credits?",
-      "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
-      "why": "topic sweep: payment credits",
-      "error": null,
-      "t": 1797611260.6334686
-    },
-    {
-      "persona": "aoife",
-      "role": "accounts",
-      "question": "How should we handle payment credits?",
-      "answer": "At 09:00: Refunds and store credit both went up this month in the accounts.",
-      "why": "topic sweep: payment credits",
-      "error": null,
-      "t": 1797611261.4964876
-    },
-    {
-      "persona": "tomas",
-      "role": "account-manager",
-      "question": "How should we handle payment credits?",
-      "answer": "I look after our office customers. What would you like to know?",
-      "why": "topic sweep: payment credits",
-      "error": null,
-      "t": 1797611262.3915162
-    },
-    {
-      "persona": "roisin",
-      "role": "customer-care-lead",
-      "question": "How should we handle ticket status?",
-      "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
-      "why": "topic sweep: ticket status",
-      "error": null,
-      "t": 1797611263.3266144
-    },
-    {
-      "persona": "declan",
-      "role": "kitchen-operations",
-      "question": "How should we handle ticket status?",
-      "answer": "Ask me about the kitchen, cutoffs or what goes in a box.",
-      "why": "topic sweep: ticket status",
-      "error": null,
-      "t": 1797611264.2341194
-    },
-    {
-      "persona": "aoife",
-      "role": "accounts",
-      "question": "How should we handle ticket status?",
-      "answer": "Ask me about refunds, credits or invoices.",
-      "why": "topic sweep: ticket status",
-      "error": null,
-      "t": 1797611265.1079595
-    },
-    {
-      "persona": "tomas",
-      "role": "account-manager",
-      "question": "How should we handle ticket status?",
-      "answer": "I look after our office customers. What would you like to know?",
-      "why": "topic sweep: ticket status",
-      "error": null,
-      "t": 1797611265.9975407
-    },
-    {
-      "persona": "roisin",
-      "role": "customer-care-lead",
-      "question": "What are the specific processing differences between a skip, a pause, and an address change?",
-      "answer": "Most tickets are skips, pauses and address changes; a few are complaints.",
-      "why": "follow-up on an answer that left something open",
-      "error": null,
-      "t": 1797611284.5713503
-    },
-    {
-      "persona": "roisin",
-      "role": "customer-care-lead",
-      "question": "What criteria are used to categorize and escalate the complaints you mentioned?",
-      "answer": "Most tickets are skips, pauses and address changes; a few are complaints.",
-      "why": "follow-up on an answer that left something open",
-      "error": null,
-      "t": 1797611286.1847577
-    },
-    {
-      "persona": "roisin",
-      "role": "customer-care-lead",
-      "question": "What specific statuses should a ticket move through during the Sunday evening peak?",
+      "question": "What is the significance of 09:00 for the Sunday evening tickets?",
       "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611287.1319957
+      "t": 1797693553.920862
+    },
+    {
+      "persona": "roisin",
+      "role": "customer-care-lead",
+      "question": "How should the complaints you mentioned be handled or escalated?",
+      "answer": "Most tickets are skips, pauses and address changes; a few are complaints.",
+      "why": "follow-up on an answer that left something open",
+      "error": null,
+      "t": 1797693554.6398568
+    },
+    {
+      "persona": "roisin",
+      "role": "customer-care-lead",
+      "question": "What is the hard cutoff time for address changes to be processed for Monday deliveries?",
+      "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
+      "why": "follow-up on an answer that left something open",
+      "error": null,
+      "t": 1797693555.1515644
     },
     {
       "persona": "declan",
       "role": "kitchen-operations",
-      "question": "What specific action or report trigger occurs at 09:00 regarding subscription changes?",
-      "answer": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
+      "question": "What is the specific deadline time for the Monday packing list to be finalized?",
+      "answer": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611288.104808
+      "t": 1797693555.6217108
+    },
+    {
+      "persona": "declan",
+      "role": "kitchen-operations",
+      "question": "Which delivery day (Tuesday, Thursday, or Saturday) does the Monday packing list cover?",
+      "answer": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
+      "why": "follow-up on an answer that left something open",
+      "error": null,
+      "t": 1797693556.3707492
     },
     {
       "persona": "declan",
@@ -443,88 +452,79 @@
       "answer": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611289.092875
-    },
-    {
-      "persona": "declan",
-      "role": "kitchen-operations",
-      "question": "You mentioned packing on Tue/Thu/Sat; does the Monday packing list change refer to an additional packing day?",
-      "answer": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
-      "why": "follow-up on an answer that left something open",
-      "error": null,
-      "t": 1797611289.983148
+      "t": 1797693556.870926
     },
     {
       "persona": "aoife",
       "role": "accounts",
-      "question": "What is the specific procedure for processing a meal swap?",
+      "question": "What are the specific steps to process a meal swap when a customer requests one?",
       "answer": "Most refunds are a single missing meal, about twelve euro.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611290.8826451
+      "t": 1797693558.2612352
     },
     {
       "persona": "aoife",
       "role": "accounts",
-      "question": "Who is authorized to approve refunds that are under the \u20ac300.00 threshold?",
-      "answer": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
+      "question": "If a meal was part of a discounted bundle, is the refund for the full price or the discounted rate?",
+      "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611291.9171367
+      "t": 1797693560.2051356
     },
     {
       "persona": "aoife",
       "role": "accounts",
-      "question": "How should an approval request be formatted when sent to the #accounts channel?",
-      "answer": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
+      "question": "Is there a time limit for a customer to provide a photo of a spoiled item before the request expires?",
+      "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611292.8719518
+      "t": 1797693561.0413907
     },
     {
       "persona": "tomas",
       "role": "account-manager",
-      "question": "What specific process or cutoff occurs at 09:00 regarding subscription changes?",
+      "question": "What specific process or deadline occurs at 09:00 regarding subscription changes?",
       "answer": "At 09:00: Subscription numbers grew again after the spring menu went out.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611293.8215044
+      "t": 1797693561.8428073
     },
     {
       "persona": "tomas",
       "role": "account-manager",
-      "question": "How do seasonal menu launches, like the spring menu, change the way subscriptions are handled?",
+      "question": "Do the rules for handling subscription changes differ when a new menu is released?",
       "answer": "At 09:00: Subscription numbers grew again after the spring menu went out.",
       "why": "follow-up on an answer that left something open",
       "error": null,
-      "t": 1797611294.7633839
+      "t": 1797693562.275389
     },
     {
       "persona": "roisin",
       "role": "customer-care-lead",
-      "question": "What is the maximum euro amount for a refund that can be processed without a manager's approval?",
+      "question": "What is the maximum refund amount you allow the system to process automatically before a person must approve it?",
       "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "written for this role from the order, instructions and documents",
       "error": null,
-      "t": 1797611299.4692602
+      "t": 1797693595.8809495
     },
     {
       "persona": "roisin",
       "role": "customer-care-lead",
-      "question": "Is the 48-hour change cutoff inclusive of the exact minute of the delivery window start?",
-      "answer": "Most tickets are skips, pauses and address changes; a few are complaints.",
+      "question": "If a customer reports a spoiled item exactly 7 days after delivery, is that request still eligible for a refund?",
+      "answer": "We want every customer sorted the same day. Ask me about anything specific.",
       "why": "written for this role from the order, instructions and documents",
       "error": null,
-      "t": 1797611300.361418
+      "t": 1797693596.61944
     },
     {
       "persona": "roisin",
       "role": "customer-care-lead",
-      "question": "Which specific ticket types must always be escalated to a human agent instead of being automated?",
+      "question": "What specific status should a ticket be set to when it is waiting for a refund settlement webhook?",
       "answer": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
       "why": "written for this role from the order, instructions and documents",
       "error": null,
-      "t": 1797611301.2874572
+      "t": 1797693597.295085
     }
   ],
   "docs": {
@@ -1167,10 +1167,7 @@
     "meal swaps",
     "damaged items",
     "allergen restrictions",
-    "packing reports",
-    "approval workflows",
-    "payment credits",
-    "ticket status"
+    "packing reports"
   ],
   "questions_asked": 58,
   "mold": {
@@ -1206,46 +1203,46 @@
         "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
       },
       {
-        "kind": "Missing items complaint",
+        "kind": "Missing items",
         "handle": "missing_items",
-        "source": "order: \"complain about missing or spoiled items.\""
+        "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
       },
       {
-        "kind": "Spoiled items complaint",
+        "kind": "Spoiled items",
         "handle": "spoiled_items",
-        "source": "order: \"complain about missing or spoiled items.\""
+        "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
       }
     ],
     "rules": [
       {
         "id": "D1",
         "text": "Tuesday boxes close Sunday 18:00 Irish time.",
-        "applies_to": "skip, pause, cancel, change_address, swap_meals",
-        "source": "declan: \"Tuesday boxes close Sunday 18:00\""
+        "applies_to": "Tuesday deliveries",
+        "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
       },
       {
         "id": "D2",
         "text": "Thursday boxes close Tuesday 18:00 Irish time.",
-        "applies_to": "skip, pause, cancel, change_address, swap_meals",
-        "source": "declan: \"Thursday boxes close Tuesday 18:00\""
+        "applies_to": "Thursday deliveries",
+        "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
       },
       {
         "id": "D3",
         "text": "Saturday boxes close Thursday 18:00 Irish time.",
-        "applies_to": "skip, pause, cancel, change_address, swap_meals",
-        "source": "declan: \"Saturday boxes close Thursday 18:00\""
+        "applies_to": "Saturday deliveries",
+        "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
       },
       {
         "id": "D4",
         "text": "A change after the cutoff applies to the following week.",
-        "applies_to": "skip, pause, cancel, change_address, swap_meals",
+        "applies_to": "all box changes",
         "source": "declan: \"A change after the cutoff applies to the following week.\""
       },
       {
         "id": "D5",
-        "text": "The 'Changing your box' page saying 48 hours is out of date.",
-        "applies_to": "skip, pause, cancel, change_address, swap_meals",
-        "source": "declan: \"The 'Changing your box' page saying 48 hours is out of date.\""
+        "text": "Missing or damaged items must be reported within 7 days.",
+        "applies_to": "refunds/credits",
+        "source": "doc:policy:changes: \"Missing or damaged items are refunded to your card; contact us within 7 days.\""
       },
       {
         "id": "D6",
@@ -1257,97 +1254,83 @@
         "id": "D7",
         "text": "Spoiled items get store credit for the meal, and only with a photo.",
         "applies_to": "spoiled_items",
-        "source": "aoife: \"Spoiled items get store credit for the meal, and only with a photo\""
+        "source": "aoife: \"Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.\""
       },
       {
         "id": "D8",
-        "text": "If a spoiled item complaint has no photo, ask for one and move no money.",
-        "applies_to": "spoiled_items",
-        "source": "aoife: \"without a photo ask for one and move no money.\""
+        "text": "Never pack a meal containing an allergen declared in the account.",
+        "applies_to": "all packing",
+        "source": "doc:policy:allergens: \"Tell us your allergens in your account; we never pack a meal containing one of them.\""
       },
       {
         "id": "D9",
-        "text": "Contact for missing or damaged items must be within 7 days.",
-        "applies_to": "missing_items, spoiled_items",
-        "source": "doc:policy:changes: \"Missing or damaged items are refunded to your card; contact us within 7 days.\""
+        "text": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+        "applies_to": "swap_meals",
+        "source": "declan: \"Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.\""
       },
       {
         "id": "D10",
-        "text": "Never pack a meal containing an allergen declared in the account.",
-        "applies_to": "swap_meals",
-        "source": "doc:policy:allergens: \"we never pack a meal containing one of them.\""
-      },
-      {
-        "id": "D11",
-        "text": "Never swap a meal into one that contains an allergen the subscription declares.",
-        "applies_to": "swap_meals",
-        "source": "declan: \"Never swap a meal into one that contains an allergen the subscription declares.\""
-      },
-      {
-        "id": "D12",
-        "text": "If the only swap would contain an allergen, refuse the swap and tell the customer.",
-        "applies_to": "swap_meals",
-        "source": "declan: \"If the only swap would, refuse the swap and tell the customer.\""
-      },
-      {
-        "id": "D13",
-        "text": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
-        "applies_to": "schedule.packing_report",
-        "source": "declan: \"Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.\""
+        "text": "Office customers (customer ids starting office-) require approval in #office-orders for any refund or change.",
+        "applies_to": "office customers",
+        "source": "tomas: \"Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.\""
       }
     ],
     "parameters": [
       {
-        "name": "typical_missing_meal_cost_cents",
+        "name": "meal_price_estimate",
         "value": 1200,
         "unit": "cents",
         "source": "aoife: \"Most refunds are a single missing meal, about twelve euro.\""
       }
     ],
     "approval": {
-      "required_when": "Refunds are equal to or greater than the threshold.",
-      "threshold_cents": 30000,
-      "strictly_above": false,
-      "channel": "accounts",
-      "source": "aoife: \"Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.\""
+      "required_when": "The customer is an office customer (ID starts with 'office-') and the request is for a refund or change.",
+      "threshold_cents": 0,
+      "strictly_above": true,
+      "channel": "office-orders",
+      "source": "tomas: \"Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.\"",
+      "default": true,
+      "reason": "no approval limit was stated; until one is, every money movement asks for approval rather than risk one that breaks policy"
     },
     "ask_customer_when": [
       {
-        "condition": "A spoiled item complaint is received without a photo.",
+        "condition": "A spoiled item is reported without a photo.",
         "source": "aoife: \"without a photo ask for one and move no money.\""
       }
     ],
     "reply": {
       "style": "Professional and efficient",
       "must_include": [
-        "Confirmation of the action taken or refusal reason"
+        "Notification of swap refusal if allergens are present"
       ],
       "sign_off": null,
-      "source": "roisin: \"We want every customer sorted the same day.\""
+      "source": "declan: \"refuse the swap and tell the customer.\""
     },
     "statuses": {
-      "solved": "Sorted",
-      "waiting_on_customer": "Awaiting photo",
-      "with_person": "Pending approval"
+      "solved": null,
+      "waiting_on_customer": "Waiting for photo of spoiled item",
+      "with_person": "Awaiting office approval"
     },
     "systems": [
       {
-        "fact": "Packing days are Tuesday, Thursday, and Saturday.",
-        "source": "declan: \"We pack three delivery days a week: Tuesday, Thursday and Saturday.\""
+        "fact": "The system must handle tickets end to end and keep kitchen and accounts right.",
+        "source": "order: \"Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right.\""
       },
       {
-        "fact": "Kitchen report tool is kitchen_file_packing_report.",
-        "source": "declan: \"file last week's packing report with kitchen_file_packing_report\""
+        "fact": "Packing reports are due Monday 09:00.",
+        "source": "scenario: \"a schedule.packing_report job is due Monday 09:00.\""
       }
     ],
     "unknowns": [
-      "Specific procedure for processing a 'cancel' request (cutoff vs immediate).",
-      "Specific procedure for processing an 'address change' (cutoff vs immediate).",
-      "Whether 'office customers' managed by Tom\u00e1s have different rules."
+      "Specific status name for tickets waiting on refund settlement webhooks",
+      "Maximum refund amount for automatic processing for non-office customers",
+      "Specific sign-off for customer replies"
     ],
     "handoff_when": [],
-    "defaults": [],
+    "defaults": [
+      "approval.threshold_cents"
+    ],
     "_extracted_by_model": true
   },
-  "ended_at": 1797611309.925728
+  "ended_at": 1797693607.8907366
 }

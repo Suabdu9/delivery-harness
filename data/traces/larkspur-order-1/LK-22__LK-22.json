@@ -60,11 +60,13 @@
  },
  "plan": {
   "rule_ids": [
-   "R3"
+   "D5",
+   "D6",
+   "D10"
   ],
-  "outcome": "wait_for_approval",
-  "math": "2 meals at 9.00 each = 1800 cents. 1800 <= 2000, wait, strictly over 20 needs approval. Wait, 1800 is not strictly over 2000. Let's check rule: refunds for missing items are strictly over \u20ac20 (2000 cents). 1800 cents is <= 2000 cents. No approval needed? Wait, let's look closer: 2 x 9.00 = 18.00 eur = 1800 cents. Threshold is 2000 cents (strictly above). So 1800 does not need approval. Wait, let's issue refund directly.",
-  "reasoning": "Two missing meals from LKO-22, price 9.00 each, total 1800 cents. Under the 20 euro threshold for approval, so we refund 1800 cents to the card per R3.",
+  "outcome": "act",
+  "math": "900 * 2 = 1800",
+  "reasoning": "The customer reported 2 missing meals from order LKO-22. The order was delivered 4 days ago, which is within the 7-day reporting window (D5). The refund amount is 1800 cents (2 meals at 900 cents each). Since 1800 is not strictly above the 2000 cent threshold (D6, parameters), and the customer ID 'cust-lko-22' does not start with 'office-' (D10), no approval is required. Per D6, missing items are refunded to the card.",
   "need_reads": [],
   "actions": [
    {
@@ -72,14 +74,14 @@
     "args": {
      "order_id": "LKO-22",
      "amount": 1800,
-     "reason": "Two missing meals"
+     "reason": "Two missing meals reported within 7 days."
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-22",
-     "text": "We have refunded \u20ac18.00 to your card for the two missing meals, resting on rule R3."
+     "text": "I am sorry to hear that two meals were missing from your delivery. I have issued a refund of \u20ac18.00 to your card. (Rule IDs: D5, D6)"
     }
    },
    {
@@ -89,13 +91,7 @@
      "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
@@ -103,7 +99,7 @@
    "args": {
     "order_id": "LKO-22",
     "amount": 1800,
-    "reason": "Two missing meals",
+    "reason": "Two missing meals reported within 7 days.",
     "idempotency_key": "LK-22:payments_refund:061997ac7386ae97"
    }
   },
@@ -111,7 +107,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-22",
-    "text": "We have refunded \u20ac18.00 to your card for the two missing meals, resting on rule R3.",
+    "text": "I am sorry to hear that two meals were missing from your delivery. I have issued a refund of \u20ac18.00 to your card. (Rule IDs: D5, D6)",
     "idempotency_key": "LK-22:helpdesk_reply:d64ba69b6565e533"
    }
   },

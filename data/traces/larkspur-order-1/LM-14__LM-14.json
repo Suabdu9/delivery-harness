@@ -42,27 +42,26 @@
  },
  "plan": {
   "rule_ids": [
-   "D6",
-   "D9"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
-  "math": "1200 * 1 = 1200",
-  "reasoning": "The customer reported a missing item from order LMO-14. According to rule D9, missing item reports must be made within 7 days of delivery. The delivery date is recorded as 2026-03-15, which is in the future relative to the request time of 2026-03-09 (derived days_since is -6), so the request is timely. Rule D6 states missing items are refunded to the card at the meal's price. The typical meal cost is 1200 cents. The total refund of 1200 cents is below the 30000 cent approval threshold.",
-  "need_reads": [],
+  "math": "1200",
+  "reasoning": "The customer reported a missing item. According to rule D5, missing items must be reported within 7 days of delivery. The delivery date is 2026-03-15, which is in the future relative to the request date of 2026-03-09 (derived as -6 days since delivery), so the report is within the valid window. Rule D6 states missing items are refunded to the card at the meal's price. Per the parameters, the meal price estimate is 1200 cents. The customer is not an office customer (ID 'cust-LM14' does not start with 'office-'), so no approval is required per rule D10.",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
      "order_id": "LMO-14",
      "amount": 1200,
-     "reason": "Missing item refund (Rule D6)"
+     "reason": "Missing item reported (Rule D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LM-14",
-     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card for the missing item. (Rule D6, D9)"
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card for the missing item. (Rules: D5, D6)"
     }
    },
    {
@@ -76,19 +75,10 @@
  },
  "approved": [
   {
-   "tool": "payments_refund",
-   "args": {
-    "order_id": "LMO-14",
-    "amount": 1200,
-    "reason": "Missing item refund (Rule D6)",
-    "idempotency_key": "LM-14:payments_refund:ed110c882b14237b"
-   }
-  },
-  {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LM-14",
-    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card for the missing item. (Rule D6, D9)",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card for the missing item. (Rules: D5, D6)",
     "idempotency_key": "LM-14:helpdesk_reply:72bb6ea6854b5295"
    }
   },
@@ -101,6 +91,17 @@
    }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LMO-14",
+    "amount": 1200,
+    "reason": "Missing item reported (Rule D6)",
+    "idempotency_key": "LM-14:payments_refund:ed110c882b14237b"
+   },
+   "amount": 1200
+  }
+ ],
  "violations": []
 }

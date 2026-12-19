@@ -45,19 +45,18 @@
    "id": "LMS-11",
    "status": "active"
   },
-  "helpdesk_search({\"query\": \"cust-LM11\"})": [
-   "LM-11"
-  ]
+  "policy_read({\"page_id\": \"menu\"})": {
+   "_error": "page_unknown"
+  }
  },
  "plan": {
   "rule_ids": [
    "D2",
-   "D11"
+   "D9"
   ],
   "outcome": "act",
-  "math": "Request time: 2026-03-09T08:52:30Z. Delivery day: Thursday. Cutoff: Tuesday 18:00 Irish time. Current time is before the cutoff for the upcoming Thursday box.",
-  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LMS-11) delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, March 9th, the request is before the cutoff. The subscription record shows no allergens, so rule D11 is satisfied. I will perform the swap to the veggie option.",
-  "need_reads": [],
+  "math": "2026-03-09T08:52:30Z is before the Thursday delivery cutoff of Tuesday 18:00 (2026-03-10T18:00).",
+  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LMS-11) is for Thursday deliveries. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday (2026-03-09), the request is within the cutoff. The subscription record shows no allergens, so rule D9 (allergen restriction) is satisfied. I will perform the swap to the 'veggie option' as requested.",
   "actions": [
    {
     "tool": "subscription_swap",
@@ -70,7 +69,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LM-11",
-     "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D11)."
+     "text": "I have successfully swapped your curry for the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (Rule D2). Our records show no allergen restrictions for your subscription (Rule D9)."
     }
    },
    {
@@ -95,7 +94,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LM-11",
-    "text": "I have successfully swapped your meal to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D11).",
+    "text": "I have successfully swapped your curry for the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (Rule D2). Our records show no allergen restrictions for your subscription (Rule D9).",
     "idempotency_key": "LM-11:helpdesk_reply:367bd25c4a18ea8e"
    }
   },

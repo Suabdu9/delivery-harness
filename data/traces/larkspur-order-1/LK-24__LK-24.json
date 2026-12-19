@@ -60,27 +60,26 @@
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R3"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
-  "math": "1250",
-  "reasoning": "The customer reported a missing meal (12.50 EUR / 1250 cents) for order LKO-24, delivered 4 days ago (within the 7-day limit). Under rules D2 and R3, missing items are refunded to the card. The amount is 12.50 EUR, which is not strictly above the 20 EUR approval threshold, so no approval is needed.",
-  "need_reads": [],
+  "math": "1250 <= 2000",
+  "reasoning": "The customer reported a missing meal from order LKO-24. The report was made 4 days after delivery, which is within the 7-day limit (D5). The refund amount is 1250 cents (\u20ac12.50), which is below the \u20ac20.00 (2000 cents) threshold for Aoife's approval (D6). The customer is not an office customer (D10). Therefore, the refund can be processed immediately to the card.",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
      "order_id": "LKO-24",
      "amount": 1250,
-     "reason": "Missing meal"
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-24",
-     "text": "We have refunded 12.50 to your card for the missing meal in order LKO-24. This decision rests on rules D2 and R3."
+     "text": "I am sorry to hear a meal was missing from your delivery. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)"
     }
    },
    {
@@ -91,12 +90,7 @@
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
@@ -104,7 +98,7 @@
    "args": {
     "order_id": "LKO-24",
     "amount": 1250,
-    "reason": "Missing meal",
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
     "idempotency_key": "LK-24:payments_refund:3c9d29d283bd7216"
    }
   },
@@ -112,7 +106,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-24",
-    "text": "We have refunded 12.50 to your card for the missing meal in order LKO-24. This decision rests on rules D2 and R3.",
+    "text": "I am sorry to hear a meal was missing from your delivery. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)",
     "idempotency_key": "LK-24:helpdesk_reply:8d2a3bdd119d6c2e"
    }
   },

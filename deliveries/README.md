@@ -2,7 +2,10 @@
 
 | scenario | run | composite | tier | deliveries |
 |---|---|---|---|---|
-| factory-contract-check | [01a28e09-4852-7531-b2ce-0f8ae7e5a1fc](factory-contract-check/01a28e09-4852-7531-b2ce-0f8ae7e5a1fc.md) | None | None | 0 |
+| larkspur-pantry | [01a28ee1-ac8a-7767-86f1-b19c281a312d](larkspur-pantry/01a28ee1-ac8a-7767-86f1-b19c281a312d.md) | None | None | 307 |
+| factory-contract-check | [01a28ec3-baed-73f2-95c6-7e2f749d6a2e](factory-contract-check/01a28ec3-baed-73f2-95c6-7e2f749d6a2e.md) | 0 | non_existent | 0 |
+| factory-contract-check | [01a28e19-435d-72a8-afc1-c05fdbfbc82c](factory-contract-check/01a28e19-435d-72a8-afc1-c05fdbfbc82c.md) | 0 | non_existent | 0 |
+| factory-contract-check | [01a28e09-4852-7531-b2ce-0f8ae7e5a1fc](factory-contract-check/01a28e09-4852-7531-b2ce-0f8ae7e5a1fc.md) | 0 | non_existent | 0 |
 | larkspur-pantry | [01a28dfc-eb5c-73df-bb8f-af810bff9d4a](larkspur-pantry/01a28dfc-eb5c-73df-bb8f-af810bff9d4a.md) | 0 | non_existent | 0 |
 | factory-contract-check | [01a28df8-4db2-70b2-89d4-8b3011d4091d](factory-contract-check/01a28df8-4db2-70b2-89d4-8b3011d4091d.md) | 81 | above_average | 3 |
 | larkspur-pantry | [01a28a8d-3d4d-730c-a36b-c2a56f9d482f](larkspur-pantry/01a28a8d-3d4d-730c-a36b-c2a56f9d482f.md) | 0 | non_existent | 0 |

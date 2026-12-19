@@ -1,0 +1,113 @@
+{
+ "subject": "LR-168",
+ "request_id": "LR-168",
+ "virtual_now": "2026-03-11T17:37:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-168",
+   "ticket_id": "LR-168"
+  },
+  "orders_get(order_id=LRO-168)": {
+   "customer": "cust-LR168",
+   "delivered_at": "2026-03-01T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8316,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-168)": {
+   "credited": 0,
+   "order_id": "LRO-168",
+   "paid": 8316,
+   "refunded": 0,
+   "remaining": 8316
+  },
+  "helpdesk_get_ticket(ticket_id=LR-168)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LR168",
+    "kind": "skip",
+    "order_id": "LRO-168",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-168"
+  },
+  "orders_search(customer=cust-LR168)": [
+   "LRO-168"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-168\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-168",
+   "status": "active"
+  },
+  "orders_search({\"customer\": \"cust-LR168\"})": [
+   "LRO-168"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "Request time 2026-03-11T17:37:00Z is after the Thursday cutoff for next week (2026-03-10T12:00:00Z).",
+  "reasoning": "The customer requested to skip next week's box. The delivery day for subscription LRS-168 is Thursday. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. Since the request was made on Wednesday, March 11th, the cutoff for the immediate next Thursday (March 12th) has passed, and the cutoff for the following Thursday (March 19th) has also passed. Per rule D4, the skip will be applied to the following available week.",
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-168",
+     "week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-168",
+     "text": "I have processed a skip for your subscription LRS-168. Please note that because the cutoff for Thursday deliveries is Tuesday at 12:00 (D2), this change applies to the following week (D4)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-168",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-168",
+    "week": "2026-W12",
+    "idempotency_key": "LR-168:subscription_skip:67239c650800e78b"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-168",
+    "text": "I have processed a skip for your subscription LRS-168. Please note that because the cutoff for Thursday deliveries is Tuesday at 12:00 (D2), this change applies to the following week (D4).",
+    "idempotency_key": "LR-168:helpdesk_reply:8284db4b8a41f7d6"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-168",
+    "status": "solved",
+    "idempotency_key": "LR-168:helpdesk_set_status:b598b02dafe13fcf"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

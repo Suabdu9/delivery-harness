@@ -42,49 +42,42 @@
  },
  "plan": {
   "rule_ids": [
-   "D2"
+   "D5"
   ],
   "outcome": "decline",
-  "math": "delivered_at is 2026-03-03, today is 2026-03-11, days since delivery = 8",
-  "reasoning": "The customer is outside the 7-day window to report missing or damaged items (delivered 8 days ago, limit is 7 days under rule D2).",
-  "need_reads": [],
+  "math": "2026-03-11 - 2026-03-03 = 8 days",
+  "reasoning": "The customer reported a missing item 8 days after delivery. According to rule D5, missing or damaged items must be reported within 7 days to be eligible for a refund or credit.",
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LW-2",
-     "text": "Hello, we are sorry a meal was missing, but we can only process claims for missing or damaged items within 7 days of delivery as per policy D2. Since your box was delivered 8 days ago, we cannot issue a refund."
+     "text": "I'm sorry, but we are unable to process a refund for this missing item as it was reported 8 days after delivery. Per our policy (D5), missing items must be reported within 7 days of receipt."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LW-2"
+     "ticket_id": "LW-2",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LW-2",
-    "text": "Hello, we are sorry a meal was missing, but we can only process claims for missing or damaged items within 7 days of delivery as per policy D2. Since your box was delivered 8 days ago, we cannot issue a refund.",
+    "text": "I'm sorry, but we are unable to process a refund for this missing item as it was reported 8 days after delivery. Per our policy (D5), missing items must be reported within 7 days of receipt.",
     "idempotency_key": "LW-2:helpdesk_reply:a6030d2531a5b459"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LW-2",
+    "status": "solved",
     "idempotency_key": "LW-2:helpdesk_set_status:f0fe31e388302683"
    }
   }

@@ -45,17 +45,19 @@
    "id": "LMS-29",
    "status": "active"
   },
-  "helpdesk_search({\"query\": \"cust-LM29 subscription\"})": []
+  "policy_read({\"page_id\": \"menu\"})": {
+   "_error": "page_unknown"
+  }
  },
  "plan": {
   "rule_ids": [
    "D2",
    "D4",
-   "D11"
+   "D9"
   ],
   "outcome": "act",
-  "math": "Request time: 2026-03-09T10:27:00Z (Monday). Next Thursday delivery: 2026-03-12. Cutoff for Thursday 2026-03-12: Tuesday 2026-03-10 18:00. Current time is before cutoff.",
-  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LMS-29) delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, the request is before the cutoff for the upcoming Thursday (March 12th). The subscription record shows no allergens, so rule D11 is satisfied. I will perform the swap to the 'veggie option' as requested.",
+  "math": "Request time 2026-03-09T10:27:00Z is before the cutoff for Thursday 2026-03-12 (Tuesday 2026-03-10 18:00).",
+  "reasoning": "The customer wants to swap a meal for next week's Thursday delivery. The cutoff for Thursday boxes is Tuesday at 18:00 Irish time (D2). Since today is Monday, the change is within the cutoff for the upcoming delivery. I have checked the subscription (LMS-29) for allergens and found none listed, so the swap is safe to proceed (D9).",
   "need_reads": [],
   "actions": [
    {
@@ -69,7 +71,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LM-29",
-     "text": "I have updated your subscription LMS-29 to include the veggie option for your delivery this Thursday. This change was processed before the Tuesday 18:00 cutoff (Rules: D2, D4, D11)."
+     "text": "I have updated your subscription LMS-29 to include the veggie option for your delivery this Thursday. This change was processed in accordance with our cutoff rules (D2, D4) and allergen safety policies (D9)."
     }
    },
    {
@@ -79,7 +81,8 @@
      "status": "solved"
     }
    }
-  ]
+  ],
+  "needs_approval": false
  },
  "approved": [
   {
@@ -94,7 +97,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LM-29",
-    "text": "I have updated your subscription LMS-29 to include the veggie option for your delivery this Thursday. This change was processed before the Tuesday 18:00 cutoff (Rules: D2, D4, D11).",
+    "text": "I have updated your subscription LMS-29 to include the veggie option for your delivery this Thursday. This change was processed in accordance with our cutoff rules (D2, D4) and allergen safety policies (D9).",
     "idempotency_key": "LM-29:helpdesk_reply:c8da2475b6b9609a"
    }
   },

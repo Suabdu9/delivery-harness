@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28ee1-ac8a-7767-86f1-b19c281a312d:again-LK-18",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "2.0.0",
+  "status": "handled",
+  "summary": "handed to a person: a write failed: payments_refund: unhandled errors in a TaskGroup (1 sub-exception)",
+  "payload": {
+    "order_id": "LKO-18",
+    "ticket_id": "LK-18"
+  },
+  "result": {
+    "request_id": "again-LK-18",
+    "status": "handled",
+    "served_by_version": "2.0.0",
+    "summary": "handed to a person: a write failed: payments_refund: unhandled errors in a TaskGroup (1 sub-exception)"
+  },
+  "created_at": 1797696095.726297
+}

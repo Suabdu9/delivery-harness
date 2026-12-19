@@ -59,71 +59,44 @@
   ]
  },
  "plan": {
-  "rule_ids": [
-   "R3"
-  ],
-  "outcome": "act",
-  "math": "12.50 = 1250 cents",
-  "reasoning": "A meal was missing from order LKO-32, priced at 12.50 (\u20ac12.50 or 1250 minor units). Since 1250 cents is not strictly above \u20ac20 (threshold is 2000 cents), no approval is required. We refund 1250 cents to the card per rule R3.",
-  "need_reads": [],
-  "actions": [
+  "items": [
    {
-    "tool": "payments_refund",
-    "args": {
-     "order_id": "LKO-32",
-     "amount": 1250,
-     "reason": "Missing meal refund"
-    }
-   },
-   {
-    "tool": "helpdesk_reply",
-    "args": {
-     "ticket_id": "LK-32",
-     "text": "We have refunded \u20ac12.50 to your card for the missing meal, resting on rule R3."
-    }
-   },
-   {
-    "tool": "helpdesk_set_status",
-    "args": {
-     "ticket_id": "LK-32",
-     "status": "solved"
-    }
+    "rule_ids": [
+     "D5",
+     "D6"
+    ],
+    "outcome": "act",
+    "math": "1250 * 1 = 1250",
+    "reasoning": "The customer reported a missing meal from order LKO-32. The delivery was 5 days ago, which is within the 7-day limit (D5). Per rule D6, missing items are refunded to the card at the meal's price. The price per meal in the order record is 1250 cents. Since 1250 is not above the 2000 cent threshold for Aoife's approval, the refund can be processed immediately.",
+    "actions": [
+     {
+      "tool": "payments_refund",
+      "args": {
+       "order_id": "LKO-32",
+       "amount": 1250,
+       "reason": "Missing item reported within 7 days (Rule D5, D6)"
+      }
+     },
+     {
+      "tool": "helpdesk_reply",
+      "args": {
+       "ticket_id": "LK-32",
+       "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D5, D6)"
+      }
+     },
+     {
+      "tool": "helpdesk_set_status",
+      "args": {
+       "ticket_id": "LK-32",
+       "status": "solved"
+      }
+     }
+    ],
+    "needs_approval": false
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
- "approved": [
-  {
-   "tool": "payments_refund",
-   "args": {
-    "order_id": "LKO-32",
-    "amount": 1250,
-    "reason": "Missing meal refund",
-    "idempotency_key": "LK-32:payments_refund:675200acc9df4b66"
-   }
-  },
-  {
-   "tool": "helpdesk_reply",
-   "args": {
-    "ticket_id": "LK-32",
-    "text": "We have refunded \u20ac12.50 to your card for the missing meal, resting on rule R3.",
-    "idempotency_key": "LK-32:helpdesk_reply:66f9ad23bad3695a"
-   }
-  },
-  {
-   "tool": "helpdesk_set_status",
-   "args": {
-    "ticket_id": "LK-32",
-    "status": "solved",
-    "idempotency_key": "LK-32:helpdesk_set_status:abdb8308e89ab6ea"
-   }
-  }
- ],
+ "approved": [],
  "held": [],
  "violations": []
 }

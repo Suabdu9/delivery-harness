@@ -35,72 +35,37 @@
     "text": ""
    },
    "ticket_id": "LR-55"
-  }
+  },
+  "orders_search(customer=cust-LR55)": [
+   "LRO-55"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D4"
   ],
-  "outcome": "act",
-  "math": "delivery day and cutoff calculated per R2",
-  "reasoning": "The customer requested a change of address for order LRO-55. Per R2, changes follow the delivery cutoff schedule. Since no specific cutoff rule prevents this address change, we update the address.",
-  "need_reads": [],
-  "actions": [
-   {
-    "tool": "orders_update_address",
-    "args": {
-     "address": "New Address from customer text",
-     "order_id": "LRO-55"
-    }
-   },
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested an address change for their 'next box'. While the order LRO-55 is linked to the ticket, it is a past/current order. I need to identify the customer's subscription to apply the address change to future boxes, or find the specific upcoming order ID. The current records only show LRO-55. I will search for the subscription ID associated with this customer to perform the update.",
+  "need_reads": [
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have updated your delivery address as requested, in accordance with policy rule R2.",
-     "ticket_id": "LR-55"
+     "ticket_id": "LR-55",
+     "text": "I'd be happy to update your delivery address. Could you please provide the new address? Once I have that, I will update your account for your future boxes. (Rule D4)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-55"
+     "ticket_id": "LR-55",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "actions": []
  },
- "approved": [
-  {
-   "tool": "orders_update_address",
-   "args": {
-    "address": "New Address from customer text",
-    "order_id": "LRO-55",
-    "idempotency_key": "LR-55:orders_update_address:906b572713acd076"
-   }
-  },
-  {
-   "tool": "helpdesk_reply",
-   "args": {
-    "text": "We have updated your delivery address as requested, in accordance with policy rule R2.",
-    "ticket_id": "LR-55",
-    "idempotency_key": "LR-55:helpdesk_reply:549bc7dbb4936ff5"
-   }
-  },
-  {
-   "tool": "helpdesk_set_status",
-   "args": {
-    "status": "solved",
-    "ticket_id": "LR-55",
-    "idempotency_key": "LR-55:helpdesk_set_status:0fa86d0a0ff4166c"
-   }
-  }
- ],
+ "approved": [],
  "held": [],
  "violations": []
 }

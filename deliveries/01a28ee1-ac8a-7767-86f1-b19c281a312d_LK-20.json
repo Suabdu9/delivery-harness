@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28ee1-ac8a-7767-86f1-b19c281a312d:LK-20",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "deferred",
+  "summary": "wait_for_approval [D2,R3]: approval LK-20:teamchat_request_approval:f676f0d5580ef6e6 requested for payments_issue_credit 800, payments_refund 800; helpdesk_reply; helpdesk_set_status (same request seen before; same answer)",
+  "payload": {
+    "order_id": "LKO-20",
+    "ticket_id": "LK-20"
+  },
+  "result": {
+    "request_id": "LK-20",
+    "status": "deferred",
+    "served_by_version": "1.0.0",
+    "summary": "wait_for_approval [D2,R3]: approval LK-20:teamchat_request_approval:f676f0d5580ef6e6 requested for payments_issue_credit 800, payments_refund 800; helpdesk_reply; helpdesk_set_status (same request seen before; same answer)"
+  },
+  "created_at": 1797693988.3972986
+}

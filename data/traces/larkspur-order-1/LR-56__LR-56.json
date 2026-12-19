@@ -35,53 +35,49 @@
     "text": ""
    },
    "ticket_id": "LR-56"
-  }
+  },
+  "orders_search(customer=cust-LR56)": [
+   "LRO-56"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "D2"
+   "D5"
   ],
   "outcome": "decline",
-  "math": "delivered_at = 2026-03-01, today = 2026-03-10, days since = 9",
-  "reasoning": "The customer reported a missing item 9 days after delivery. Rule D2 requires contacting us within 7 days for refunds of missing or damaged items.",
-  "need_reads": [],
+  "math": "2026-03-10 - 2026-03-01 = 9 days",
+  "reasoning": "The customer is reporting a missing item 9 days after delivery. According to rule D5, missing or damaged items must be reported within 7 days to be eligible for a refund or credit.",
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-56",
-     "text": "Hello, we cannot process this refund request because it was submitted more than 7 days after delivery, per policy D2."
+     "text": "I'm sorry, but we are unable to process a refund for this missing item. Per our policy (D5), missing items must be reported within 7 days of delivery. As this order was delivered 9 days ago, it falls outside that window."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-56"
+     "ticket_id": "LR-56",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-56",
-    "text": "Hello, we cannot process this refund request because it was submitted more than 7 days after delivery, per policy D2.",
+    "text": "I'm sorry, but we are unable to process a refund for this missing item. Per our policy (D5), missing items must be reported within 7 days of delivery. As this order was delivered 9 days ago, it falls outside that window.",
     "idempotency_key": "LR-56:helpdesk_reply:ff71cc6b5ee5f556"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-56",
+    "status": "solved",
     "idempotency_key": "LR-56:helpdesk_set_status:d11ece29ce0cd576"
    }
   }

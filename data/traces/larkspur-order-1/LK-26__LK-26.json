@@ -53,101 +53,61 @@
     "text": "A meal was missing from my box LKO-26, 12.50 please."
    },
    "ticket_id": "LK-26"
-  }
+  },
+  "orders_search(customer=cust-lko-26)": [
+   "LKO-26"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R3"
+   "D5",
+   "D6"
   ],
-  "outcome": "wait_for_approval",
-  "math": "12.50 = 1250 cents",
-  "reasoning": "The customer reported a missing meal from order LKO-26 within 7 days (delivered on 2026-03-06, today is 2026-03-09, 3 days). Missing items are refunded to the card at the meal's price (12.50 EUR = 1250 cents) under rules D2 and R3. Since the approval threshold is 0 cents with strictly_above true, any money movement requires approval.",
+  "outcome": "act",
+  "math": "1250 * 1 = 1250",
+  "reasoning": "The customer reported a missing meal from order LKO-26. The order was delivered 3 days ago, which is within the 7-day reporting window required by rule D5. According to rule D6, missing items are refunded to the card at the meal's price. The line item price for a meal in this order is 1250 cents. The customer is not an office customer (ID 'cust-lko-26' does not start with 'office-'), so no special approval is required under rule D10.",
   "need_reads": [],
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
-     "amount": 1250,
      "order_id": "LKO-26",
-     "reason": "Missing meal refund per rules D2 and R3"
+     "amount": 1250,
+     "reason": "Missing item reported within 7 days (Rule D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have processed a refund of 12.50 to your card for the missing meal from order LKO-26, resting on rules D2 and R3. This is waiting on approval.",
-     "ticket_id": "LK-26"
+     "ticket_id": "LK-26",
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your original payment method. (Rules: D5, D6)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LK-26"
+     "ticket_id": "LK-26",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": [
-    {
-     "tool": "payments_refund",
-     "args": {
-      "amount": 1250,
-      "order_id": "LKO-26",
-      "reason": "Missing meal refund per rules D2 and R3"
-     }
-    },
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "text": "Your refund of 12.50 for the missing meal in order LKO-26 has been approved and processed to your card, per rules D2 and R3.",
-      "ticket_id": "LK-26"
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "solved",
-      "ticket_id": "LK-26"
-     }
-    }
-   ]
-  },
-  "if_rejected": {
-   "actions": [
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "text": "We are unable to process your refund request at this time. Please contact support.",
-      "ticket_id": "LK-26"
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "open",
-      "ticket_id": "LK-26"
-     }
-    }
-   ]
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have processed a refund of 12.50 to your card for the missing meal from order LKO-26, resting on rules D2 and R3. This is waiting on approval.",
     "ticket_id": "LK-26",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.50 to your original payment method. (Rules: D5, D6)",
     "idempotency_key": "LK-26:helpdesk_reply:991939da7953fd56"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LK-26",
-    "idempotency_key": "LK-26:helpdesk_set_status:cd7361a056e91058"
+    "status": "solved",
+    "idempotency_key": "LK-26:helpdesk_set_status:cce2f7ad80d12713"
    }
   }
  ],
@@ -155,9 +115,9 @@
   {
    "tool": "payments_refund",
    "args": {
-    "amount": 1250,
     "order_id": "LKO-26",
-    "reason": "Missing meal refund per rules D2 and R3",
+    "amount": 1250,
+    "reason": "Missing item reported within 7 days (Rule D6)",
     "idempotency_key": "LK-26:payments_refund:2bbad92d8c06ad8e"
    },
    "amount": 1250

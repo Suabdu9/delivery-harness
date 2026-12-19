@@ -35,54 +35,56 @@
     "text": ""
    },
    "ticket_id": "LR-43"
-  }
+  },
+  "orders_search(customer=cust-LR43)": [
+   "LRO-43"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D1",
+   "D2",
+   "D3",
+   "D4"
   ],
-  "outcome": "act",
+  "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested a change of address for order LRO-43. According to rule R2, address changes follow the packing cutoffs and must be processed, or applied appropriately.",
+  "reasoning": "The customer is requesting an address change for their 'next box'. While the order LRO-43 is linked to the ticket, it is scheduled for delivery on 2026-03-16. To determine if the change can apply to this specific order or the one following it, I need the new address and to check the delivery day of the week to apply the correct cutoff rule (D1, D2, or D3). Currently, the address is missing from the data.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-43",
-     "text": "We have updated your address as requested, resting on rule R2."
+     "text": "Thank you for reaching out. To update your delivery details, please provide the new address. Please note that per our policy, changes must be made before the cutoff for your delivery day (D1, D2, D3); any changes requested after the cutoff will apply to the following week (D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-43"
+     "ticket_id": "LR-43",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-43",
-    "text": "We have updated your address as requested, resting on rule R2.",
+    "text": "Thank you for reaching out. To update your delivery details, please provide the new address. Please note that per our policy, changes must be made before the cutoff for your delivery day (D1, D2, D3); any changes requested after the cutoff will apply to the following week (D4).",
     "idempotency_key": "LR-43:helpdesk_reply:39b065ba3856aa92"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-43",
-    "idempotency_key": "LR-43:helpdesk_set_status:e907e9c07ebf9870"
+    "status": "pending",
+    "idempotency_key": "LR-43:helpdesk_set_status:14a50ee0ba8200c6"
    }
   }
  ],

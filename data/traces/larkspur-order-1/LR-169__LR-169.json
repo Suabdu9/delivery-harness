@@ -1,0 +1,96 @@
+{
+ "subject": "LR-169",
+ "request_id": "LR-169",
+ "virtual_now": "2026-03-11T17:58:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-169",
+   "ticket_id": "LR-169"
+  },
+  "orders_get(order_id=LRO-169)": {
+   "customer": "cust-LR169",
+   "delivered_at": "2026-03-02T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9053,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-169)": {
+   "credited": 0,
+   "order_id": "LRO-169",
+   "paid": 9053,
+   "refunded": 0,
+   "remaining": 9053
+  },
+  "helpdesk_get_ticket(ticket_id=LR-169)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LR169",
+    "kind": "address",
+    "order_id": "LRO-169",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-169"
+  },
+  "orders_search(customer=cust-LR169)": [
+   "LRO-169"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D10"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested an address change for their 'next box'. However, the specific address was not provided in the ticket text. According to the MOLD, I must ask the customer for missing information required by the rules before taking action. Additionally, once the address is provided, the timing of the request (Wednesday 17:58) relative to the cutoffs (D1, D2, D3) will determine which 'next box' the change applies to (D4).",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-169",
+     "text": "Thank you for reaching out. To update your delivery address for your next box, please provide the new address details. Please note that per our policy (D1, D2, D3, D4), changes made after the cutoff for a specific delivery day will apply to the following week's box."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-169",
+     "status": "pending"
+    }
+   }
+  ],
+  "after_approval": null,
+  "if_rejected": null,
+  "needs_approval": false,
+  "approval_channel": null
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-169",
+    "text": "Thank you for reaching out. To update your delivery address for your next box, please provide the new address details. Please note that per our policy (D1, D2, D3, D4), changes made after the cutoff for a specific delivery day will apply to the following week's box.",
+    "idempotency_key": "LR-169:helpdesk_reply:f409660a3f8ec62c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-169",
+    "status": "pending",
+    "idempotency_key": "LR-169:helpdesk_set_status:b673f9183d981e7f"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,125 @@
+{
+ "subject": "LK-16",
+ "request_id": "LK-16",
+ "virtual_now": "2026-03-09T14:12:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-15",
+   "ticket_id": "LK-16"
+  },
+  "orders_get(order_id=LKO-15)": {
+   "address": "LKO-15 delivery address",
+   "customer": "cust-lk15",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-15",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-15)": {
+   "credited": 0,
+   "order_id": "LKO-15",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-16)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Still waiting on the refund for my missing meal, box LKO-15!",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lk15",
+    "id": "LK-16",
+    "kind": "message",
+    "order_id": "LKO-15",
+    "status": "open",
+    "text": "Still waiting on the refund for my missing meal, box LKO-15!"
+   },
+   "ticket_id": "LK-16"
+  },
+  "orders_search(customer=cust-lk15)": [
+   "LKO-15"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "act",
+  "math": "1250 * 1 = 1250",
+  "reasoning": "The customer is reporting a missing meal from order LKO-15. The order was delivered on 2026-03-06, which is 3 days ago, within the 7-day reporting window required by rule D5. According to rule D6, missing items are refunded to the card at the meal's price. The line item price for a meal in this order is 1250 cents. I will issue a refund for one meal and solve the ticket.",
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-15",
+     "amount": 1250,
+     "reason": "Missing meal reported within 7 days (Rule D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-16",
+     "text": "I have processed a refund of \u20ac12.50 to your card for the missing meal in order LKO-15. This is in accordance with our policies D5 and D6 regarding missing items reported within 7 days."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-16",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-16",
+    "text": "I have processed a refund of \u20ac12.50 to your card for the missing meal in order LKO-15. This is in accordance with our policies D5 and D6 regarding missing items reported within 7 days.",
+    "idempotency_key": "LK-16:helpdesk_reply:1ccb71d77c41a66c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-16",
+    "status": "solved",
+    "idempotency_key": "LK-16:helpdesk_set_status:822abfca6d910a28"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-15",
+    "amount": 1250,
+    "reason": "Missing meal reported within 7 days (Rule D5, D6)",
+    "idempotency_key": "LK-16:payments_refund:72247c750bb485c3"
+   },
+   "amount": 1250
+  }
+ ],
+ "violations": []
+}

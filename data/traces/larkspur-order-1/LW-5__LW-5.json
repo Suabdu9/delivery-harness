@@ -1,0 +1,116 @@
+{
+ "subject": "LW-5",
+ "request_id": "LW-5",
+ "virtual_now": "2026-03-11T15:21:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LWO-5",
+   "ticket_id": "LW-5"
+  },
+  "orders_get(order_id=LWO-5)": {
+   "customer": "cust-LW5",
+   "delivered_at": "2026-03-06T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5185,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LWO-5)": {
+   "credited": 0,
+   "order_id": "LWO-5",
+   "paid": 5185,
+   "refunded": 0,
+   "remaining": 5185
+  },
+  "helpdesk_get_ticket(ticket_id=LW-5)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LW5",
+    "kind": "swap",
+    "order_id": "LWO-5",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LW-5"
+  },
+  "orders_search(customer=cust-LW5)": [
+   "LWO-5"
+  ],
+  "orders_search({\"customer\": \"cust-LW5\"})": [
+   "LWO-5"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LWS-5\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LWS-5",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LW5\"})": [
+   "LW-5"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4",
+   "D9"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer requested a meal swap for 'next week'. The current time is Wednesday, 2026-03-11. For Thursday deliveries, the cutoff is Tuesday 12:00 (D2). Since the cutoff for this week's Thursday (March 12) has passed, the change applies to the following week (March 19) per D4. The subscription record shows no allergens, so the swap is permitted under D9.",
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LWS-5",
+     "meal": "veggie option"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LW-5",
+     "text": "I have updated your subscription LWS-5 to the veggie option for your delivery on March 19th. As the cutoff for this Thursday's box was Tuesday at 12:00 (D2), this change applies to the following week (D4). We have confirmed no allergens are present in your profile for this swap (D9)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LW-5",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LWS-5",
+    "meal": "veggie option",
+    "idempotency_key": "LW-5:subscription_swap:c81d7a0783718849"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LW-5",
+    "text": "I have updated your subscription LWS-5 to the veggie option for your delivery on March 19th. As the cutoff for this Thursday's box was Tuesday at 12:00 (D2), this change applies to the following week (D4). We have confirmed no allergens are present in your profile for this swap (D9).",
+    "idempotency_key": "LW-5:helpdesk_reply:def0bc1af59d7440"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LW-5",
+    "status": "solved",
+    "idempotency_key": "LW-5:helpdesk_set_status:0f165f5d305d580c"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

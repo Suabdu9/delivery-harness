@@ -48,64 +48,61 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4",
+   "D9"
   ],
   "outcome": "act",
-  "math": "",
-  "reasoning": "The customer wants to swap a meal for next week's Thursday box. The delivery day is Thursday, and under rule R2 (updated by changes in force), Thursday's packing cutoff is Tuesday 12:00. The request is made on Wednesday 2026-03-11T13:04:00Z, which is after the cutoff. Therefore, the change applies to the following week. We will find the subscription id using pattern (LRS-155) and swap the meal or apply it appropriately, but wait, let's check subscription_swap. The subscription id is LRS-155. Let's swap the meal for the subscription.",
+  "math": "Request time 2026-03-11T13:04:00Z is after the Thursday cutoff (Tuesday 12:00).",
+  "reasoning": "The customer wants to swap a meal for 'next week'. The current order (LRO-155) is for Thursday, March 12th (implied by delivery day 'thu' and the request date). Since the cutoff for Thursday boxes is Tuesday at 12:00 (Rule D2), and it is now Wednesday, any change applies to the following week's delivery (Rule D4). There are no allergens listed on the subscription (Rule D9), so the swap is safe to perform.",
   "need_reads": [],
   "actions": [
    {
     "tool": "subscription_swap",
     "args": {
-     "meal": "veggie option",
-     "subscription_id": "LRS-155"
+     "subscription_id": "LRS-155",
+     "meal": "veggie option"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "Hello, we have updated your subscription meal to the veggie option. Since this was requested after Tuesday 12:00 for Thursday's delivery, it will apply to the following week per rule R2.",
-     "ticket_id": "LR-155"
+     "ticket_id": "LR-155",
+     "text": "I have updated your subscription to the veggie option for your delivery next week. Because the cutoff for this Thursday's box was Tuesday at 12:00 (Rule D2), this change will take effect starting with your box next week (Rule D4). No allergens were found on your account that would prevent this swap (Rule D9)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-155"
+     "ticket_id": "LR-155",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "subscription_swap",
    "args": {
-    "meal": "veggie option",
     "subscription_id": "LRS-155",
+    "meal": "veggie option",
     "idempotency_key": "LR-155:subscription_swap:2916b3c9e07a3030"
    }
   },
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "Hello, we have updated your subscription meal to the veggie option. Since this was requested after Tuesday 12:00 for Thursday's delivery, it will apply to the following week per rule R2.",
     "ticket_id": "LR-155",
+    "text": "I have updated your subscription to the veggie option for your delivery next week. Because the cutoff for this Thursday's box was Tuesday at 12:00 (Rule D2), this change will take effect starting with your box next week (Rule D4). No allergens were found on your account that would prevent this swap (Rule D9).",
     "idempotency_key": "LR-155:helpdesk_reply:5e65f15ac67622fd"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-155",
+    "status": "solved",
     "idempotency_key": "LR-155:helpdesk_set_status:58ae397a799a17ca"
    }
   }

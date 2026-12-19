@@ -35,53 +35,50 @@
     "text": ""
    },
    "ticket_id": "LR-61"
-  }
+  },
+  "orders_search(customer=cust-LR61)": [
+   "LRO-61"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D4"
   ],
   "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested an address change for their next box, but did not provide the new address. Per the guidelines, we must ask the customer for the missing information before taking action.",
+  "reasoning": "The customer has requested an address change for their 'next box'. However, the request does not provide the new address. According to the MOLD, if information needed to fulfill a request is missing, I must ask the customer for it. Additionally, per rule D4, the customer should be informed that changes after the cutoff apply to the following week, though the specific delivery day for the next box is not yet identified in the records.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-61",
-     "text": "Could you please provide your new address so we can update it for your next box, in accordance with our change policy (Rule R2)?"
+     "text": "Thank you for reaching out. To update your delivery address, please provide the new address you would like us to use. Please note that per rule D4, any changes made after the cutoff for a specific delivery day will apply to the following week's box."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-61"
+     "ticket_id": "LR-61",
+     "status": "pending"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-61",
-    "text": "Could you please provide your new address so we can update it for your next box, in accordance with our change policy (Rule R2)?",
+    "text": "Thank you for reaching out. To update your delivery address, please provide the new address you would like us to use. Please note that per rule D4, any changes made after the cutoff for a specific delivery day will apply to the following week's box.",
     "idempotency_key": "LR-61:helpdesk_reply:7047f506ff6683e0"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-61",
+    "status": "pending",
     "idempotency_key": "LR-61:helpdesk_set_status:4bf817d9f27aaa21"
    }
   }

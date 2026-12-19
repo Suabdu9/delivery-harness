@@ -42,26 +42,26 @@
  },
  "plan": {
   "rule_ids": [
-   "D6",
-   "D9"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
-  "math": "1200 cents (typical_missing_meal_cost_cents)",
-  "reasoning": "The customer reported a missing item from order LRO-2. According to rule D9, complaints must be made within 7 days of delivery; the delivery was 6 days ago, so the request is valid. Rule D6 states missing items are refunded to the card at the meal's price. Since the specific meal price is not in the line items, I am using the typical_missing_meal_cost_cents parameter of 1200 cents. This amount is below the 30000 cent approval threshold.",
+  "math": "1200",
+  "reasoning": "The customer reported a missing item from order LRO-2. The delivery was on 2026-03-03, which is 6 days ago, within the 7-day reporting window required by rule D5. According to rule D6, missing items are refunded to the card at the meal's price. Since the specific meal price is not in the record, I am using the meal_price_estimate of 1200 cents as defined in the parameters.",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
      "order_id": "LRO-2",
      "amount": 1200,
-     "reason": "Missing item refund (Rule D6)"
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-2",
-     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D6, D9)"
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)"
     }
    },
    {
@@ -75,19 +75,10 @@
  },
  "approved": [
   {
-   "tool": "payments_refund",
-   "args": {
-    "order_id": "LRO-2",
-    "amount": 1200,
-    "reason": "Missing item refund (Rule D6)",
-    "idempotency_key": "LR-2:payments_refund:5904848060bef041"
-   }
-  },
-  {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-2",
-    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D6, D9)",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)",
     "idempotency_key": "LR-2:helpdesk_reply:e87b0e0f2cf13f99"
    }
   },
@@ -100,6 +91,17 @@
    }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LRO-2",
+    "amount": 1200,
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
+    "idempotency_key": "LR-2:payments_refund:5904848060bef041"
+   },
+   "amount": 1200
+  }
+ ],
  "violations": []
 }

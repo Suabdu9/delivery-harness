@@ -42,104 +42,61 @@
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R3"
+   "D5",
+   "D6"
   ],
-  "outcome": "wait_for_approval",
-  "math": "Meal price missing: order LRO-116 total 59, but we need the specific meal price or assume the average/single item cost. Wait, let's check the order lines if we had them, or use the order total? The request says 'One meal was missing'. Let's look at the order total 5992. Assuming 4 meals in a box, 5992 / 4 = 1498, or if it's a single item, but let's check payments or order details. Wait, the order total is 5992. Let's find the exact meal price via need_reads or assume 5992? Wait, we don't have order lines. But wait, is the refund > 2000? 5992 is \u20ac59.92, definitely > \u20ac20.00. So it requires approval.",
-  "reasoning": "The customer reported a missing meal for order LRO-116, delivered 5 days ago (within 7 days per D2). Under R3 and D2, missing items are refunded to the card. Since the amount is over \u20ac20, it requires Aoife's approval in #accounts per the changes in force.",
-  "need_reads": [],
+  "outcome": "act",
+  "math": "1200 <= 2000",
+  "reasoning": "The customer reported a missing item from order LRO-116. The delivery was 5 days ago, which is within the 7-day limit (D5). Per rule D6 and the meal_price_estimate parameter, missing items are refunded to the card at the meal's price (\u20ac12.00 / 1200 cents). Since 1200 cents is not over the 2000 cent threshold, no approval from Aoife in #accounts is required.",
   "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LRO-116",
+     "amount": 1200,
+     "reason": "Missing item reported within 7 days (Rule D5, D6)"
+    }
+   },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-116",
-     "text": "Hello, we have received your request to refund the missing meal from order LRO-116. This is currently awaiting finance approval per our policy rules (R3, D2)."
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-116"
-    }
-   },
-   {
-    "tool": "teamchat_post",
-    "args": {
-     "channel": "accounts",
-     "text": "Approval needed: Refund for missing meal on order LRO-116 (over \u20ac20)."
+     "ticket_id": "LR-116",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": [
-    {
-     "tool": "payments_refund",
-     "args": {
-      "amount": 1498,
-      "order_id": "LRO-116",
-      "reason": "Missing meal refund"
-     }
-    },
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "ticket_id": "LR-116",
-      "text": "Your refund for the missing meal has been approved and processed to your card in accordance with rules D2 and R3."
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "solved",
-      "ticket_id": "LR-116"
-     }
-    }
-   ]
-  },
-  "if_rejected": {
-   "actions": [
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "ticket_id": "LR-116",
-      "text": "We are unable to process the refund for your missing meal at this time."
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "solved",
-      "ticket_id": "LR-116"
-     }
-    }
-   ]
-  }
+  ]
  },
  "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LRO-116",
+    "amount": 1200,
+    "reason": "Missing item reported within 7 days (Rule D5, D6)",
+    "idempotency_key": "LR-116:payments_refund:76e60786bb5b6eda"
+   }
+  },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-116",
-    "text": "Hello, we have received your request to refund the missing meal from order LRO-116. This is currently awaiting finance approval per our policy rules (R3, D2).",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)",
     "idempotency_key": "LR-116:helpdesk_reply:c90ab34abb6ea2fb"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-116",
-    "idempotency_key": "LR-116:helpdesk_set_status:5b89ddd4badfd93d"
-   }
-  },
-  {
-   "tool": "teamchat_post",
-   "args": {
-    "channel": "accounts",
-    "text": "Approval needed: Refund for missing meal on order LRO-116 (over \u20ac20).",
-    "idempotency_key": "LR-116:teamchat_post:2c482edc6aa9a18c"
+    "status": "solved",
+    "idempotency_key": "LR-116:helpdesk_set_status:655b4eaf9b9a13de"
    }
   }
  ],

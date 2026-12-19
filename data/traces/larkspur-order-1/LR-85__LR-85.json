@@ -38,53 +38,59 @@
   },
   "orders_search(customer=cust-LR85)": [
    "LRO-85"
-  ]
+  ],
+  "helpdesk_search({\"query\": \"cust-LR85\"})": [
+   "LR-85"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-85\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-85",
+   "status": "active"
+  }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested an address change but did not provide the new address. We must ask the customer for the missing information before we can update the address.",
+  "reasoning": "The customer is requesting an address change. According to rule D2, Thursday boxes close on Tuesday at 18:00 Irish time. The request was received on Tuesday, 2026-03-10 at 12:34:00Z, which is before the 18:00 cutoff for the current week's Thursday delivery. However, the ticket does not provide the new address. I must ask the customer for the address before the change can be processed.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-85",
-     "text": "Could you please provide your new address so we can update it for your next box? This rests on rule R2."
+     "text": "Thank you for reaching out. To update your delivery address for your upcoming Thursday box, please provide the new address. Per rules D2 and D4, as long as we receive this before 18:00 today, we can apply it to this week's delivery."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-85"
+     "ticket_id": "LR-85",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "after_approval": null,
+  "if_rejected": null
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-85",
-    "text": "Could you please provide your new address so we can update it for your next box? This rests on rule R2.",
+    "text": "Thank you for reaching out. To update your delivery address for your upcoming Thursday box, please provide the new address. Per rules D2 and D4, as long as we receive this before 18:00 today, we can apply it to this week's delivery.",
     "idempotency_key": "LR-85:helpdesk_reply:f9cb300a8a243a64"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-85",
+    "status": "pending",
     "idempotency_key": "LR-85:helpdesk_set_status:83b61205af91f76e"
    }
   }

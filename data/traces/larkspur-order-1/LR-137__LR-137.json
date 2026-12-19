@@ -48,64 +48,64 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4",
+   "D9"
   ],
   "outcome": "act",
-  "math": "",
-  "reasoning": "The customer requested a meal swap for next week on their Thursday delivery subscription (LRS-137). Since the request is made on Wednesday for next week, it complies with the packing cutoff rules.",
+  "math": "Request time: 2026-03-11T06:46:00Z. Thursday cutoff: Tuesday 12:00. 2026-03-11 is Wednesday, which is after the Tuesday 12:00 cutoff for the current week.",
+  "reasoning": "The customer wants to swap a meal for 'next week'. Since the request was made on Wednesday, March 11th, it is already past the Tuesday 12:00 cutoff (Rule D2) for the Thursday delivery of the current week. Therefore, per Rule D4, the change applies to the following week. The subscription record shows no allergens, so the swap is permitted under Rule D9.",
   "need_reads": [],
   "actions": [
    {
     "tool": "subscription_swap",
     "args": {
-     "meal": "veggie option",
-     "subscription_id": "LRS-137"
+     "subscription_id": "LRS-137",
+     "meal": "veggie option"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have updated your subscription to swap the meal for next week, as per rule R2.",
-     "ticket_id": "LR-137"
+     "ticket_id": "LR-137",
+     "text": "I have updated your subscription to the veggie option for your delivery next week. As we are past the Tuesday 12:00 cutoff for this week's Thursday box, this change will take effect starting with your next delivery. (Rules: D2, D4, D9)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-137"
+     "ticket_id": "LR-137",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "after_approval": null,
+  "if_rejected": null,
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
    "tool": "subscription_swap",
    "args": {
-    "meal": "veggie option",
     "subscription_id": "LRS-137",
+    "meal": "veggie option",
     "idempotency_key": "LR-137:subscription_swap:aaf6a1c8a7cdb698"
    }
   },
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have updated your subscription to swap the meal for next week, as per rule R2.",
     "ticket_id": "LR-137",
+    "text": "I have updated your subscription to the veggie option for your delivery next week. As we are past the Tuesday 12:00 cutoff for this week's Thursday box, this change will take effect starting with your next delivery. (Rules: D2, D4, D9)",
     "idempotency_key": "LR-137:helpdesk_reply:5c0da2c7bfd9ce66"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-137",
+    "status": "solved",
     "idempotency_key": "LR-137:helpdesk_set_status:7748caadda09128c"
    }
   }

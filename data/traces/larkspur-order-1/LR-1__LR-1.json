@@ -54,35 +54,33 @@
    "D2",
    "D4"
   ],
-  "outcome": "act",
-  "math": "Request time: 2026-03-09T07:10:00Z (Monday). Next Thursday delivery: 2026-03-12. Cutoff for Thursday 2026-03-12: Tuesday 2026-03-10 18:00. Current time is before cutoff.",
-  "reasoning": "The customer is requesting an address change for their next box. The subscription (LRS-1) is for Thursday deliveries. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday morning, the change is requested before the cutoff and can be applied to the upcoming delivery on March 12th.",
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested an address change. While I have the order LRO-1 and subscription LRS-1, the customer's text does not provide the new address. According to the MOLD, if information needed for a rule is missing, I must ask the customer for it. Additionally, per D2 and D4, since today is Monday, March 9th, the cutoff for the Thursday, March 12th box (Tuesday 18:00) has not yet passed, so the change can apply to this week once the address is provided.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-1",
-     "text": "I have updated the delivery address for your upcoming Thursday box. This change has been processed before the Tuesday 18:00 cutoff (D2, D4)."
+     "text": "Thank you for reaching out. To update your delivery address, please provide the new address you would like your boxes sent to. Per our policy (D2, D4), changes for Thursday deliveries must be finalized by Tuesday at 18:00 Irish time to apply to the current week."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
      "ticket_id": "LR-1",
-     "status": "solved"
+     "status": "pending"
     }
    }
-  ],
-  "after_approval": null,
-  "if_rejected": null
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-1",
-    "text": "I have updated the delivery address for your upcoming Thursday box. This change has been processed before the Tuesday 18:00 cutoff (D2, D4).",
+    "text": "Thank you for reaching out. To update your delivery address, please provide the new address you would like your boxes sent to. Per our policy (D2, D4), changes for Thursday deliveries must be finalized by Tuesday at 18:00 Irish time to apply to the current week.",
     "idempotency_key": "LR-1:helpdesk_reply:9863a3fd05b20dee"
    }
   },
@@ -90,8 +88,8 @@
    "tool": "helpdesk_set_status",
    "args": {
     "ticket_id": "LR-1",
-    "status": "solved",
-    "idempotency_key": "LR-1:helpdesk_set_status:264c679683af1bb9"
+    "status": "pending",
+    "idempotency_key": "LR-1:helpdesk_set_status:02d0eabbf1c7cf82"
    }
   }
  ],

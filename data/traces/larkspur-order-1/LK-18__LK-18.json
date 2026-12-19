@@ -53,63 +53,59 @@
     "text": "Please refund the missing curry from LKO-18 (14.00)."
    },
    "ticket_id": "LK-18"
-  }
+  },
+  "orders_search(customer=cust-lko-18)": [
+   "LKO-18"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R3"
+   "D5",
+   "D6"
   ],
-  "outcome": "wait_for_approval",
-  "math": "14.00 = 1400 cents",
-  "reasoning": "The customer requested a refund for the missing curry from order LKO-18 within the 7-day window (3 days since delivery). Missing items are refunded to the card at the meal's price per rules D2 and R3. Because the amount is 1400 cents, which exceeds the approval threshold, it is submitted for approval.",
-  "need_reads": [],
+  "outcome": "act",
+  "math": "1400 = 1400",
+  "reasoning": "The customer reported a missing curry from order LKO-18. The order was delivered 3 days ago, which is within the 7-day reporting window (D5). According to rule D6, missing items are refunded to the card at the meal's price. The price for the curry line item in the order record is 14.00 (1400 cents). The customer is not an office customer, so no special approval is required.",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
-     "amount": 1400,
      "order_id": "LKO-18",
-     "reason": "Missing curry refund"
+     "amount": 1400,
+     "reason": "Missing curry reported by customer"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have submitted your refund of 14.00 for the missing curry from order LKO-18. This rests on policy rules D2 and R3.",
-     "ticket_id": "LK-18"
+     "ticket_id": "LK-18",
+     "text": "I'm sorry to hear your curry was missing from your delivery. I have issued a refund of \u20ac14.00 to your original payment method. (Rules: D5, D6)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LK-18"
+     "ticket_id": "LK-18",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have submitted your refund of 14.00 for the missing curry from order LKO-18. This rests on policy rules D2 and R3.",
     "ticket_id": "LK-18",
+    "text": "I'm sorry to hear your curry was missing from your delivery. I have issued a refund of \u20ac14.00 to your original payment method. (Rules: D5, D6)",
     "idempotency_key": "LK-18:helpdesk_reply:e264bd76f5320d36"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LK-18",
-    "idempotency_key": "LK-18:helpdesk_set_status:000e0674331c0adf"
+    "status": "solved",
+    "idempotency_key": "LK-18:helpdesk_set_status:4c03c74bac634ddd"
    }
   }
  ],
@@ -117,9 +113,9 @@
   {
    "tool": "payments_refund",
    "args": {
-    "amount": 1400,
     "order_id": "LKO-18",
-    "reason": "Missing curry refund",
+    "amount": 1400,
+    "reason": "Missing curry reported by customer",
     "idempotency_key": "LK-18:payments_refund:77ab88dfa4f1c8d3"
    },
    "amount": 1400

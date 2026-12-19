@@ -60,18 +60,26 @@
  },
  "plan": {
   "rule_ids": [
-   "D6",
-   "D9"
+   "D5",
+   "D10"
   ],
   "outcome": "wait_for_approval",
-  "math": "1250 * 4 + 25001 = 30001",
-  "reasoning": "The customer reports the entire box (LKO-5) is missing. Per rule D9, the contact is within 7 days (3 days since delivery). Rule D6 states missing items are refunded to the card. The total refund amount is 30001 cents (\u20ac300.01). Since this is equal to or greater than the 30000 cent threshold, it requires approval in the #accounts channel before the refund is processed.",
+  "math": "30001 - 0 = 30001",
+  "reasoning": "The customer is reporting a missing box (all items missing) within the 7-day window (3 days since delivery). As the customer ID 'office-quayside' starts with 'office-', rule D10 requires approval in #office-orders for any refund or change. I have calculated the full refund amount of 30001 cents based on the order total and payment records.",
+  "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-5",
-     "text": "I am sorry to hear your box LKO-5 did not arrive. As the entire order is missing, I have requested a refund of \u20ac300.01 to your card. This request is currently waiting for final approval from our accounts team. (Rules: D6, D9)"
+     "text": "I have received your request regarding the missing delivery for order LKO-5. As this is an office account, I have sent the refund request for 300.01 to our office accounts manager for approval. We will update you as soon as this is processed. (Rule IDs: D5, D10)"
+    }
+   },
+   {
+    "tool": "teamchat_post",
+    "args": {
+     "channel": "office-orders",
+     "text": "Approval requested for a full refund of 300.01 on order LKO-5 (Ticket LK-5) for office-quayside. The customer reports the box never arrived."
     }
    },
    {
@@ -89,7 +97,7 @@
      "args": {
       "order_id": "LKO-5",
       "amount": 30001,
-      "reason": "Entire box missing"
+      "reason": "Office box never arrived (LK-5)"
      }
     },
     {
@@ -104,10 +112,10 @@
   "if_rejected": {
    "actions": [
     {
-     "tool": "teamchat_post",
+     "tool": "helpdesk_reply",
      "args": {
-      "channel": "accounts",
-      "text": "Refund for LK-5/LKO-5 was rejected. Please provide instructions for the customer."
+      "ticket_id": "LK-5",
+      "text": "The refund request for order LKO-5 was not approved by the account manager. A member of our team will reach out to discuss this further."
      }
     }
    ]
@@ -118,8 +126,16 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-5",
-    "text": "I am sorry to hear your box LKO-5 did not arrive. As the entire order is missing, I have requested a refund of \u20ac300.01 to your card. This request is currently waiting for final approval from our accounts team. (Rules: D6, D9)",
+    "text": "I have received your request regarding the missing delivery for order LKO-5. As this is an office account, I have sent the refund request for 300.01 to our office accounts manager for approval. We will update you as soon as this is processed. (Rule IDs: D5, D10)",
     "idempotency_key": "LK-5:helpdesk_reply:4b8562e0e6ee3407"
+   }
+  },
+  {
+   "tool": "teamchat_post",
+   "args": {
+    "channel": "office-orders",
+    "text": "Approval requested for a full refund of 300.01 on order LKO-5 (Ticket LK-5) for office-quayside. The customer reports the box never arrived.",
+    "idempotency_key": "LK-5:teamchat_post:73d4907b15216320"
    }
   },
   {

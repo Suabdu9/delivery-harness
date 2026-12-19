@@ -42,49 +42,46 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer requested an address change but did not provide the new address. We must ask the customer for the new address before we can update it.",
+  "reasoning": "The customer is requesting an address change. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00 Irish time. The request was received on Tuesday at 18:52:00Z, which is after the cutoff. Per rule D4, changes after the cutoff apply to the following week. I need to ask the customer for the new address as it was not provided in the ticket text.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-103",
-     "text": "Could you please provide your new address so we can update your next box? (Resting on rule R2)"
+     "text": "Thank you for reaching out. Please provide the new address you would like your boxes sent to. Please note that as the cutoff for this Thursday's delivery was today at 12:00 (D2), this change will apply to your box for the following week (D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-103"
+     "ticket_id": "LR-103",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-103",
-    "text": "Could you please provide your new address so we can update your next box? (Resting on rule R2)",
+    "text": "Thank you for reaching out. Please provide the new address you would like your boxes sent to. Please note that as the cutoff for this Thursday's delivery was today at 12:00 (D2), this change will apply to your box for the following week (D4).",
     "idempotency_key": "LR-103:helpdesk_reply:2b7f04d756a0f91a"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-103",
+    "status": "pending",
     "idempotency_key": "LR-103:helpdesk_set_status:56efa9516889d781"
    }
   }

@@ -44,52 +44,50 @@
    "delivery_day": "thu",
    "id": "LRS-117",
    "status": "active"
-  }
+  },
+  "orders_search({\"customer\": \"cust-LR117\"})": [
+   "LRO-117"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "act",
-  "math": "delivery_day=thu, cutoff=Tuesday 12:00, request_time=2026-03-10T23:46:00Z (Tuesday after 12:00)",
-  "reasoning": "The customer wants to pause their subscription. Their delivery day is Thursday. The packing cutoff for Thursday is Tuesday at 12:00 (R2). Since the request was made on Tuesday, 2026-03-10 at 23:46:00Z, which is after the cutoff, the pause applies to the following week as per R2.",
-  "need_reads": [],
+  "math": "2026-03-10T23:46:00Z is after the Thursday cutoff of Tuesday 12:00 (2026-03-10T12:00:00Z).",
+  "reasoning": "The customer requested a pause for two weeks. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. Since the request was received at 23:46 on Tuesday, it is after the cutoff. Per rule D4, changes after the cutoff apply to the following week. I will pause the subscription starting from the next available week.",
   "actions": [
    {
     "tool": "subscription_pause",
     "args": {
      "subscription_id": "LRS-117",
-     "until_week": "+2 weeks"
+     "until_week": "2026-W13"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-117",
-     "text": "Your subscription has been paused for two weeks. As your request was received after the Thursday delivery packing cutoff (Tuesday 12:00), this applies starting next week per rule R2."
+     "text": "I have paused your subscription for two weeks. As your request came in after our Tuesday 12:00 cutoff for this Thursday's delivery (D2), this change will apply starting from next week (D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-117"
+     "ticket_id": "LR-117",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "subscription_pause",
    "args": {
     "subscription_id": "LRS-117",
-    "until_week": "+2 weeks",
+    "until_week": "2026-W13",
     "idempotency_key": "LR-117:subscription_pause:daa075e4ed985c82"
    }
   },
@@ -97,15 +95,15 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-117",
-    "text": "Your subscription has been paused for two weeks. As your request was received after the Thursday delivery packing cutoff (Tuesday 12:00), this applies starting next week per rule R2.",
+    "text": "I have paused your subscription for two weeks. As your request came in after our Tuesday 12:00 cutoff for this Thursday's delivery (D2), this change will apply starting from next week (D4).",
     "idempotency_key": "LR-117:helpdesk_reply:da82d3b576c952aa"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-117",
+    "status": "solved",
     "idempotency_key": "LR-117:helpdesk_set_status:0bf7adf16b655411"
    }
   }

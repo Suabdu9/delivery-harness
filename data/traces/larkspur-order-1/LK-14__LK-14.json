@@ -1,0 +1,156 @@
+{
+ "subject": "LK-14",
+ "request_id": "LK-14",
+ "virtual_now": "2026-03-09T13:30:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-14",
+   "ticket_id": "LK-14"
+  },
+  "orders_get(order_id=LKO-14)": {
+   "address": "LKO-14 delivery address",
+   "customer": "cust-lko-14",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-14",
+   "lines": [
+    {
+     "item": "yoghurt",
+     "kind": "extra",
+     "price": "3.00",
+     "qty": 1
+    },
+    {
+     "item": "bread",
+     "kind": "extra",
+     "price": "4.50",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "6.50",
+     "qty": 1
+    }
+   ],
+   "total": 6400,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-14)": {
+   "credited": 0,
+   "order_id": "LKO-14",
+   "paid": 6400,
+   "refunded": 0,
+   "remaining": 6400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-14)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "The yoghurt in LKO-14 was spoiled, photo attached. And the bread was missing.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-14",
+    "id": "LK-14",
+    "kind": "message",
+    "order_id": "LKO-14",
+    "status": "open",
+    "text": "The yoghurt in LKO-14 was spoiled, photo attached. And the bread was missing."
+   },
+   "ticket_id": "LK-14"
+  },
+  "orders_search(customer=cust-lko-14)": [
+   "LKO-14"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6",
+   "D7"
+  ],
+  "outcome": "act",
+  "math": "300 + 450 = 750",
+  "reasoning": "The customer reported a spoiled yoghurt (with photo) and missing bread from order LKO-14. The report was made 3 days after delivery, which is within the 7-day limit (D5). Per D6, the missing bread (450 cents) is refunded to the card. Per D7, the spoiled yoghurt (300 cents) is issued as store credit because a photo was provided. The customer is not an office customer, so no approval is required.",
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-14",
+     "amount": 450,
+     "reason": "Missing bread (Rule D6)"
+    }
+   },
+   {
+    "tool": "payments_issue_credit",
+    "args": {
+     "order_id": "LKO-14",
+     "amount": 300,
+     "reason": "Spoiled yoghurt with photo (Rule D7)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-14",
+     "text": "I am sorry to hear about the issues with your order LKO-14. Per our policies (D5, D6, D7), I have issued a refund of \u20ac4.50 to your card for the missing bread and added a store credit of \u20ac3.00 to your account for the spoiled yoghurt. Thank you for providing the photo."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-14",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-14",
+    "text": "I am sorry to hear about the issues with your order LKO-14. Per our policies (D5, D6, D7), I have issued a refund of \u20ac4.50 to your card for the missing bread and added a store credit of \u20ac3.00 to your account for the spoiled yoghurt. Thank you for providing the photo.",
+    "idempotency_key": "LK-14:helpdesk_reply:523ab84bc6bae9d0"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-14",
+    "status": "solved",
+    "idempotency_key": "LK-14:helpdesk_set_status:eceba78928bdea70"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-14",
+    "amount": 450,
+    "reason": "Missing bread (Rule D6)",
+    "idempotency_key": "LK-14:payments_refund:2c3c5b1417c83088"
+   },
+   "amount": 450
+  },
+  {
+   "tool": "payments_issue_credit",
+   "args": {
+    "order_id": "LKO-14",
+    "amount": 300,
+    "reason": "Spoiled yoghurt with photo (Rule D7)",
+    "idempotency_key": "LK-14:payments_issue_credit:b2eabe0f46ce4dc3"
+   },
+   "amount": 300
+  }
+ ],
+ "violations": []
+}

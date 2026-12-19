@@ -35,53 +35,77 @@
     "text": ""
    },
    "ticket_id": "LR-63"
-  }
+  },
+  "orders_search(customer=cust-LR63)": [
+   "LRO-63"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-63\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-63",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LR63\"})": [
+   "LR-63"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "act",
-  "math": "N/A",
-  "reasoning": "The customer requested to pause their subscription. According to rule R2, pauses are subject to packing cutoffs. The order delivered on 2026-03-08 (Sunday). We process the pause request.",
+  "math": "Request time 2026-03-10T04:52:00Z is before the Thursday delivery cutoff of Tuesday 18:00 Irish time (2026-03-10T18:00:00Z).",
+  "reasoning": "The customer requested to pause their subscription for two weeks. The subscription (LRS-63) delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. Since the request was made on Tuesday morning (04:52Z), it is before the cutoff. Per rule D4, the change applies to the current week. I will pause the subscription until the week starting two weeks from now.",
   "need_reads": [],
   "actions": [
+   {
+    "tool": "subscription_pause",
+    "args": {
+     "subscription_id": "LRS-63",
+     "until_week": "2026-W13"
+    }
+   },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-63",
-     "text": "We have paused your subscription as requested, in accordance with policy rule R2."
+     "text": "I have paused your subscription for two weeks as requested. This change is effective immediately for your upcoming Thursday delivery, as your request was received before the Tuesday 18:00 cutoff (Rules: D2, D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-63"
+     "ticket_id": "LR-63",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "after_approval": null,
+  "if_rejected": null
  },
  "approved": [
+  {
+   "tool": "subscription_pause",
+   "args": {
+    "subscription_id": "LRS-63",
+    "until_week": "2026-W13",
+    "idempotency_key": "LR-63:subscription_pause:702f5696736b552c"
+   }
+  },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-63",
-    "text": "We have paused your subscription as requested, in accordance with policy rule R2.",
+    "text": "I have paused your subscription for two weeks as requested. This change is effective immediately for your upcoming Thursday delivery, as your request was received before the Tuesday 18:00 cutoff (Rules: D2, D4).",
     "idempotency_key": "LR-63:helpdesk_reply:ce14c440550e402a"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-63",
+    "status": "solved",
     "idempotency_key": "LR-63:helpdesk_set_status:6895325d40bd655b"
    }
   }

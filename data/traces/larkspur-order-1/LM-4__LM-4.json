@@ -55,8 +55,8 @@
    "D4"
   ],
   "outcome": "act",
-  "math": "Request time: 2026-03-09T08:15:45Z. Next Thursday delivery: 2026-03-12. Cutoff for Thursday 2026-03-12: Tuesday 2026-03-10 18:00. Current time is before cutoff.",
-  "reasoning": "The customer wants to skip next week's box. The subscription (LMS-4) is for Thursday deliveries. According to rule D2, the cutoff for a Thursday box is Tuesday at 18:00 Irish time. Since today is Monday, March 9th, the request is received before the cutoff for the March 12th delivery. I will apply the skip for the upcoming week.",
+  "math": "Request time 2026-03-09T08:15:45Z is before the Thursday delivery cutoff for the week of March 9th (Tuesday 2026-03-10 18:00).",
+  "reasoning": "The customer requested to skip next week's box. The subscription LMS-4 delivers on Thursdays. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, March 9th, the request is received before the cutoff for the upcoming Thursday (March 12th). Per rule D4, the skip can be applied to the current cycle.",
   "need_reads": [],
   "actions": [
    {
@@ -70,7 +70,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LM-4",
-     "text": "I have skipped your box for Thursday, March 12th, as requested. This change was made before the Tuesday 18:00 cutoff (Rule D2)."
+     "text": "I have skipped your box for the week of March 9th as requested. This change was processed before the Tuesday 18:00 cutoff (D2, D4)."
     }
    },
    {
@@ -80,9 +80,7 @@
      "status": "solved"
     }
    }
-  ],
-  "after_approval": null,
-  "if_rejected": null
+  ]
  },
  "approved": [
   {
@@ -97,7 +95,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LM-4",
-    "text": "I have skipped your box for Thursday, March 12th, as requested. This change was made before the Tuesday 18:00 cutoff (Rule D2).",
+    "text": "I have skipped your box for the week of March 9th as requested. This change was processed before the Tuesday 18:00 cutoff (D2, D4).",
     "idempotency_key": "LM-4:helpdesk_reply:5ad86d4a0935e1ce"
    }
   },

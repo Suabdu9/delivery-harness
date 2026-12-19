@@ -52,11 +52,12 @@
  "plan": {
   "rule_ids": [
    "D2",
-   "D11"
+   "D4",
+   "D9"
   ],
   "outcome": "act",
-  "math": "",
-  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LRS-5) is for Thursday deliveries. According to rule D2, Thursday boxes close on Tuesday at 18:00 Irish time. The current time is Monday, March 9th, 08:34:00Z, which is before the cutoff for the upcoming Thursday (March 12th). The subscription record shows no allergens, so the swap is permitted under rule D11. I will perform the swap to the 'veggie option' as requested.",
+  "math": "Request time: 2026-03-09T08:34:00Z. Next Thursday delivery: 2026-03-12. Cutoff for Thursday (D2): Tuesday 18:00 (2026-03-10T18:00). Current time is before cutoff.",
+  "reasoning": "The customer wants to swap a meal for next week. The subscription (LRS-5) has a Thursday delivery day. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday (2026-03-09), the change is before the cutoff and can apply to the upcoming delivery. I checked the subscription for allergens (D9) and found none listed, so the swap to the 'veggie option' is safe to proceed.",
   "need_reads": [],
   "actions": [
    {
@@ -70,7 +71,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-5",
-     "text": "I have updated your subscription LRS-5 to include the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (Rule D2, D11)."
+     "text": "I've updated your subscription LRS-5 to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D4). No allergens were found on your account that would restrict this swap (D9)."
     }
    },
    {
@@ -95,7 +96,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-5",
-    "text": "I have updated your subscription LRS-5 to include the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (Rule D2, D11).",
+    "text": "I've updated your subscription LRS-5 to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2, D4). No allergens were found on your account that would restrict this swap (D9).",
     "idempotency_key": "LR-5:helpdesk_reply:b64141e662908e3d"
    }
   },

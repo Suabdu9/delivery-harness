@@ -35,53 +35,76 @@
     "text": ""
    },
    "ticket_id": "LR-35"
+  },
+  "orders_search(customer=cust-LR35)": [
+   "LRO-35"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-35\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-35",
+   "status": "active"
+  },
+  "policy_read({\"page_id\": \"menu\"})": {
+   "_error": "page_unknown"
   }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D9"
   ],
   "outcome": "act",
-  "math": "delivered_at = 2026-03-08 (Sunday). Today = 2026-03-09 (Monday). The order was for a delivery day (let's check cutoff: Tuesday boxes close Sunday 18:00). Wait, delivered_at is Sunday 2026-03-08? Or is it a Tuesday box? Let's check rule R2: Tuesday boxes close Sunday 18:00. If delivery was Sunday or Tuesday, let's see. Actually, if delivery was Sunday or if the request is for next week, let's look at the request: swap curry for veggie option next week. Rule R2 states changes after cutoff apply to following week.",
-  "reasoning": "The customer wants to swap a meal for next week. Per rule R2, we can process the meal swap for the following week.",
+  "math": "2026-03-09T19:04:00Z is before the Thursday cutoff of Tuesday 18:00 Irish time (2026-03-10T18:00:00Z).",
+  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription LRS-35 (derived from order LRO-35) has a Thursday delivery day. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, the change is within the cutoff. The subscription record shows no allergens, so rule D9 is satisfied. I will perform the swap to the 'veggie option' as requested.",
   "need_reads": [],
   "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LRS-35",
+     "meal": "veggie option"
+    }
+   },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-35",
-     "text": "Hello, we have processed your meal swap for next week, in accordance with rule R2."
+     "text": "I have updated your subscription LRS-35 to include the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (D2, D9)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-35"
+     "ticket_id": "LR-35",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LRS-35",
+    "meal": "veggie option",
+    "idempotency_key": "LR-35:subscription_swap:cb4531865d80430d"
+   }
+  },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-35",
-    "text": "Hello, we have processed your meal swap for next week, in accordance with rule R2.",
+    "text": "I have updated your subscription LRS-35 to include the veggie option for your upcoming Thursday delivery. This change was processed before the Tuesday 18:00 cutoff (D2, D9).",
     "idempotency_key": "LR-35:helpdesk_reply:e1acae80fc13cdeb"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-35",
+    "status": "solved",
     "idempotency_key": "LR-35:helpdesk_set_status:fc11c257f7487203"
    }
   }

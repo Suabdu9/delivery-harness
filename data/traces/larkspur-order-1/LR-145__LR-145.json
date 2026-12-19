@@ -42,49 +42,45 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D4"
   ],
-  "outcome": "act",
+  "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer wants to change the address for their next box (order LRO-145). According to R2, each delivery day has a packing cutoff. However, the customer's request is an address change. Wait, let's check what records or rules apply to address changes. The MOLD rules list R2 as applying to 'skips, pauses, changes, meal swaps'. But wait, let's look at the customer request: 'Please send my next box to my new address.' Let's see if we need any more info or if we can use `orders_update_address`. Wait, what is the new address? The customer's text says 'Please send my next box to my new address.' but didn't provide the actual address string! Let's check the request text: 'Please send my next box to my new address.' - there is no address given in the text. Therefore, we must ask the customer for the new address.",
+  "reasoning": "The customer requested an address change for their 'next box'. However, the request does not specify the new address. According to the MOLD, if information needed to fulfill a request is missing, I must ask the customer for it.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-145",
-     "text": "Could you please provide your new address so we can update your upcoming delivery? (Rule R2)"
+     "text": "Thank you for reaching out. I would be happy to update the address for your next box. Could you please provide the new delivery address? (Rule D4)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-145"
+     "ticket_id": "LR-145",
+     "status": "pending"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false,
+  "approval_channel": null
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-145",
-    "text": "Could you please provide your new address so we can update your upcoming delivery? (Rule R2)",
+    "text": "Thank you for reaching out. I would be happy to update the address for your next box. Could you please provide the new delivery address? (Rule D4)",
     "idempotency_key": "LR-145:helpdesk_reply:f3dfcd37a27c0c0f"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-145",
+    "status": "pending",
     "idempotency_key": "LR-145:helpdesk_set_status:d9b5581c4fc274f8"
    }
   }

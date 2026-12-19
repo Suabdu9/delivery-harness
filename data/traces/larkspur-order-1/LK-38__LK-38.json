@@ -66,67 +66,60 @@
  },
  "plan": {
   "rule_ids": [
-   "R4",
-   "D2"
+   "D5",
+   "D7"
   ],
   "outcome": "act",
-  "math": "salad price is 9.00 -> 900 cents; refund amount: 900 <= 2000 (no approval needed)",
-  "reasoning": "The customer reported a spoiled salad with a photo attached in order LKO-38, delivered 5 days ago (within 7 days). Per rule R4 and the change in force, spoiled items with a photo are refunded to the card. The salad price is 900 cents, which is not strictly over \u20ac20 (2000 cents), so no approval is needed.",
-  "need_reads": [],
+  "math": "900",
+  "reasoning": "The customer reported a spoiled salad from order LKO-38 within the 7-day window (5 days since delivery). A photo was provided. According to the updated rule D7 (effective 2026-03-10), spoiled items with a photo are refunded to the card instead of credited. The price of the salad line item is 900 cents.",
   "actions": [
    {
     "tool": "payments_refund",
     "args": {
-     "amount": 900,
      "order_id": "LKO-38",
-     "reason": "Spoiled salad with photo"
+     "amount": 900,
+     "reason": "Spoiled salad reported with photo (Rule D7)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have refunded 9.00 to your card for the spoiled salad, as per rule R4 and D2.",
-     "ticket_id": "LK-38"
+     "ticket_id": "LK-38",
+     "text": "I am sorry to hear the salad in your box was spoiled. As you provided a photo, I have issued a refund of \u20ac9.00 to your original payment card. (Rule D5, D7)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LK-38"
+     "ticket_id": "LK-38",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "payments_refund",
    "args": {
-    "amount": 900,
     "order_id": "LKO-38",
-    "reason": "Spoiled salad with photo",
+    "amount": 900,
+    "reason": "Spoiled salad reported with photo (Rule D7)",
     "idempotency_key": "LK-38:payments_refund:68acb64483c1ed20"
    }
   },
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have refunded 9.00 to your card for the spoiled salad, as per rule R4 and D2.",
     "ticket_id": "LK-38",
+    "text": "I am sorry to hear the salad in your box was spoiled. As you provided a photo, I have issued a refund of \u20ac9.00 to your original payment card. (Rule D5, D7)",
     "idempotency_key": "LK-38:helpdesk_reply:4037830c8775e4f5"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LK-38",
+    "status": "solved",
     "idempotency_key": "LK-38:helpdesk_set_status:e8da29f923a6c863"
    }
   }

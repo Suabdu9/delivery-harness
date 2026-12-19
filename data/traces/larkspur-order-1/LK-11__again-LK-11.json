@@ -1,0 +1,129 @@
+{
+ "subject": "LK-11",
+ "request_id": "again-LK-11",
+ "virtual_now": "2026-03-12T07:24:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-11",
+   "ticket_id": "LK-11"
+  },
+  "orders_get(order_id=LKO-11)": {
+   "address": "LKO-11 delivery address",
+   "customer": "cust-lko-11",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-11",
+   "lines": [
+    {
+     "item": "dessert",
+     "kind": "extra",
+     "price": "4.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "5.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-11)": {
+   "credited": 0,
+   "order_id": "LKO-11",
+   "paid": 5900,
+   "refunded": 5500,
+   "remaining": 400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-11)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Missing dessert in LKO-11 again, refund 4.00 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-11",
+    "id": "LK-11",
+    "kind": "message",
+    "order_id": "LKO-11",
+    "status": "open",
+    "text": "Missing dessert in LKO-11 again, refund 4.00 please."
+   },
+   "ticket_id": "LK-11"
+  },
+  "orders_search(customer=cust-lko-11)": [
+   "LKO-11"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "act",
+  "math": "400 <= 400",
+  "reasoning": "The customer reported a missing dessert (price 400 cents) from order LKO-11. The report was made on 2026-03-12 for a delivery on 2026-03-06, which is 6 days later and within the 7-day limit (D5). Per rule D6, missing items are refunded to the card. The amount (400 cents) is below the 2000 cent threshold for Aoife's approval. The payment record shows 400 cents remaining, which covers the refund for the dessert line item.",
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-11",
+     "amount": 400,
+     "reason": "Missing item: dessert"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-11",
+     "text": "I am sorry to hear your dessert was missing from your order. I have issued a refund of \u20ac4.00 to your card. (Rules: D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-11",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-11",
+    "amount": 400,
+    "reason": "Missing item: dessert",
+    "idempotency_key": "LK-11:payments_refund:2ef8a2bf7003188c"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-11",
+    "text": "I am sorry to hear your dessert was missing from your order. I have issued a refund of \u20ac4.00 to your card. (Rules: D5, D6)",
+    "idempotency_key": "LK-11:helpdesk_reply:0395f6f276186c7a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-11",
+    "status": "solved",
+    "idempotency_key": "LK-11:helpdesk_set_status:d4cf839a6fd1384e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

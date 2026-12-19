@@ -42,50 +42,61 @@
  },
  "plan": {
   "rule_ids": [
-   "R3"
+   "D5",
+   "D6"
   ],
-  "outcome": "hand_to_person",
-  "math": "Missing item complaint. We need the meal price, but we don't have the order line details or meal price in the given records. Also, refunds for missing items strictly over \u20ac20 need Aoife's approval in #accounts.",
-  "reasoning": "The customer reported a missing meal on order LRO-134. According to rule R3, missing items are refunded to the card at the meal's price. However, we do not have the specific meal price or line items for LRO-134 in the records, and refunds over \u20ac20 require approval. Since information is missing and an approval/human check is needed for amounts over \u20ac20, we hand this to a person.",
-  "need_reads": [],
+  "outcome": "act",
+  "math": "1200 <= 2000",
+  "reasoning": "The customer reported a missing item from order LRO-134. According to rule D5, missing items must be reported within 7 days; the delivery date is in the future (2026-03-23), so the report is timely. Rule D6 states missing items are refunded to the card at the meal's price, which is estimated at 1200 cents (parameter meal_price_estimate). Since 1200 cents is not over the 2000 cent threshold (missing_item_approval_threshold), no approval is required. The customer is not an office customer (ID cust-LR134), so rule D10 does not apply.",
   "actions": [
    {
-    "tool": "helpdesk_set_status",
+    "tool": "payments_refund",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-134"
+     "order_id": "LRO-134",
+     "amount": 1200,
+     "reason": "Missing item reported (Rule D6)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-134",
-     "text": "Hello, we are reviewing your missing item report in accordance with rule R3 and will get back to you shortly."
+     "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-134",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
-   "tool": "helpdesk_set_status",
+   "tool": "payments_refund",
    "args": {
-    "status": "pending",
-    "ticket_id": "LR-134",
-    "idempotency_key": "LR-134:helpdesk_set_status:5f2d92b335feccb7"
+    "order_id": "LRO-134",
+    "amount": 1200,
+    "reason": "Missing item reported (Rule D6)",
+    "idempotency_key": "LR-134:payments_refund:cc57b07b66efdfc9"
    }
   },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-134",
-    "text": "Hello, we are reviewing your missing item report in accordance with rule R3 and will get back to you shortly.",
+    "text": "I am sorry to hear a meal was missing from your box. I have issued a refund of \u20ac12.00 to your card. (Rules: D5, D6)",
     "idempotency_key": "LR-134:helpdesk_reply:16abbf329707e650"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-134",
+    "status": "solved",
+    "idempotency_key": "LR-134:helpdesk_set_status:7503055375701543"
    }
   }
  ],

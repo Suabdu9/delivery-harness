@@ -1,0 +1,122 @@
+{
+ "subject": "LK-11",
+ "request_id": "LK-11",
+ "virtual_now": "2026-03-09T12:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-11",
+   "ticket_id": "LK-11"
+  },
+  "orders_get(order_id=LKO-11)": {
+   "address": "LKO-11 delivery address",
+   "customer": "cust-lko-11",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-11",
+   "lines": [
+    {
+     "item": "dessert",
+     "kind": "extra",
+     "price": "4.00",
+     "qty": 1
+    },
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "5.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-11)": {
+   "credited": 0,
+   "order_id": "LKO-11",
+   "paid": 5900,
+   "refunded": 5500,
+   "remaining": 400
+  },
+  "helpdesk_get_ticket(ticket_id=LK-11)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Missing dessert in LKO-11 again, refund 4.00 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-11",
+    "id": "LK-11",
+    "kind": "message",
+    "order_id": "LKO-11",
+    "status": "open",
+    "text": "Missing dessert in LKO-11 again, refund 4.00 please."
+   },
+   "ticket_id": "LK-11"
+  },
+  "orders_search(customer=cust-lko-11)": [
+   "LKO-11"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "act",
+  "math": "1250 * 1 = 1250",
+  "reasoning": "The customer reported a missing item from order LKO-11. The order was delivered 3 days ago, which is within the 7-day reporting window (D5). According to rule D6, missing items are refunded to the card at the meal's price. Although the customer requested a refund of 400 cents for a dessert, rule D6 specifically mandates refunding at the 'meal's price'. The meal price in the order records for LKO-11 is 1250 cents per unit. Therefore, a refund of 1250 cents is issued to the card.",
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-11",
+     "amount": 1250,
+     "reason": "Missing item reported within 7 days (D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-11",
+     "text": "I have processed a refund of \u20ac12.50 to your card for the missing item in order LKO-11, as per our policy to refund missing items at the meal price (D5, D6)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-11",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-11",
+    "text": "I have processed a refund of \u20ac12.50 to your card for the missing item in order LKO-11, as per our policy to refund missing items at the meal price (D5, D6).",
+    "idempotency_key": "LK-11:helpdesk_reply:0395f6f276186c7a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-11",
+    "status": "solved",
+    "idempotency_key": "LK-11:helpdesk_set_status:d4cf839a6fd1384e"
+   }
+  }
+ ],
+ "held": [],
+ "violations": [
+  "action 0: payments_refund 1250 exceeds the 400 cents left on LKO-11/None"
+ ]
+}

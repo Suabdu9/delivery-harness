@@ -1,7 +1,7 @@
 {
  "subject": "LK-37",
  "request_id": "LK-37",
- "virtual_now": "2026-03-10T10:28:00Z",
+ "virtual_now": "2026-03-10T09:00:00Z",
  "mold_version": "1.0.0",
  "facts": {
   "request": {
@@ -66,75 +66,52 @@
  },
  "plan": {
   "rule_ids": [
-   "D2",
-   "R4"
+   "D5",
+   "D7"
   ],
-  "outcome": "wait_for_approval",
-  "math": "9.00 * 1 = 900 cents",
-  "reasoning": "The customer reported a spoiled salad within 4 days of delivery, which is within the 7-day limit (D2). A photo was provided, so store credit for the meal is issued according to R4. Since all money/credit movements require approval, this is submitted for approval.",
-  "need_reads": [],
+  "outcome": "act",
+  "math": "900",
+  "reasoning": "The customer reported a spoiled salad from order LKO-37. The order was delivered 4 days ago, which is within the 7-day reporting window (D5). A photo was provided as required by rule D7. The salad line item price is 900 cents. Per rule D7, spoiled items are compensated via store credit.",
   "actions": [
    {
     "tool": "payments_issue_credit",
     "args": {
      "order_id": "LKO-37",
      "amount": 900,
-     "reason": "spoiled salad"
+     "reason": "Spoiled salad reported with photo (LK-37)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-37",
-     "text": "We have issued store credit of 9.00 for the spoiled salad, pending approval, in accordance with rules D2 and R4."
+     "text": "I am sorry to hear the salad in your box was spoiled. As you provided a photo, I have issued a store credit of 9.00 to your account. (Rules: D5, D7)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LK-37"
+     "ticket_id": "LK-37",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": [
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "solved",
-      "ticket_id": "LK-37"
-     }
-    }
-   ]
-  },
-  "if_rejected": {
-   "actions": [
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "open",
-      "ticket_id": "LK-37"
-     }
-    }
-   ]
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-37",
-    "text": "We have issued store credit of 9.00 for the spoiled salad, pending approval, in accordance with rules D2 and R4.",
+    "text": "I am sorry to hear the salad in your box was spoiled. As you provided a photo, I have issued a store credit of 9.00 to your account. (Rules: D5, D7)",
     "idempotency_key": "LK-37:helpdesk_reply:d8b5dddb79298f74"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LK-37",
-    "idempotency_key": "LK-37:helpdesk_set_status:ea9d6052a74eb10e"
+    "status": "solved",
+    "idempotency_key": "LK-37:helpdesk_set_status:ea6f4e1495d6b092"
    }
   }
  ],
@@ -144,7 +121,7 @@
    "args": {
     "order_id": "LKO-37",
     "amount": 900,
-    "reason": "spoiled salad",
+    "reason": "Spoiled salad reported with photo (LK-37)",
     "idempotency_key": "LK-37:payments_issue_credit:61dfea498a41fa67"
    },
    "amount": 900

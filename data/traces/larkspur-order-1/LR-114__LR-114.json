@@ -38,17 +38,73 @@
   },
   "orders_search(customer=cust-LR114)": [
    "LRO-114"
-  ]
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-114\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-114",
+   "status": "active"
+  }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
-  "outcome": "hand_to_person",
-  "math": "",
-  "reasoning": "The customer wants to skip next week's box. However, looking at the subscription or order records, we need to know the subscription ID to perform a skip, but no subscription ID is present in the records, and the rules require finding it or handing it to a person if we cannot process it. Wait, let's check if we can find a subscription ID using `orders_get_subscription` or similar, but wait, the instructions say 'If you need a record you don't have ... return need_reads'. Wait, let's see if there's a subscription record. The order is LRO-114, so subscription might be LRS-114. Let's do a need_read for `orders_get_subscription` with `subscription_id: LRS-114`."
+  "outcome": "act",
+  "math": "Request time 2026-03-10T22:43:00Z is after the Thursday cutoff of Tuesday 12:00 (2026-03-10T12:00:00Z).",
+  "reasoning": "The customer requested to skip next week's box. For a Thursday delivery (LRS-114), the cutoff is Tuesday at 12:00 Irish time. Since the request was received at 22:43 on Tuesday, the cutoff for the immediate upcoming delivery has passed. Per rule D4, the skip will be applied to the following week's delivery.",
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LRS-114",
+     "week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-114",
+     "text": "I have processed a skip for your subscription LRS-114. Because your request was received after the Tuesday 12:00 cutoff for this Thursday's delivery (Rules D2, D4), this skip will apply to your delivery for the following week. Your next box after that will arrive as scheduled."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-114",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
  },
- "approved": [],
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LRS-114",
+    "week": "2026-W12",
+    "idempotency_key": "LR-114:subscription_skip:9258aba423e076a8"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-114",
+    "text": "I have processed a skip for your subscription LRS-114. Because your request was received after the Tuesday 12:00 cutoff for this Thursday's delivery (Rules D2, D4), this skip will apply to your delivery for the following week. Your next box after that will arrive as scheduled.",
+    "idempotency_key": "LR-114:helpdesk_reply:fd769850bd8cdffb"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-114",
+    "status": "solved",
+    "idempotency_key": "LR-114:helpdesk_set_status:6532a358a2012070"
+   }
+  }
+ ],
  "held": [],
  "violations": []
 }

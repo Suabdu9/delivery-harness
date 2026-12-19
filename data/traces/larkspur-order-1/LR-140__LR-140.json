@@ -42,49 +42,42 @@
  },
  "plan": {
   "rule_ids": [
-   "D2"
+   "D5"
   ],
   "outcome": "decline",
-  "math": "days_since = 10",
-  "reasoning": "The customer reported a missing item 10 days after delivery (delivered 2026-03-01, request 2026-03-11). According to policy rule D2, customers must contact us within 7 days for missing or damaged items. Therefore, the request is outside the 7-day window and must be declined.",
-  "need_reads": [],
+  "math": "10 > 7",
+  "reasoning": "The customer reported a missing item from order LRO-140, which was delivered on 2026-03-01. According to rule D5, missing or damaged items must be reported within 7 days. Since 10 days have passed since delivery, the request for a refund is declined.",
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-140",
-     "text": "Hello, we are sorry to hear a meal was missing, but our policy (D2) requires you to contact us within 7 days of delivery. As your delivery was 10 days ago, we cannot issue a refund."
+     "text": "I'm sorry, but we are unable to process a refund for this missing item. According to our policy (D5), missing items must be reported within 7 days of delivery. As this order was delivered 10 days ago, it falls outside of this window."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-140"
+     "ticket_id": "LR-140",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-140",
-    "text": "Hello, we are sorry to hear a meal was missing, but our policy (D2) requires you to contact us within 7 days of delivery. As your delivery was 10 days ago, we cannot issue a refund.",
+    "text": "I'm sorry, but we are unable to process a refund for this missing item. According to our policy (D5), missing items must be reported within 7 days of delivery. As this order was delivered 10 days ago, it falls outside of this window.",
     "idempotency_key": "LR-140:helpdesk_reply:d7f26ef967576fab"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-140",
+    "status": "solved",
     "idempotency_key": "LR-140:helpdesk_set_status:599ee9af0daffa4e"
    }
   }

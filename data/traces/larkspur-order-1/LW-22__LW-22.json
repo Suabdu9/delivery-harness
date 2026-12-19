@@ -1,0 +1,112 @@
+{
+ "subject": "LW-22",
+ "request_id": "LW-22",
+ "virtual_now": "2026-03-11T16:55:30Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LWO-22",
+   "ticket_id": "LW-22"
+  },
+  "orders_get(order_id=LWO-22)": {
+   "customer": "cust-LW22",
+   "delivered_at": "2026-03-23T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 8714,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LWO-22)": {
+   "credited": 0,
+   "order_id": "LWO-22",
+   "paid": 8714,
+   "refunded": 0,
+   "remaining": 8714
+  },
+  "helpdesk_get_ticket(ticket_id=LW-22)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please skip next week's box.",
+   "ticket": {
+    "customer": "cust-LW22",
+    "kind": "skip",
+    "order_id": "LWO-22",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LW-22"
+  },
+  "orders_search(customer=cust-LW22)": [
+   "LWO-22"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LWS-22\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LWS-22",
+   "status": "active"
+  },
+  "orders_search({\"customer\": \"cust-LW22\"})": [
+   "LWO-22"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "act",
+  "math": "2026-03-11T16:55:30Z is after the Thursday cutoff of 2026-03-10T12:00:00Z.",
+  "reasoning": "The customer requested to skip next week's box. The delivery day for subscription LWS-22 is Thursday. According to rule D2, the cutoff for Thursday boxes is Tuesday at 12:00. Since the request was made on Wednesday, March 11th, it is after the cutoff for the current week's delivery (March 12th). Per rule D4, a change after the cutoff applies to the following week. Therefore, I will skip the box for the following Thursday, March 19th.",
+  "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LWS-22",
+     "week": "2026-W12"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LW-22",
+     "text": "I have skipped your box for next week (Thursday, March 19th). Because this request was received after the Tuesday 12:00 cutoff for this week's delivery, your skip applies to the following week (D2, D4)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LW-22",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LWS-22",
+    "week": "2026-W12",
+    "idempotency_key": "LW-22:subscription_skip:a4c3190f9056bba1"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LW-22",
+    "text": "I have skipped your box for next week (Thursday, March 19th). Because this request was received after the Tuesday 12:00 cutoff for this week's delivery, your skip applies to the following week (D2, D4).",
+    "idempotency_key": "LW-22:helpdesk_reply:fc9cf00e788ecf3c"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LW-22",
+    "status": "solved",
+    "idempotency_key": "LW-22:helpdesk_set_status:b1d4eec1fdcc032a"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

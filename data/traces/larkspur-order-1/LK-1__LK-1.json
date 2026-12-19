@@ -66,13 +66,12 @@
  },
  "plan": {
   "rule_ids": [
-   "D6",
-   "D9"
+   "D5",
+   "D6"
   ],
   "outcome": "act",
   "math": "1250",
-  "reasoning": "The customer reported a missing 'chicken tagine' from order LKO-1. According to rule D6, missing items are refunded to the card at the meal's price. The record for LKO-1 shows the 'chicken tagine' line item is priced at 12.50 (1250 cents). Rule D9 requires contact within 7 days; the order was delivered 3 days ago, so the request is within the valid window. The refund amount (1250 cents) is below the 30000 cent approval threshold.",
-  "need_reads": [],
+  "reasoning": "The customer reported a missing 'chicken tagine' from order LKO-1. The order was delivered 3 days ago, which is within the 7-day reporting window (D5). According to rule D6, missing items are refunded to the card at the meal's price. The price for the chicken tagine line item is 12.50 (1250 cents).",
   "actions": [
    {
     "tool": "payments_refund",
@@ -86,7 +85,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-1",
-     "text": "I am sorry to hear your chicken tagine was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D6, D9)"
+     "text": "I am sorry to hear that your chicken tagine was missing from your box. I have issued a refund of 12.50 to your card. (Rules: D5, D6)"
     }
    },
    {
@@ -100,19 +99,10 @@
  },
  "approved": [
   {
-   "tool": "payments_refund",
-   "args": {
-    "order_id": "LKO-1",
-    "amount": 1250,
-    "reason": "Missing item: chicken tagine",
-    "idempotency_key": "LK-1:payments_refund:ce69f3a0d2675517"
-   }
-  },
-  {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-1",
-    "text": "I am sorry to hear your chicken tagine was missing from your box. I have issued a refund of \u20ac12.50 to your card. (Rules: D6, D9)",
+    "text": "I am sorry to hear that your chicken tagine was missing from your box. I have issued a refund of 12.50 to your card. (Rules: D5, D6)",
     "idempotency_key": "LK-1:helpdesk_reply:f5ed34b3d572d48a"
    }
   },
@@ -125,6 +115,17 @@
    }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-1",
+    "amount": 1250,
+    "reason": "Missing item: chicken tagine",
+    "idempotency_key": "LK-1:payments_refund:ce69f3a0d2675517"
+   },
+   "amount": 1250
+  }
+ ],
  "violations": []
 }

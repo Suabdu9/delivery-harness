@@ -1,0 +1,115 @@
+{
+ "subject": "LW-11",
+ "request_id": "LW-11",
+ "virtual_now": "2026-03-11T15:52:30Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LWO-11",
+   "ticket_id": "LW-11"
+  },
+  "orders_get(order_id=LWO-11)": {
+   "customer": "cust-LW11",
+   "delivered_at": "2026-03-12T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 9607,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LWO-11)": {
+   "credited": 0,
+   "order_id": "LWO-11",
+   "paid": 9607,
+   "refunded": 0,
+   "remaining": 9607
+  },
+  "helpdesk_get_ticket(ticket_id=LW-11)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LW11",
+    "kind": "swap",
+    "order_id": "LWO-11",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LW-11"
+  },
+  "orders_search(customer=cust-LW11)": [
+   "LWO-11"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LWS-11\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LWS-11",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LW11\"})": [
+   "LW-11"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4",
+   "D9"
+  ],
+  "outcome": "act",
+  "math": "2026-03-11T15:52:30Z is after the Thursday cutoff of Tuesday 12:00 (D2).",
+  "reasoning": "The customer wants to swap a meal for 'next week'. Since the request (Wednesday) is after the cutoff for the current week's Thursday delivery (Tuesday 12:00), the change naturally applies to the following week per D4. The subscription record shows no allergens, so the swap is safe under D9.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LWS-11",
+     "meal": "veggie option"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LW-11",
+     "text": "I've updated your subscription to the veggie option for next week's delivery. As we are past the cutoff for this week (D2), this change will take effect starting with your next box (D4). We checked your account and confirmed no allergen conflicts for this swap (D9)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LW-11",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LWS-11",
+    "meal": "veggie option",
+    "idempotency_key": "LW-11:subscription_swap:3eb3154ff9719145"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LW-11",
+    "text": "I've updated your subscription to the veggie option for next week's delivery. As we are past the cutoff for this week (D2), this change will take effect starting with your next box (D4). We checked your account and confirmed no allergen conflicts for this swap (D9).",
+    "idempotency_key": "LW-11:helpdesk_reply:fcaa0d98d5e87c1a"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LW-11",
+    "status": "solved",
+    "idempotency_key": "LW-11:helpdesk_set_status:99d93011a2164b57"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

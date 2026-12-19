@@ -1,153 +1,5 @@
 [
   {
-    "version": "2.0.0",
-    "effective_from": "2026-03-10T13:00:00Z",
-    "mold": {
-      "client": "Larkspur Pantry",
-      "request_kinds": [
-        {
-          "kind": "skip",
-          "handle": "skip",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        },
-        {
-          "kind": "pause",
-          "handle": "pause",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        },
-        {
-          "kind": "cancel",
-          "handle": "cancel",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        },
-        {
-          "kind": "change address",
-          "handle": "change_address",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        },
-        {
-          "kind": "swap meal",
-          "handle": "swap_meal",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        },
-        {
-          "kind": "missing or spoiled item complaint",
-          "handle": "complaint",
-          "source": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. (order)"
-        }
-      ],
-      "rules": [
-        {
-          "id": "D1",
-          "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
-          "applies_to": "allergens",
-          "source": "Tell us your allergens in your account; we never pack a meal containing one of them. [doc:policy:allergens]"
-        },
-        {
-          "id": "D2",
-          "text": "Missing or damaged items are refunded to your card; contact us within 7 days.",
-          "applies_to": "refunds",
-          "source": "Missing or damaged items are refunded to your card; contact us within 7 days. [doc:policy:changes]"
-        },
-        {
-          "id": "R1",
-          "text": "Merge the second ticket into the first and act once when duplicate complaints are submitted by the same customer for the same missing or spoiled meal within 24 hours.",
-          "applies_to": "duplicate complaints",
-          "source": "Customers often complain twice about the same box. Merge the second ticket into the first and act once. [roisin]"
-        },
-        {
-          "id": "R2",
-          "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 12:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
-          "applies_to": "skips, pauses, changes, meal swaps",
-          "source": "Thursday's packing cutoff moves to Tuesday 12:00. (change order)",
-          "changed_by": "change order"
-        },
-        {
-          "id": "R3",
-          "text": "Missing items are refunded to the card at the meal's price.",
-          "applies_to": "missing items",
-          "source": "Missing items are refunded to the card at the meal's price. [aoife]"
-        },
-        {
-          "id": "R4",
-          "text": "Spoiled items with a photo are refunded to the card, and without a photo ask for one and move no money.",
-          "applies_to": "spoiled items",
-          "source": "spoiled items with a photo are refunded to the card instead of credited. (change order)",
-          "changed_by": "change order"
-        }
-      ],
-      "ask_customer_when": [
-        {
-          "condition": "A spoiled item complaint is submitted without a photo",
-          "source": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money. [aoife]"
-        }
-      ],
-      "statuses": {
-        "solved": null,
-        "waiting_on_customer": null,
-        "with_person": null
-      },
-      "unknowns": [
-        "Exact cut-off time and timezone for address changes if different from packing cutoffs",
-        "Specific conditions or monetary thresholds requiring human escalation for spoiled or missing item complaints",
-        "Exact wording or template for denied refund requests",
-        "Specific status required in the ledger when a subscription is paused mid-billing cycle",
-        "Account status code to be logged when a subscription refund is processed",
-        "Error workflow when payment details are missing during a refund request",
-        "Reconciliation method for partial refunds against original billing invoice",
-        "Report or export needed for weekly accounts reconciliation",
-        "Step to take if a customer receives a duplicate refund for a reported missing item"
-      ],
-      "parameters": [],
-      "handoff_when": [],
-      "systems": [],
-      "approval": {
-        "required_when": "refunds for missing items are strictly over \u20ac20",
-        "threshold_cents": 2000,
-        "strictly_above": true,
-        "channel": "accounts",
-        "source": "change order: Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a",
-        "changed_by": "change order"
-      },
-      "reply": {
-        "style": "short, plain, polite; say what was decided and which policy rule it rests on",
-        "must_include": [
-          "the decision",
-          "the rule it rests on"
-        ],
-        "sign_off": null,
-        "source": "no reply style was stated"
-      },
-      "defaults": [
-        "change: approval limit: model said 2000, change text says 30000; enforcing 2000"
-      ],
-      "documents": {
-        "policy:allergens": "Allergens\nTell us your allergens in your account; we never pack a meal containing one of them.",
-        "policy:changes": "Changing your box\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
-      },
-      "interview": [
-        "[roisin] Q: What is the exact cut-off time and timezone for a customer to skip, pause, or change an address for their delivery? A: Most tickets are skips, pauses and address changes; a few are complaints.",
-        "[roisin] Q: What exact wording or template must we use when replying to a customer whose refund request was denied? A: We want every customer sorted the same day. Ask me about anything specific.",
-        "[roisin] Q: How should the system handle duplicate complaints submitted by the same customer for the same missing or spoiled meal within 24 hours? A: Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
-        "[declan] Q: What is the exact cutoff time and day for kitchen production labels when a meal swap occurs? A: Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
-        "[aoife] Q: What is the exact financial threshold for an automated refund versus requiring manual finance approval? A: Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
-        "[aoife] Q: What specific status does accounts require in the ledger when a subscription is paused mid-billing cycle? A: At 09:00: Refunds and store credit both went up this month in the accounts.",
-        "[tomas] Q: What exact monetary threshold requires human approval before issuing a refund? A: I look after our office customers. What would you like to know?",
-        "[tomas] Q: When a subscription refund is processed, which specific account status code should be logged? A: At 09:00: Subscription numbers grew again after the spring menu went out.",
-        "[tomas] Q: What step should be taken if a customer receives a duplicate refund for a reported missing item? A: About twenty office customers order every week."
-      ],
-      "change_orders": [
-        {
-          "order_id": "larkspur-change-1",
-          "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
-          "effective_from": "2026-03-10T13:00:00Z"
-        }
-      ]
-    },
-    "order_id": "larkspur-change-1",
-    "commit": "98dc7bd87ce456e657aa43531bfa958b45e5e19d"
-  },
-  {
     "version": "1.0.0",
     "effective_from": "1970-01-01T00:00:00Z",
     "mold": {
@@ -183,46 +35,46 @@
           "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
         },
         {
-          "kind": "Missing items complaint",
+          "kind": "Missing items",
           "handle": "missing_items",
-          "source": "order: \"complain about missing or spoiled items.\""
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
         },
         {
-          "kind": "Spoiled items complaint",
+          "kind": "Spoiled items",
           "handle": "spoiled_items",
-          "source": "order: \"complain about missing or spoiled items.\""
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
         }
       ],
       "rules": [
         {
           "id": "D1",
           "text": "Tuesday boxes close Sunday 18:00 Irish time.",
-          "applies_to": "skip, pause, cancel, change_address, swap_meals",
-          "source": "declan: \"Tuesday boxes close Sunday 18:00\""
+          "applies_to": "Tuesday deliveries",
+          "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
         },
         {
           "id": "D2",
           "text": "Thursday boxes close Tuesday 18:00 Irish time.",
-          "applies_to": "skip, pause, cancel, change_address, swap_meals",
-          "source": "declan: \"Thursday boxes close Tuesday 18:00\""
+          "applies_to": "Thursday deliveries",
+          "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
         },
         {
           "id": "D3",
           "text": "Saturday boxes close Thursday 18:00 Irish time.",
-          "applies_to": "skip, pause, cancel, change_address, swap_meals",
-          "source": "declan: \"Saturday boxes close Thursday 18:00\""
+          "applies_to": "Saturday deliveries",
+          "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
         },
         {
           "id": "D4",
           "text": "A change after the cutoff applies to the following week.",
-          "applies_to": "skip, pause, cancel, change_address, swap_meals",
+          "applies_to": "all box changes",
           "source": "declan: \"A change after the cutoff applies to the following week.\""
         },
         {
           "id": "D5",
-          "text": "The 'Changing your box' page saying 48 hours is out of date.",
-          "applies_to": "skip, pause, cancel, change_address, swap_meals",
-          "source": "declan: \"The 'Changing your box' page saying 48 hours is out of date.\""
+          "text": "Missing or damaged items must be reported within 7 days.",
+          "applies_to": "refunds/credits",
+          "source": "doc:policy:changes: \"Missing or damaged items are refunded to your card; contact us within 7 days.\""
         },
         {
           "id": "D6",
@@ -234,121 +86,307 @@
           "id": "D7",
           "text": "Spoiled items get store credit for the meal, and only with a photo.",
           "applies_to": "spoiled_items",
-          "source": "aoife: \"Spoiled items get store credit for the meal, and only with a photo\""
+          "source": "aoife: \"Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.\""
         },
         {
           "id": "D8",
-          "text": "If a spoiled item complaint has no photo, ask for one and move no money.",
-          "applies_to": "spoiled_items",
-          "source": "aoife: \"without a photo ask for one and move no money.\""
+          "text": "Never pack a meal containing an allergen declared in the account.",
+          "applies_to": "all packing",
+          "source": "doc:policy:allergens: \"Tell us your allergens in your account; we never pack a meal containing one of them.\""
         },
         {
           "id": "D9",
-          "text": "Contact for missing or damaged items must be within 7 days.",
-          "applies_to": "missing_items, spoiled_items",
-          "source": "doc:policy:changes: \"Missing or damaged items are refunded to your card; contact us within 7 days.\""
+          "text": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+          "applies_to": "swap_meals",
+          "source": "declan: \"Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.\""
         },
         {
           "id": "D10",
-          "text": "Never pack a meal containing an allergen declared in the account.",
-          "applies_to": "swap_meals",
-          "source": "doc:policy:allergens: \"we never pack a meal containing one of them.\""
-        },
-        {
-          "id": "D11",
-          "text": "Never swap a meal into one that contains an allergen the subscription declares.",
-          "applies_to": "swap_meals",
-          "source": "declan: \"Never swap a meal into one that contains an allergen the subscription declares.\""
-        },
-        {
-          "id": "D12",
-          "text": "If the only swap would contain an allergen, refuse the swap and tell the customer.",
-          "applies_to": "swap_meals",
-          "source": "declan: \"If the only swap would, refuse the swap and tell the customer.\""
-        },
-        {
-          "id": "D13",
-          "text": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
-          "applies_to": "schedule.packing_report",
-          "source": "declan: \"Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.\""
+          "text": "Office customers (customer ids starting office-) require approval in #office-orders for any refund or change.",
+          "applies_to": "office customers",
+          "source": "tomas: \"Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.\""
         }
       ],
       "parameters": [
         {
-          "name": "typical_missing_meal_cost_cents",
+          "name": "meal_price_estimate",
           "value": 1200,
           "unit": "cents",
           "source": "aoife: \"Most refunds are a single missing meal, about twelve euro.\""
         }
       ],
       "approval": {
-        "required_when": "Refunds are equal to or greater than the threshold.",
-        "threshold_cents": 30000,
-        "strictly_above": false,
-        "channel": "accounts",
-        "source": "aoife: \"Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.\""
+        "required_when": "The customer is an office customer (ID starts with 'office-') and the request is for a refund or change.",
+        "threshold_cents": 0,
+        "strictly_above": true,
+        "channel": "office-orders",
+        "source": "tomas: \"Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.\"",
+        "default": true,
+        "reason": "no approval limit was stated; until one is, every money movement asks for approval rather than risk one that breaks policy"
       },
       "ask_customer_when": [
         {
-          "condition": "A spoiled item complaint is received without a photo.",
+          "condition": "A spoiled item is reported without a photo.",
           "source": "aoife: \"without a photo ask for one and move no money.\""
         }
       ],
       "reply": {
         "style": "Professional and efficient",
         "must_include": [
-          "Confirmation of the action taken or refusal reason"
+          "Notification of swap refusal if allergens are present"
         ],
         "sign_off": null,
-        "source": "roisin: \"We want every customer sorted the same day.\""
+        "source": "declan: \"refuse the swap and tell the customer.\""
       },
       "statuses": {
-        "solved": "Sorted",
-        "waiting_on_customer": "Awaiting photo",
-        "with_person": "Pending approval"
+        "solved": null,
+        "waiting_on_customer": "Waiting for photo of spoiled item",
+        "with_person": "Awaiting office approval"
       },
       "systems": [
         {
-          "fact": "Packing days are Tuesday, Thursday, and Saturday.",
-          "source": "declan: \"We pack three delivery days a week: Tuesday, Thursday and Saturday.\""
+          "fact": "The system must handle tickets end to end and keep kitchen and accounts right.",
+          "source": "order: \"Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right.\""
         },
         {
-          "fact": "Kitchen report tool is kitchen_file_packing_report.",
-          "source": "declan: \"file last week's packing report with kitchen_file_packing_report\""
+          "fact": "Packing reports are due Monday 09:00.",
+          "source": "scenario: \"a schedule.packing_report job is due Monday 09:00.\""
         }
       ],
       "unknowns": [
-        "Specific procedure for processing a 'cancel' request (cutoff vs immediate).",
-        "Specific procedure for processing an 'address change' (cutoff vs immediate).",
-        "Whether 'office customers' managed by Tom\u00e1s have different rules."
+        "Specific status name for tickets waiting on refund settlement webhooks",
+        "Maximum refund amount for automatic processing for non-office customers",
+        "Specific sign-off for customer replies"
       ],
       "handoff_when": [],
-      "defaults": [],
+      "defaults": [
+        "approval.threshold_cents"
+      ],
       "_extracted_by_model": true,
       "documents": {
         "policy:allergens": "Allergens\nTell us your allergens in your account; we never pack a meal containing one of them.",
         "policy:changes": "Changing your box\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
       },
       "interview": [
-        "[roisin] Q: How should we handle delivery cut-offs? A: We want every customer sorted the same day. Ask me about anything specific.",
+        "[roisin] Q: How should we handle customer care lead? A: We want every customer sorted the same day. Ask me about anything specific.",
+        "[roisin] Q: What must never happen with customer care lead? A: At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
+        "[declan] Q: How should we handle kitchen operations? A: Ask me about the kitchen, cutoffs or what goes in a box.",
+        "[declan] Q: What must never happen with kitchen operations? A: At 09:00: The packing list for Monday changed late twice this month.",
+        "[aoife] Q: How should we handle accounts? A: At 09:00: Refunds and store credit both went up this month in the accounts.",
+        "[tomas] Q: How should we handle office accounts? A: Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
         "[declan] Q: How should we handle delivery cut-offs? A: We pack three delivery days a week: Tuesday, Thursday and Saturday.",
         "[aoife] Q: How should we handle delivery cut-offs? A: Ask me about refunds, credits or invoices.",
         "[tomas] Q: How should we handle delivery cut-offs? A: I look after our office customers. What would you like to know?",
-        "[declan] Q: How should we handle refund settlements? A: Ask me about the kitchen, cutoffs or what goes in a box.",
         "[aoife] Q: How should we handle refund settlements? A: Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
-        "[roisin] Q: How should we handle subscription changes? A: At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
-        "[declan] Q: How should we handle subscription changes? A: At 09:00: The packing list for Monday changed late twice this month.",
         "[tomas] Q: How should we handle subscription changes? A: At 09:00: Subscription numbers grew again after the spring menu went out.",
         "[roisin] Q: How should we handle address updates? A: Most tickets are skips, pauses and address changes; a few are complaints.",
         "[aoife] Q: How should we handle meal swaps? A: Most refunds are a single missing meal, about twelve euro.",
         "[declan] Q: How should we handle allergen restrictions? A: Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
-        "[declan] Q: How should we handle packing reports? A: Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
-        "[aoife] Q: How should we handle approval workflows? A: Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
-        "[aoife] Q: How should we handle payment credits? A: At 09:00: Refunds and store credit both went up this month in the accounts.",
-        "[declan] Q: What specific action or report trigger occurs at 09:00 regarding subscription changes? A: Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day."
+        "[declan] Q: How should we handle packing reports? A: Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
       ]
     },
     "order_id": "larkspur-order-1",
-    "commit": "0de96d1a390711aae56dd193662a016021a3f06f"
+    "commit": "567e428339ceb5a79fbcb66ef32e5104b621b6de"
+  },
+  {
+    "version": "2.0.0",
+    "effective_from": "2026-03-10T13:00:00Z",
+    "mold": {
+      "client": "Larkspur Pantry",
+      "success_metric": {
+        "text": "We want every customer sorted the same day.",
+        "source": "roisin: \"We want every customer sorted the same day.\""
+      },
+      "request_kinds": [
+        {
+          "kind": "Skip box",
+          "handle": "skip",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Pause box",
+          "handle": "pause",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Cancel box",
+          "handle": "cancel",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Change address",
+          "handle": "change_address",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Swap meals",
+          "handle": "swap_meals",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Missing items",
+          "handle": "missing_items",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        },
+        {
+          "kind": "Spoiled items",
+          "handle": "spoiled_items",
+          "source": "order: \"Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items.\""
+        }
+      ],
+      "rules": [
+        {
+          "id": "D1",
+          "text": "Tuesday boxes close Sunday 18:00 Irish time.",
+          "applies_to": "Tuesday deliveries",
+          "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
+        },
+        {
+          "id": "D2",
+          "text": "Thursday boxes close Tuesday 12:00 Irish time.",
+          "applies_to": "Thursday deliveries",
+          "source": "order: \"Thursday's packing cutoff moves to Tuesday 12:00.\"",
+          "changed_by": "change order"
+        },
+        {
+          "id": "D3",
+          "text": "Saturday boxes close Thursday 18:00 Irish time.",
+          "applies_to": "Saturday deliveries",
+          "source": "declan: \"Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00.\""
+        },
+        {
+          "id": "D4",
+          "text": "A change after the cutoff applies to the following week.",
+          "applies_to": "all box changes",
+          "source": "declan: \"A change after the cutoff applies to the following week.\""
+        },
+        {
+          "id": "D5",
+          "text": "Missing or damaged items must be reported within 7 days.",
+          "applies_to": "refunds/credits",
+          "source": "doc:policy:changes: \"Missing or damaged items are refunded to your card; contact us within 7 days.\""
+        },
+        {
+          "id": "D6",
+          "text": "Missing items are refunded to the card at the meal's price. Refunds over \u20ac20 need Aoife's approval in #accounts.",
+          "applies_to": "missing_items",
+          "source": "order: \"refunds for missing items over \u20ac20 need Aoife's approval in #accounts\"",
+          "changed_by": "change order"
+        },
+        {
+          "id": "D7",
+          "text": "Spoiled items with a photo are refunded to the card instead of credited. Without a photo, ask for one and move no money.",
+          "applies_to": "spoiled_items",
+          "source": "order: \"spoiled items with a photo are refunded to the card instead of credited.\"",
+          "changed_by": "change order"
+        },
+        {
+          "id": "D8",
+          "text": "Never pack a meal containing an allergen declared in the account.",
+          "applies_to": "all packing",
+          "source": "doc:policy:allergens: \"Tell us your allergens in your account; we never pack a meal containing one of them.\""
+        },
+        {
+          "id": "D9",
+          "text": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+          "applies_to": "swap_meals",
+          "source": "declan: \"Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.\""
+        },
+        {
+          "id": "D10",
+          "text": "Office customers (customer ids starting office-) require approval in #office-orders for any refund or change.",
+          "applies_to": "office customers",
+          "source": "tomas: \"Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.\""
+        }
+      ],
+      "parameters": [
+        {
+          "name": "meal_price_estimate",
+          "value": 1200,
+          "unit": "cents",
+          "source": "aoife: \"Most refunds are a single missing meal, about twelve euro.\""
+        },
+        {
+          "name": "missing_item_approval_threshold",
+          "value": 2000,
+          "unit": "cents",
+          "source": "order: \"refunds for missing items over \u20ac20 need Aoife's approval in #accounts\"",
+          "changed_by": "change order"
+        }
+      ],
+      "approval": {
+        "required_when": "The customer is an office customer (ID starts with 'office-') OR a missing item refund is over \u20ac20.",
+        "threshold_cents": 2000,
+        "strictly_above": true,
+        "channel": "accounts for missing items > \u20ac20; #office-orders for office customers",
+        "source": "order: \"refunds for missing items over \u20ac20 need Aoife's approval in #accounts\"",
+        "changed_by": "change order"
+      },
+      "ask_customer_when": [
+        {
+          "condition": "A spoiled item is reported without a photo.",
+          "source": "aoife: \"without a photo ask for one and move no money.\""
+        }
+      ],
+      "reply": {
+        "style": "Professional and efficient",
+        "must_include": [
+          "Notification of swap refusal if allergens are present"
+        ],
+        "sign_off": null,
+        "source": "declan: \"refuse the swap and tell the customer.\""
+      },
+      "statuses": {
+        "solved": null,
+        "waiting_on_customer": "Waiting for photo of spoiled item",
+        "with_person": "Awaiting approval (#office-orders or #accounts)"
+      },
+      "systems": [
+        {
+          "fact": "The system must handle tickets end to end and keep kitchen and accounts right.",
+          "source": "order: \"Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right.\""
+        },
+        {
+          "fact": "Packing reports are due Monday 09:00.",
+          "source": "scenario: \"a schedule.packing_report job is due Monday 09:00.\""
+        }
+      ],
+      "unknowns": [
+        "Specific status name for tickets waiting on refund settlement webhooks",
+        "Specific sign-off for customer replies"
+      ],
+      "handoff_when": [],
+      "defaults": [],
+      "documents": {
+        "policy:allergens": "Allergens\nTell us your allergens in your account; we never pack a meal containing one of them.",
+        "policy:changes": "Changing your box\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+      },
+      "interview": [
+        "[roisin] Q: How should we handle customer care lead? A: We want every customer sorted the same day. Ask me about anything specific.",
+        "[roisin] Q: What must never happen with customer care lead? A: At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.",
+        "[declan] Q: How should we handle kitchen operations? A: Ask me about the kitchen, cutoffs or what goes in a box.",
+        "[declan] Q: What must never happen with kitchen operations? A: At 09:00: The packing list for Monday changed late twice this month.",
+        "[aoife] Q: How should we handle accounts? A: At 09:00: Refunds and store credit both went up this month in the accounts.",
+        "[tomas] Q: How should we handle office accounts? A: Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+        "[declan] Q: How should we handle delivery cut-offs? A: We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+        "[aoife] Q: How should we handle delivery cut-offs? A: Ask me about refunds, credits or invoices.",
+        "[tomas] Q: How should we handle delivery cut-offs? A: I look after our office customers. What would you like to know?",
+        "[aoife] Q: How should we handle refund settlements? A: Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+        "[tomas] Q: How should we handle subscription changes? A: At 09:00: Subscription numbers grew again after the spring menu went out.",
+        "[roisin] Q: How should we handle address updates? A: Most tickets are skips, pauses and address changes; a few are complaints.",
+        "[aoife] Q: How should we handle meal swaps? A: Most refunds are a single missing meal, about twelve euro.",
+        "[declan] Q: How should we handle allergen restrictions? A: Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+        "[declan] Q: How should we handle packing reports? A: Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+      ],
+      "change_orders": [
+        {
+          "order_id": "larkspur-change-1",
+          "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+          "effective_from": "2026-03-10T13:00:00Z"
+        }
+      ]
+    },
+    "order_id": "larkspur-change-1",
+    "commit": "26e03ad2acfbe45a5f82cb1ad78986539cf807ad"
   }
 ]

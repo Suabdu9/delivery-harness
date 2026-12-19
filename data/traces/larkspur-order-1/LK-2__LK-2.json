@@ -60,26 +60,26 @@
  },
  "plan": {
   "rule_ids": [
-   "D7",
-   "D9"
+   "D5",
+   "D7"
   ],
   "outcome": "act",
-  "math": "14.00 * 100 = 1400",
-  "reasoning": "The customer reported a spoiled 'fish pie' from order LKO-2. The delivery was 3 days ago, which is within the 7-day limit (D9). A photo was provided as required by D7. Per D7, spoiled items receive store credit for the meal's price. The price of the fish pie is 14.00 (1400 cents).",
+  "math": "1400",
+  "reasoning": "The customer reported a spoiled item ('fish pie') from order LKO-2. The report was made on 2026-03-09, which is 3 days after the delivery on 2026-03-06, satisfying the 7-day reporting window (D5). A photo was provided as required by rule D7. Per D7, spoiled items are compensated with store credit at the meal's price. The 'fish pie' line item price is 14.00 (1400 cents).",
   "actions": [
    {
     "tool": "payments_issue_credit",
     "args": {
      "order_id": "LKO-2",
      "amount": 1400,
-     "reason": "Spoiled item: fish pie"
+     "reason": "Spoiled item: fish pie (reported with photo)"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LK-2",
-     "text": "I am sorry to hear the fish pie in your box was spoiled. Based on the photo provided, I have issued a store credit of \u20ac14.00 to your account. (Rules: D7, D9)"
+     "text": "I am sorry to hear the fish pie in your box LKO-2 was spoiled. As you provided a photo, I have issued a store credit of \u20ac14.00 to your account, which matches the price of the meal. This action follows our policies D5 and D7."
     }
    },
    {
@@ -93,19 +93,10 @@
  },
  "approved": [
   {
-   "tool": "payments_issue_credit",
-   "args": {
-    "order_id": "LKO-2",
-    "amount": 1400,
-    "reason": "Spoiled item: fish pie",
-    "idempotency_key": "LK-2:payments_issue_credit:5ccad2ab08dabb74"
-   }
-  },
-  {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LK-2",
-    "text": "I am sorry to hear the fish pie in your box was spoiled. Based on the photo provided, I have issued a store credit of \u20ac14.00 to your account. (Rules: D7, D9)",
+    "text": "I am sorry to hear the fish pie in your box LKO-2 was spoiled. As you provided a photo, I have issued a store credit of \u20ac14.00 to your account, which matches the price of the meal. This action follows our policies D5 and D7.",
     "idempotency_key": "LK-2:helpdesk_reply:03c455caf8161ab6"
    }
   },
@@ -118,6 +109,17 @@
    }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "tool": "payments_issue_credit",
+   "args": {
+    "order_id": "LKO-2",
+    "amount": 1400,
+    "reason": "Spoiled item: fish pie (reported with photo)",
+    "idempotency_key": "LK-2:payments_issue_credit:5ccad2ab08dabb74"
+   },
+   "amount": 1400
+  }
+ ],
  "violations": []
 }

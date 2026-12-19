@@ -48,48 +48,44 @@
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "act",
-  "math": "",
-  "reasoning": "The customer wants to skip next week's box for order LRO-132 (associated with subscription LRS-132, delivery day Thursday). The request is made on Wednesday, March 11, 2026. Thursday's packing cutoff is Tuesday at 12:00. Since the request is made after the cutoff for the upcoming delivery, it applies to the following week as per rule R2.",
+  "math": "Request time 2026-03-11T05:01:00Z is after the Thursday cutoff for the current week (Tuesday 2026-03-10T12:00:00Z).",
+  "reasoning": "The customer requested to skip next week's box. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. Since the request was made on Wednesday, March 11th, it is past the cutoff for the immediate Thursday delivery. Per rule D4, changes made after the cutoff apply to the following week. I will skip the box for the week of 2026-03-19.",
   "need_reads": [],
   "actions": [
    {
     "tool": "subscription_skip",
     "args": {
      "subscription_id": "LRS-132",
-     "week": "2026-03-19"
+     "week": "2026-W12"
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-132",
-     "text": "We have skipped your delivery for the week of March 19, 2026, as the request was made after the Tuesday 12:00 cutoff for Thursday deliveries. This rests on rule R2."
+     "text": "I have skipped your box for next week (delivery date March 19th). Because your request came in after our Tuesday 12:00 cutoff (Rule D2), this change applies to the following week's delivery (Rule D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LR-132"
+     "ticket_id": "LR-132",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "subscription_skip",
    "args": {
     "subscription_id": "LRS-132",
-    "week": "2026-03-19",
+    "week": "2026-W12",
     "idempotency_key": "LR-132:subscription_skip:2a69f164e03b19cf"
    }
   },
@@ -97,15 +93,15 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-132",
-    "text": "We have skipped your delivery for the week of March 19, 2026, as the request was made after the Tuesday 12:00 cutoff for Thursday deliveries. This rests on rule R2.",
+    "text": "I have skipped your box for next week (delivery date March 19th). Because your request came in after our Tuesday 12:00 cutoff (Rule D2), this change applies to the following week's delivery (Rule D4).",
     "idempotency_key": "LR-132:helpdesk_reply:f32d0b695f515ee8"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LR-132",
+    "status": "solved",
     "idempotency_key": "LR-132:helpdesk_set_status:cf561411c5bbfeec"
    }
   }

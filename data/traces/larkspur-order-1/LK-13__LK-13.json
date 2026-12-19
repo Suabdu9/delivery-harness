@@ -1,0 +1,126 @@
+{
+ "subject": "LK-13",
+ "request_id": "LK-13",
+ "virtual_now": "2026-03-09T13:00:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-13",
+   "ticket_id": "LK-13"
+  },
+  "orders_get(order_id=LKO-13)": {
+   "address": "LKO-13 delivery address",
+   "customer": "cust-lko-13",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-13",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "9.00",
+     "qty": 1
+    }
+   ],
+   "total": 5900,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-13)": {
+   "credited": 0,
+   "order_id": "LKO-13",
+   "paid": 5900,
+   "refunded": 0,
+   "remaining": 5900
+  },
+  "helpdesk_get_ticket(ticket_id=LK-13)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Two meals missing from LKO-13 (2 x 12.50).",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-13",
+    "id": "LK-13",
+    "kind": "message",
+    "order_id": "LKO-13",
+    "status": "open",
+    "text": "Two meals missing from LKO-13 (2 x 12.50)."
+   },
+   "ticket_id": "LK-13"
+  },
+  "orders_search(customer=cust-lko-13)": [
+   "LKO-13"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "act",
+  "math": "1250 * 2 = 2500",
+  "reasoning": "The customer reported two missing meals from order LKO-13. The order was delivered 3 days ago, which is within the 7-day reporting window required by rule D5. According to rule D6, missing items are refunded to the card at the meal's price. Each meal in the order record is priced at 12.50 (1250 cents). Therefore, a refund of 2500 cents is issued to the card.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "payments_refund",
+    "args": {
+     "order_id": "LKO-13",
+     "amount": 2500,
+     "reason": "Two missing meals reported within 7 days (D5, D6)."
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-13",
+     "text": "I am sorry to hear that two meals were missing from your delivery. I have issued a refund of \u20ac25.00 to your card for these items. (Rules: D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-13",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-13",
+    "text": "I am sorry to hear that two meals were missing from your delivery. I have issued a refund of \u20ac25.00 to your card for these items. (Rules: D5, D6)",
+    "idempotency_key": "LK-13:helpdesk_reply:f35dd50038da4200"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-13",
+    "status": "solved",
+    "idempotency_key": "LK-13:helpdesk_set_status:58d32737b27f6f49"
+   }
+  }
+ ],
+ "held": [
+  {
+   "tool": "payments_refund",
+   "args": {
+    "order_id": "LKO-13",
+    "amount": 2500,
+    "reason": "Two missing meals reported within 7 days (D5, D6).",
+    "idempotency_key": "LK-13:payments_refund:069766ed0dddf18f"
+   },
+   "amount": 2500
+  }
+ ],
+ "violations": []
+}

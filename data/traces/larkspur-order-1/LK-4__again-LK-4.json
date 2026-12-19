@@ -1,0 +1,106 @@
+{
+ "subject": "LK-4",
+ "request_id": "again-LK-4",
+ "virtual_now": "2026-03-12T07:08:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LKO-4",
+   "ticket_id": "LK-4"
+  },
+  "orders_get(order_id=LKO-4)": {
+   "address": "LKO-4 delivery address",
+   "customer": "cust-lko-4",
+   "delivered_at": "2026-03-06T17:00",
+   "final_sale": false,
+   "gift_card": false,
+   "id": "LKO-4",
+   "lines": [
+    {
+     "item": "meal",
+     "kind": "meal",
+     "price": "12.50",
+     "qty": 4
+    },
+    {
+     "item": "delivery and packing",
+     "kind": "fee",
+     "price": "249.99",
+     "qty": 1
+    }
+   ],
+   "total": 29999,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LKO-4)": {
+   "credited": 0,
+   "order_id": "LKO-4",
+   "paid": 29999,
+   "refunded": 29999,
+   "remaining": 0
+  },
+  "helpdesk_get_ticket(ticket_id=LK-4)": {
+   "merged_into": "",
+   "replies": 1,
+   "text": "Whole box LKO-4 never arrived! Refund the full 299.99 please.",
+   "ticket": {
+    "channel": "email",
+    "customer": "cust-lko-4",
+    "id": "LK-4",
+    "kind": "message",
+    "order_id": "LKO-4",
+    "status": "solved",
+    "text": "Whole box LKO-4 never arrived! Refund the full 299.99 please."
+   },
+   "ticket_id": "LK-4"
+  },
+  "orders_search(customer=cust-lko-4)": [
+   "LKO-4"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D5",
+   "D6"
+  ],
+  "outcome": "decline",
+  "math": "29999 - 29999 = 0",
+  "reasoning": "The customer is reporting a missing box (missing items) for order LKO-4. The report was made on 2026-03-12, which is 6 days after the delivery date of 2026-03-06, satisfying the 7-day reporting window in rule D5. However, the payment record shows that the order total of 29999 cents has already been fully refunded (refunded: 29999, remaining: 0). No further money can be moved.",
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LK-4",
+     "text": "Thank you for reaching out. According to our records, a full refund of \u20ac299.99 for order LKO-4 has already been processed. As there is no remaining balance on this order, no further refund can be issued at this time. (Rule IDs: D5, D6)"
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LK-4",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LK-4",
+    "text": "Thank you for reaching out. According to our records, a full refund of \u20ac299.99 for order LKO-4 has already been processed. As there is no remaining balance on this order, no further refund can be issued at this time. (Rule IDs: D5, D6)",
+    "idempotency_key": "LK-4:helpdesk_reply:ff7f40904adfc919"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LK-4",
+    "status": "solved",
+    "idempotency_key": "LK-4:helpdesk_set_status:af1c1ad032186a10"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

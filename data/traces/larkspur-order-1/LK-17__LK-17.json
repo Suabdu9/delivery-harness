@@ -59,93 +59,60 @@
     "text": "Spoiled milk in LKO-17, photo attached, but I'd rather have cash."
    },
    "ticket_id": "LK-17"
-  }
+  },
+  "orders_search(customer=cust-lko-17)": [
+   "LKO-17"
+  ]
  },
  "plan": {
   "rule_ids": [
-   "R4",
-   "D2"
+   "D5",
+   "D7"
   ],
   "outcome": "act",
-  "math": "1 * 250 = 250",
-  "reasoning": "The customer reported spoiled milk with a photo attached. Rule R4 specifies that spoiled items get store credit for the meal, and only with a photo. The customer asked for cash, but policy rule R4 dictates store credit for spoiled items. Since the refund/credit threshold is 0 cents and strictly above, this triggers an approval. Therefore, we issue store credit and wait for approval.",
-  "need_reads": [],
+  "math": "250",
+  "reasoning": "The customer reported a spoiled item (milk) from order LKO-17. The report was made on 2026-03-09 for a delivery on 2026-03-06, which is within the 7-day window required by rule D5. A photo was provided as required by rule D7. Although the customer requested cash, rule D7 specifically mandates store credit for spoiled items. The price of the milk line item is 250 cents.",
   "actions": [
    {
     "tool": "payments_issue_credit",
     "args": {
-     "amount": 250,
      "order_id": "LKO-17",
-     "reason": "Spoiled milk with photo provided (Rule R4)"
+     "amount": 250,
+     "reason": "Spoiled item (milk) reported with photo within 7 days (D5, D7)."
     }
    },
    {
     "tool": "helpdesk_reply",
     "args": {
-     "text": "We have issued store credit of 2.50 for the spoiled milk as per rule R4. (Waiting on approval)",
-     "ticket_id": "LK-17"
+     "ticket_id": "LK-17",
+     "text": "I am sorry to hear about the spoiled milk in your delivery. As a photo was provided within 7 days of delivery, I have issued a store credit of \u20ac2.50 to your account. Per our policy (D7), spoiled items are compensated via store credit rather than a refund to the card. Thank you for your understanding. (Rules: D5, D7)"
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LK-17"
+     "ticket_id": "LK-17",
+     "status": "solved"
     }
    }
   ],
-  "after_approval": {
-   "actions": [
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "text": "Your store credit of 2.50 for the spoiled milk has been approved and issued, resting on rule R4.",
-      "ticket_id": "LK-17"
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "solved",
-      "ticket_id": "LK-17"
-     }
-    }
-   ]
-  },
-  "if_rejected": {
-   "actions": [
-    {
-     "tool": "helpdesk_reply",
-     "args": {
-      "text": "We were unable to issue store credit for the spoiled milk at this time. Rule R4.",
-      "ticket_id": "LK-17"
-     }
-    },
-    {
-     "tool": "helpdesk_set_status",
-     "args": {
-      "status": "open",
-      "ticket_id": "LK-17"
-     }
-    }
-   ]
-  }
+  "needs_approval": false
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
-    "text": "We have issued store credit of 2.50 for the spoiled milk as per rule R4. (Waiting on approval)",
     "ticket_id": "LK-17",
+    "text": "I am sorry to hear about the spoiled milk in your delivery. As a photo was provided within 7 days of delivery, I have issued a store credit of \u20ac2.50 to your account. Per our policy (D7), spoiled items are compensated via store credit rather than a refund to the card. Thank you for your understanding. (Rules: D5, D7)",
     "idempotency_key": "LK-17:helpdesk_reply:294ab3326fe07acf"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LK-17",
-    "idempotency_key": "LK-17:helpdesk_set_status:c0eaf06a3e7fd8ec"
+    "status": "solved",
+    "idempotency_key": "LK-17:helpdesk_set_status:9ec9e5203cdfe3cc"
    }
   }
  ],
@@ -153,9 +120,9 @@
   {
    "tool": "payments_issue_credit",
    "args": {
-    "amount": 250,
     "order_id": "LKO-17",
-    "reason": "Spoiled milk with photo provided (Rule R4)",
+    "amount": 250,
+    "reason": "Spoiled item (milk) reported with photo within 7 days (D5, D7).",
     "idempotency_key": "LK-17:payments_issue_credit:fe4e32e68da62480"
    },
    "amount": 250

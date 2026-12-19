@@ -1,0 +1,113 @@
+{
+ "subject": "LR-17",
+ "request_id": "LR-17",
+ "virtual_now": "2026-03-09T12:46:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-17",
+   "ticket_id": "LR-17"
+  },
+  "orders_get(order_id=LRO-17)": {
+   "customer": "cust-LR17",
+   "delivered_at": "2026-03-18T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 5029,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-17)": {
+   "credited": 0,
+   "order_id": "LRO-17",
+   "paid": 5029,
+   "refunded": 0,
+   "remaining": 5029
+  },
+  "helpdesk_get_ticket(ticket_id=LR-17)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR17",
+    "kind": "swap",
+    "order_id": "LRO-17",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LR-17"
+  },
+  "orders_search(customer=cust-LR17)": [
+   "LRO-17"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-17\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-17",
+   "status": "active"
+  },
+  "helpdesk_search({\"query\": \"cust-LR17\"})": [
+   "LR-17"
+  ]
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D9"
+  ],
+  "outcome": "act",
+  "math": "",
+  "reasoning": "The customer wants to swap a meal for their next delivery. The subscription (LRS-17) has a delivery day of Thursday. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00 Irish time. The current request time is Monday, March 9th, 2026, at 12:46:00Z, which is before the cutoff for the upcoming Thursday (March 12th). The subscription record shows no allergens, so the swap is permitted under rule D9. I will perform the swap to the 'veggie option' as requested.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LRS-17",
+     "meal": "veggie option"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-17",
+     "text": "I have updated your subscription LRS-17 to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2) and complies with our allergen safety policies (D9)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-17",
+     "status": "solved"
+    }
+   }
+  ]
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LRS-17",
+    "meal": "veggie option",
+    "idempotency_key": "LR-17:subscription_swap:13dcf5970ed9457e"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-17",
+    "text": "I have updated your subscription LRS-17 to the veggie option for your upcoming Thursday delivery. This change was made before the Tuesday 18:00 cutoff (D2) and complies with our allergen safety policies (D9).",
+    "idempotency_key": "LR-17:helpdesk_reply:4cafc171f8103e56"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-17",
+    "status": "solved",
+    "idempotency_key": "LR-17:helpdesk_set_status:d4da99ca1c7c0d10"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

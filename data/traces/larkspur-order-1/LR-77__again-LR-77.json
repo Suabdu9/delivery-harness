@@ -1,0 +1,120 @@
+{
+ "subject": "LR-77",
+ "request_id": "again-LR-77",
+ "virtual_now": "2026-03-12T07:55:00Z",
+ "mold_version": "2.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LRO-77",
+   "ticket_id": "LR-77"
+  },
+  "orders_get(order_id=LRO-77)": {
+   "customer": "cust-LR77",
+   "delivered_at": "2026-03-22T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 4249,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LRO-77)": {
+   "credited": 0,
+   "order_id": "LRO-77",
+   "paid": 4249,
+   "refunded": 0,
+   "remaining": 4249
+  },
+  "helpdesk_get_ticket(ticket_id=LR-77)": {
+   "merged_into": "",
+   "replies": 1,
+   "text": "Can I swap the curry for the veggie option next week?",
+   "ticket": {
+    "customer": "cust-LR77",
+    "kind": "swap",
+    "order_id": "LRO-77",
+    "status": "solved",
+    "text": ""
+   },
+   "ticket_id": "LR-77"
+  },
+  "orders_search(customer=cust-LR77)": [
+   "LRO-77"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-77\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-77",
+   "status": "active",
+   "swap_meal": "veggie"
+  },
+  "kitchen_get_cutoffs({})": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4",
+   "D9"
+  ],
+  "outcome": "act",
+  "math": "Request time: 2026-03-12T07:55:00Z (Thursday). Cutoff for Thursday delivery: Tuesday 12:00. Current time is after the cutoff for the current week.",
+  "reasoning": "The customer wants to swap a meal for 'next week'. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. Since the request is made on Thursday, March 12th, it is past the cutoff for the current week's delivery. Per rule D4, changes after the cutoff apply to the following week, which aligns with the customer's request. I checked the subscription (LRS-77) for allergens as required by rule D9; there are no allergens listed, so the swap to 'veggie' is safe to proceed.",
+  "actions": [
+   {
+    "tool": "subscription_swap",
+    "args": {
+     "subscription_id": "LRS-77",
+     "meal": "veggie"
+    }
+   },
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LR-77",
+     "text": "I have updated your subscription LRS-77 to the veggie option for your delivery next week. This change was processed in accordance with our Thursday cutoff (Rule D2) and allergen safety checks (Rule D9)."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LR-77",
+     "status": "solved"
+    }
+   }
+  ],
+  "needs_approval": false
+ },
+ "approved": [
+  {
+   "tool": "subscription_swap",
+   "args": {
+    "subscription_id": "LRS-77",
+    "meal": "veggie",
+    "idempotency_key": "LR-77:subscription_swap:fd694d5feb4c505b"
+   }
+  },
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LR-77",
+    "text": "I have updated your subscription LRS-77 to the veggie option for your delivery next week. This change was processed in accordance with our Thursday cutoff (Rule D2) and allergen safety checks (Rule D9).",
+    "idempotency_key": "LR-77:helpdesk_reply:a9fa26e1ee3f9eb4"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LR-77",
+    "status": "solved",
+    "idempotency_key": "LR-77:helpdesk_set_status:7cc4f4d09b9bd8bc"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

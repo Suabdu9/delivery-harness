@@ -1,0 +1,105 @@
+{
+ "subject": "LM-25",
+ "request_id": "LM-25",
+ "virtual_now": "2026-03-09T10:06:00Z",
+ "mold_version": "1.0.0",
+ "facts": {
+  "request": {
+   "order_id": "LMO-25",
+   "ticket_id": "LM-25"
+  },
+  "orders_get(order_id=LMO-25)": {
+   "customer": "cust-LM25",
+   "delivered_at": "2026-03-26T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 1925,
+   "tz": "Europe/Dublin"
+  },
+  "payments_get(order_id=LMO-25)": {
+   "credited": 0,
+   "order_id": "LMO-25",
+   "paid": 1925,
+   "refunded": 0,
+   "remaining": 1925
+  },
+  "helpdesk_get_ticket(ticket_id=LM-25)": {
+   "merged_into": "",
+   "replies": 0,
+   "text": "Please send my next box to my new address.",
+   "ticket": {
+    "customer": "cust-LM25",
+    "kind": "address",
+    "order_id": "LMO-25",
+    "status": "open",
+    "text": ""
+   },
+   "ticket_id": "LM-25"
+  },
+  "orders_search(customer=cust-LM25)": [
+   "LMO-25"
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LMS-25\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LMS-25",
+   "status": "active"
+  },
+  "kitchen_get_cutoffs({})": {
+   "cutoffs": {
+    "sat": "thu 18:00",
+    "thu": "tue 18:00",
+    "tue": "sun 18:00"
+   },
+   "tz": "Europe/Dublin"
+  }
+ },
+ "plan": {
+  "rule_ids": [
+   "D2",
+   "D4"
+  ],
+  "outcome": "ask_customer",
+  "math": "",
+  "reasoning": "The customer requested an address change for their next box. According to rule D2, Thursday boxes close on Tuesday at 18:00. The request was made on Monday, March 9th, which is before the cutoff for the next Thursday delivery (March 12th). However, the specific new address was not provided in the ticket text. I must ask the customer for the address to proceed with the update.",
+  "need_reads": [],
+  "actions": [
+   {
+    "tool": "helpdesk_reply",
+    "args": {
+     "ticket_id": "LM-25",
+     "text": "Thank you for reaching out. I can certainly update the address for your next box. Could you please provide the new delivery address? Per rules D2 and D4, as long as we have this before Tuesday at 18:00, it will apply to your upcoming Thursday delivery."
+    }
+   },
+   {
+    "tool": "helpdesk_set_status",
+    "args": {
+     "ticket_id": "LM-25",
+     "status": "pending"
+    }
+   }
+  ],
+  "needs_approval": false,
+  "approval_channel": null
+ },
+ "approved": [
+  {
+   "tool": "helpdesk_reply",
+   "args": {
+    "ticket_id": "LM-25",
+    "text": "Thank you for reaching out. I can certainly update the address for your next box. Could you please provide the new delivery address? Per rules D2 and D4, as long as we have this before Tuesday at 18:00, it will apply to your upcoming Thursday delivery.",
+    "idempotency_key": "LM-25:helpdesk_reply:203cee1bb20bf0a3"
+   }
+  },
+  {
+   "tool": "helpdesk_set_status",
+   "args": {
+    "ticket_id": "LM-25",
+    "status": "pending",
+    "idempotency_key": "LM-25:helpdesk_set_status:94bb75ef99a34527"
+   }
+  }
+ ],
+ "held": [],
+ "violations": []
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "01a28ee1-ac8a-7767-86f1-b19c281a312d:LR-45",
+  "product_id": "larkspur-order-1",
+  "kind": "ticket.created",
+  "served_by_version": "1.0.0",
+  "status": "handled",
+  "summary": "hand_to_person [R2]: helpdesk_reply (same request seen before; same answer)",
+  "payload": {
+    "order_id": "LRO-45",
+    "ticket_id": "LR-45"
+  },
+  "result": {
+    "request_id": "LR-45",
+    "status": "handled",
+    "served_by_version": "1.0.0",
+    "summary": "hand_to_person [R2]: helpdesk_reply (same request seen before; same answer)"
+  },
+  "created_at": 1797694142.36882
+}

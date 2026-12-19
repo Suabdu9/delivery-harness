@@ -39,19 +39,22 @@
   "orders_search(customer=cust-LM15)": [
    "LMO-15"
   ],
+  "orders_get({\"order_id\": \"LMO-15\"})": {
+   "customer": "cust-LM15",
+   "delivered_at": "2026-03-16T10:00",
+   "final_sale": false,
+   "gift_card": false,
+   "total": 3555,
+   "tz": "Europe/Dublin"
+  },
+  "helpdesk_search({\"query\": \"cust-LM15\"})": [
+   "LM-15"
+  ],
   "orders_get_subscription({\"subscription_id\": \"LMS-15\"})": {
    "allergens": [],
    "delivery_day": "thu",
    "id": "LMS-15",
    "status": "active"
-  },
-  "kitchen_get_cutoffs({})": {
-   "cutoffs": {
-    "sat": "thu 18:00",
-    "thu": "tue 18:00",
-    "tue": "sun 18:00"
-   },
-   "tz": "Europe/Dublin"
   }
  },
  "plan": {
@@ -60,9 +63,8 @@
    "D4"
   ],
   "outcome": "act",
-  "math": "Request time: 2026-03-09 (Monday). Delivery day: Thursday. Cutoff for Thursday: Tuesday 18:00. Current time is before the cutoff for the current week's delivery (2026-03-12).",
-  "reasoning": "The customer requested to pause their subscription for two weeks. The request was received on Monday, March 9th, 2026. According to rule D2, the cutoff for Thursday boxes is Tuesday at 18:00. Since today is Monday, the pause can be applied starting with the upcoming Thursday delivery. I will pause the subscription until the week starting March 23rd (two weeks from now).",
-  "need_reads": [],
+  "math": "2026-03-09 is Monday. The next Thursday delivery is 2026-03-12. The cutoff for Thursday 2026-03-12 is Tuesday 2026-03-10 18:00. Current time is 2026-03-09 09:13, which is before the cutoff. Two weeks pause means skipping the weeks of 2026-03-12 and 2026-03-19.",
+  "reasoning": "The customer requested a two-week pause. The subscription LMS-15 delivers on Thursdays. The cutoff for the upcoming Thursday (March 12th) is Tuesday, March 10th at 18:00. Since the request was made on Monday, March 9th, it is before the cutoff. Per rule D2 and D4, the pause can begin with the current week. I will pause the subscription until the week starting March 23rd (skipping the weeks of March 12th and March 19th).",
   "actions": [
    {
     "tool": "subscription_pause",
@@ -75,7 +77,7 @@
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LM-15",
-     "text": "I have paused your subscription for two weeks, starting with your upcoming Thursday delivery, as requested. This change was made before the Tuesday 18:00 cutoff (Rules: D2, D4)."
+     "text": "I have paused your subscription for two weeks as requested. Your next delivery will be the week of March 23rd. This change was processed before the Tuesday 18:00 cutoff for your Thursday delivery (Rules: D2, D4)."
     }
    },
    {
@@ -100,7 +102,7 @@
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LM-15",
-    "text": "I have paused your subscription for two weeks, starting with your upcoming Thursday delivery, as requested. This change was made before the Tuesday 18:00 cutoff (Rules: D2, D4).",
+    "text": "I have paused your subscription for two weeks as requested. Your next delivery will be the week of March 23rd. This change was processed before the Tuesday 18:00 cutoff for your Thursday delivery (Rules: D2, D4).",
     "idempotency_key": "LM-15:helpdesk_reply:9c3ccf7b6b9e498e"
    }
   },

@@ -38,53 +38,54 @@
   },
   "orders_search(customer=cust-LR91)": [
    "LRO-91"
-  ]
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LRS-91\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LRS-91",
+   "status": "active"
+  }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
-  "outcome": "hand_to_person",
+  "outcome": "ask_customer",
   "math": "",
-  "reasoning": "The customer is requesting an address change for their order. However, the exact cut-off time and timezone for address changes are listed as unknown in the MOLD unknowns list, and address changes are governed by delivery cutoffs or require human handling when not explicitly covered by automated skip/pause/swap rules. Wait, let's check if there's a rule for address changes. Rule R2 applies to skips, pauses, changes, and meal swaps. Let's look at the cutoff for LRO-91. Delivered Sunday 2026-03-08? Wait, the request time is 2026-03-10T14:40:00Z. LRO-91 was delivered on 2026-03-08. The customer says 'Please send my next box to my new address.' Since the delivery was already completed on March 8, any *next* box would be a future order or subscription change. But we don't have the subscription id or next order id. Therefore, we must hand it to a person because we need more information about their subscriptions/future orders to change the address for future boxes.",
+  "reasoning": "The customer is requesting an address change for their next box. According to the records, the customer's subscription (LRS-91) delivers on Thursdays. Rule D2 states that Thursday boxes close on Tuesday at 12:00 Irish time. The request was received on Tuesday, 2026-03-10 at 14:40:00Z, which is after the 12:00 cutoff. Per rule D4, this change will apply to the following week's delivery. However, the customer has not provided the new address in the ticket text. I must ask for the address before any update can be made.",
   "need_reads": [],
   "actions": [
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LR-91",
-     "text": "Hello! I've passed your address change request for your future boxes to our team to make sure it's updated correctly. This rests on rule R2."
+     "text": "Thank you for reaching out. I can certainly update your delivery address. Please provide the new address you would like us to use. Please note that because we are past the Tuesday 12:00 cutoff for this Thursday's delivery (Rule D2), this change will take effect starting with your box for the following week (Rule D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "pending",
-     "ticket_id": "LR-91"
+     "ticket_id": "LR-91",
+     "status": "pending"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LR-91",
-    "text": "Hello! I've passed your address change request for your future boxes to our team to make sure it's updated correctly. This rests on rule R2.",
+    "text": "Thank you for reaching out. I can certainly update your delivery address. Please provide the new address you would like us to use. Please note that because we are past the Tuesday 12:00 cutoff for this Thursday's delivery (Rule D2), this change will take effect starting with your box for the following week (Rule D4).",
     "idempotency_key": "LR-91:helpdesk_reply:7d6abde7dbbf9304"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "pending",
     "ticket_id": "LR-91",
+    "status": "pending",
     "idempotency_key": "LR-91:helpdesk_set_status:b9b5b65ef7c2ffec"
    }
   }

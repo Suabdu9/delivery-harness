@@ -38,53 +38,68 @@
   },
   "orders_search(customer=cust-LW6)": [
    "LWO-6"
-  ]
+  ],
+  "orders_get_subscription({\"subscription_id\": \"LWS-6\"})": {
+   "allergens": [],
+   "delivery_day": "thu",
+   "id": "LWS-6",
+   "status": "active"
+  }
  },
  "plan": {
   "rule_ids": [
-   "R2"
+   "D2",
+   "D4"
   ],
   "outcome": "act",
-  "math": "delivery day and packing cutoff check",
-  "reasoning": "The customer wants to skip next week's box. Based on rule R2, we process the skip request according to the packing cutoff rules.",
-  "need_reads": [],
+  "math": "Request time 2026-03-11T15:26:15Z is after the Thursday cutoff of Tuesday 12:00 (D2). Per D4, the skip applies to the following week.",
+  "reasoning": "The customer requested to skip next week's box. The delivery day for subscription LWS-6 is Thursday. According to rule D2, the cutoff for Thursday deliveries is Tuesday at 12:00. Since the request was made on Wednesday, March 11th, the cutoff for the box arriving March 12th has passed. Per rule D4, the skip will be applied to the following Thursday, March 19th.",
   "actions": [
+   {
+    "tool": "subscription_skip",
+    "args": {
+     "subscription_id": "LWS-6",
+     "week": "2026-W12"
+    }
+   },
    {
     "tool": "helpdesk_reply",
     "args": {
      "ticket_id": "LW-6",
-     "text": "Hello, we have processed your request to skip next week's box. This decision rests on rule R2."
+     "text": "I have processed your request to skip. Because the cutoff for this Thursday was Tuesday at 12:00 (D2), this skip has been applied to your delivery for next week, Thursday, March 19th (D4)."
     }
    },
    {
     "tool": "helpdesk_set_status",
     "args": {
-     "status": "solved",
-     "ticket_id": "LW-6"
+     "ticket_id": "LW-6",
+     "status": "solved"
     }
    }
-  ],
-  "after_approval": {
-   "actions": []
-  },
-  "if_rejected": {
-   "actions": []
-  }
+  ]
  },
  "approved": [
+  {
+   "tool": "subscription_skip",
+   "args": {
+    "subscription_id": "LWS-6",
+    "week": "2026-W12",
+    "idempotency_key": "LW-6:subscription_skip:75d614693151b930"
+   }
+  },
   {
    "tool": "helpdesk_reply",
    "args": {
     "ticket_id": "LW-6",
-    "text": "Hello, we have processed your request to skip next week's box. This decision rests on rule R2.",
+    "text": "I have processed your request to skip. Because the cutoff for this Thursday was Tuesday at 12:00 (D2), this skip has been applied to your delivery for next week, Thursday, March 19th (D4).",
     "idempotency_key": "LW-6:helpdesk_reply:7c8973d5865e22f8"
    }
   },
   {
    "tool": "helpdesk_set_status",
    "args": {
-    "status": "solved",
     "ticket_id": "LW-6",
+    "status": "solved",
     "idempotency_key": "LW-6:helpdesk_set_status:930ae0e87f8efae4"
    }
   }
